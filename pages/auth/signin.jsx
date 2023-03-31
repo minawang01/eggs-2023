@@ -41,10 +41,10 @@ const SignIn = () => {
         <form
           className={"d-flex justify-content-center flex-column"}
           onSubmit={submitData}>
-          <h1 class={["d-flex justify-content-center", styles.login].join(' ')}>LOGIN</h1>
+          <h1 className={["d-flex justify-content-center", styles.login].join(' ')}>LOGIN</h1>
           <input
             autoFocus
-            class={styles.textinput}
+            className={styles.textinput}
             onChange={e => setUNI(e.target.value)}
             placeholder="your uni"
             type="text"

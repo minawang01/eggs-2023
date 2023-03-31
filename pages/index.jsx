@@ -3,7 +3,8 @@ import React, { useEffect, useState } from 'react'
 import { makeSerializable } from '../lib/util'
 import { useSession } from 'next-auth/react'
 import StudentResult from '../components/StudentResult'
-import css from 'styles/signin.css'
+import styles from './styles/index.module.css'
+import Countdown from '../components/Countdown'
 
 const Home = props => {
   const [uni, setUNI] = useState('')
@@ -44,13 +45,17 @@ const Home = props => {
 
   return (
     <Layout>
-      <div className="page">
-        <h1>Innovation Assignment Home</h1>
-        <button onClick={() => setScramble(true)}>Scramble</button>
-        <button onClick={() => setScramble(false)}>Matches</button>
+      <div className={styles.page}>
+        <h1 className="d-flex justify-content-center">Senior Scramble!</h1>
+        <Countdown/>
+        <div className={styles.tab}>
+          <button onClick={() => setScramble(true)}>Scramble</button>
+          <button onClick={() => setScramble(false)}>Matches</button>
+        </div>
+       
         {scramble ? 
           (
-            <>
+            <div className="d-flex flex-column">
               <form onSubmit={handleSubmit}>
                 <input
                     autoFocus
@@ -60,17 +65,26 @@ const Home = props => {
                     value={uni}
                   />
                 <input
-                  disabled={!uni}
                   type="submit"
                   value="scramble"
                 />
               </form>
-              <div>
-                  {students.data.map((s) => (
-                    <StudentResult student={s}/>
-                  ))}
-              </div>
-            </>
+            <div>
+              {students.data.length > 0 ? (
+                <div className={"results"}>
+                  { students.data.map((s, index) => (
+                    <StudentResult key={index} student={s}/>
+                  ))
+                  }
+                </div>
+              ) : (
+                <>
+                No results
+                </>
+              )
+              } 
+            </div>
+          </div>
           ) : (
             <>
               <div>
@@ -81,20 +95,6 @@ const Home = props => {
         }
         
       </div>
-      <style jsx>{`
-        .post {
-          background: white;
-          transition: box-shadow 0.1s ease-in;
-        }
-
-        .post:hover {
-          box-shadow: 1px 1px 3px #aaa;
-        }
-
-        .post + .post {
-          margin-top: 2rem;
-        }
-      `}</style>
     </Layout>
   )
 }

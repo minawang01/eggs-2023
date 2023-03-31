@@ -1,0 +1,19 @@
+.countdown {
+    width: fit-content;
+}
+
+.timebox {
+    min-height: fit-content;
+    min-width: fit-content;
+    height: 60px;
+    width: 60px;
+    justify-content: center;
+    display: flex;
+    flex-direction: column;
+    border: 3px solid #e38eaf;
+}
+
+.timebox span {
+    justify-content: center;
+    display: flex;
+}

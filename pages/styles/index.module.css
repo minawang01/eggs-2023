@@ -1,0 +1,14 @@
+.page {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.tab {
+    margin-bottom: 20px;
+}
+
+.tab button:first-child {
+    margin-right: 10px;
+    
+}
