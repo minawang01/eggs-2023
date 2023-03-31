@@ -1,0 +1,22 @@
+body {
+    background-color: white;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+      Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+      'Segoe UI Symbol';
+    font-size: 18px;
+}
+
+  
+input,
+textarea {
+    font-size: 18px;
+}
+
+input:focus-visible {
+    outline: none;
+}
+
+a:hover {
+    text-decoration: underline;
+    color: #e38eaf;
+}

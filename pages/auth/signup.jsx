@@ -1,21 +1,27 @@
 import React, { useState } from 'react'
 import Router from 'next/router'
-import Layout from '../components/Layout'
+import Layout from '../../components/Layout'
 
 const SignUp = () => {
-  const [name, setName] = useState('')
-  const [email, setEmail] = useState('')
+  const [uni, setUNI] = useState('')
+  const [password, setPassword] = useState('')
 
   const submitData = async e => {
     e.preventDefault()
     try {
-      const body = { name, email }
-      await fetch(`/api/user`, {
+      const body = { uni, password }
+      let response = await fetch(`/api/user`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
       })
-      await Router.push('/')
+      console.log("success")
+      if(response.bodyUsed) {
+        console.log(response)
+      } else {
+        console.log("user already exists. please log in")
+        await Router.push('/signin')
+      }
     } catch (error) {
       console.error(error)
     }
@@ -26,27 +32,28 @@ const SignUp = () => {
       <div className="page">
         <form
           onSubmit={submitData}>
-          <h1>Signup user</h1>
+          <h1>Create Account</h1>
           <input
             autoFocus
-            onChange={e => setName(e.target.value)}
-            placeholder="Name"
+            onChange={e => setUNI(e.target.value)}
+            placeholder="your uni"
             type="text"
-            value={name}
+            value={uni}
           />
           <input
-            onChange={e => setEmail(e.target.value)}
-            placeholder="Email address"
-            type="text"
-            value={email}
+            onChange={e => setPassword(e.target.value)}
+            placeholder="your password"
+            type="password"
+            value={password}
           />
+          <br></br>
           <input
-            disabled={!name || !email}
+            disabled={!uni || !password}
             type="submit"
             value="Signup"
           />
-          <a className="back" href="#" onClick={() => Router.push('/')}>
-            or Cancel
+          <a className="back" href="#" onClick={() => Router.push('/signin')}>
+            Sign In
         </a>
         </form>
       </div>

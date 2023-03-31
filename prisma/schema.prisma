@@ -8,20 +8,22 @@ datasource db {
 }
 
 model User {
-  id    String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  email String  @unique
-  name  String?
-  posts Post[]
+  id    String   @id @unique @default(uuid())
+  uni String  @unique
+  password  String
+  instagram String?
+  first_name  String?
+  last_name  String?
+  matcher Matches[] @relation("matcher")
+  matchee Matches[] @relation("matchee")
 }
 
-model Post {
-  id        String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  title     String
-  content   String?
-  published Boolean  @default(false)
-  viewCount Int      @default(0)
-  author    User?    @relation(fields: [authorId], references: [id])
-  authorId  String?  @db.Uuid
+model Matches {
+  id Int @id @unique @default(sequence())
+  matcher User @relation(fields: [matcherId], references: [id], name: "matcher")
+  matcherId String
+  matchee User @relation(fields: [matcheeId], references: [id], name: "matchee")
+  matcheeId String
+  send_anyways Boolean @default(false)
+  closed Boolean @default(false)
 }

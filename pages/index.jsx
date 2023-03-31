@@ -1,20 +1,85 @@
 import Layout from '../components/Layout'
-import Post from '../components/Post'
+import React, { useEffect, useState } from 'react'
 import { makeSerializable } from '../lib/util'
-import prisma from '../lib/prisma';
+import { useSession } from 'next-auth/react'
+import StudentResult from '../components/StudentResult'
+import css from 'styles/signin.css'
 
-const Blog = props => {
+const Home = props => {
+  const [uni, setUNI] = useState('')
+  const [scramble, setScramble] = useState(true)
+  const {data: session} = useSession()
+  const [students, setStudents] = useState({
+    loading: false, 
+    data: [],
+    error: false
+  })
+
+  const searchRequest =  async () => {
+    let url = "/api/students?self="+session.user.uni+"&search="+uni
+    let result = await fetch(url)
+    let data = await result.json()
+    await setStudents({
+      loading: false,
+      data: data,
+      error: false
+    })
+
+  }
+  /*useEffect(() => {
+    setStudents({
+      loading: false, 
+      data: [],
+      error: false
+    })
+    apiRequest()
+  }, [])*/
+
+
+  const handleSubmit = async e => {
+    e.preventDefault()
+    searchRequest()
+  }
+
+
   return (
     <Layout>
       <div className="page">
-        <h1>My Blog</h1>
-        <main>
-          {props.feed.map(post => (
-            <div key={post.id} className="post">
-              <Post post={post} />
-            </div>
-          ))}
-        </main>
+        <h1>Innovation Assignment Home</h1>
+        <button onClick={() => setScramble(true)}>Scramble</button>
+        <button onClick={() => setScramble(false)}>Matches</button>
+        {scramble ? 
+          (
+            <>
+              <form onSubmit={handleSubmit}>
+                <input
+                    autoFocus
+                    onChange={(e) => setUNI(e.target.value)}
+                    placeholder="uni"
+                    type="text"
+                    value={uni}
+                  />
+                <input
+                  disabled={!uni}
+                  type="submit"
+                  value="scramble"
+                />
+              </form>
+              <div>
+                  {students.data.map((s) => (
+                    <StudentResult student={s}/>
+                  ))}
+              </div>
+            </>
+          ) : (
+            <>
+              <div>
+                  Martching
+              </div>
+           </>
+          )
+        }
+        
       </div>
       <style jsx>{`
         .post {
@@ -34,14 +99,4 @@ const Blog = props => {
   )
 }
 
-export const getServerSideProps = async () => {
-  const feed = await prisma.post.findMany({
-    where: { published: true },
-    include: { author: true },
-  })
-  return {
-    props: { feed: makeSerializable(feed) },
-  }
-}
-
-export default Blog
+export default Home

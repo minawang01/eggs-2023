@@ -1,31 +1,37 @@
 import Link from 'next/link'
 import { useRouter } from 'next/router'
+import { signOut, useSession } from 'next-auth/react'
 
 const Header = () => {
+  const {data: session} = useSession()
   const router = useRouter()
 
   const isActive = (pathname) => router.pathname === pathname
 
+  const handleSignOut = () => {
+    signOut({
+      callbackUrl: '/auth/signin'
+    })
+  }
+
   return(
     <nav>
-      <div className="left">
+      {session?.user ? (
+        <div className="left">
         <Link href="/">
           <a className="bold" data-active={isActive('/')}>
-            Blog
+            Icon
           </a>
         </Link>
-        <Link href="/drafts">
-          <a data-active={isActive('/drafts')}>Drafts</a>
-        </Link>
+        <button onClick={handleSignOut}>Sign Out</button>
       </div>
-      <div className="right">
-        <Link href="/signup">
-          <a data-active={isActive('/signup')}>Signup</a>
-        </Link>
-        <Link href="/create">
-          <a data-active={isActive('/create')}>+ Create draft</a>
-        </Link>
-      </div>
+      ) : (
+        <>
+        </>
+      )
+    } 
+
+      
       <style jsx>{`
         nav {
           display: flex;
