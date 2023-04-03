@@ -4,7 +4,6 @@ import { makeSerializable } from '../lib/util'
 import { useSession } from 'next-auth/react'
 import StudentResult from '../components/StudentResult'
 import styles from './styles/index.module.css'
-import Countdown from '../components/Countdown'
 
 const Home = props => {
   const [uni, setUNI] = useState('')
@@ -47,7 +46,6 @@ const Home = props => {
     <Layout>
       <div className={styles.page}>
         <h1 className="d-flex justify-content-center">Senior Scramble!</h1>
-        <Countdown/>
         <div className={styles.tab}>
           <button onClick={() => setScramble(true)}>Scramble</button>
           <button onClick={() => setScramble(false)}>Matches</button>

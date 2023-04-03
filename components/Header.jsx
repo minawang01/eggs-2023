@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { useRouter } from 'next/router'
 import { signOut, useSession } from 'next-auth/react'
+import Countdown from './Countdown'
 
 const Header = () => {
   const {data: session} = useSession()
@@ -16,6 +17,7 @@ const Header = () => {
 
   return(
     <nav>
+      <Countdown/>
       {session?.user ? (
         <div className="left">
         <Link href="/">
@@ -35,8 +37,9 @@ const Header = () => {
       <style jsx>{`
         nav {
           display: flex;
-          padding: 2rem;
-          align-items: center;
+          justify-content: center;
+          width: 100vw;
+          height: 70px;
         }
 
         .bold {

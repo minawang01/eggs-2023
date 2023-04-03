@@ -10,10 +10,12 @@ datasource db {
 model User {
   id    String   @id @unique @default(uuid())
   uni String  @unique
+  email String @unique
   password  String
-  instagram String?
   first_name  String?
   last_name  String?
+  instagram String?
+  profile_photo ProfilePhoto[] @relation("user")
   matcher Matches[] @relation("matcher")
   matchee Matches[] @relation("matchee")
 }
@@ -26,4 +28,13 @@ model Matches {
   matcheeId String
   send_anyways Boolean @default(false)
   closed Boolean @default(false)
+}
+
+model ProfilePhoto {
+  id Int @id @unique @default(sequence())
+  user User @relation(fields: [userId], references: [id], name: "user")
+  userId String
+  key String
+  created_dt DateTime
+  active Boolean @default(true)
 }

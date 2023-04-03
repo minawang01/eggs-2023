@@ -1,7 +1,8 @@
 import Header from './Header'
 import Head from 'next/head'
+import Footer from './Footer'
 import { useSession } from 'next-auth/react'
-import Countdown from './Countdown'
+
 
 const Layout = props => {
   return (
@@ -12,6 +13,7 @@ const Layout = props => {
     </Head>
     <Header />
     <div className="d-flex justify-content-center">{props.children}</div>
+    <Footer />
   </div>
 )}
 

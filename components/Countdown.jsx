@@ -4,25 +4,25 @@ import styles from '../pages/styles/countdown.module.css'
 
 const Countdown = () => {
 
-    const [days, hours, minutes, seconds] = useCountdown()
+    const [days, hours, minutes, seconds] = useCountdown() 
 
     return (
         <div className={["d-flex flex-row", styles.countdown].join(' ')}>
             <div className={styles.timebox}>
                 <span>{days}</span>
-                <span>Days</span>
+                <span>D</span>
             </div>
             <div className={styles.timebox}>
                 <span>{hours}</span>
-                <span>Hours</span>
+                <span>H</span>
             </div>
             <div className={styles.timebox}>
                 <span>{minutes}</span>
-                <span>Mins</span>
+                <span>M</span>
             </div>
             <div className={styles.timebox}>
                 <span>{seconds}</span>
-                <span>Seconds</span>
+                <span>S</span>
             </div>
         </div>
     )

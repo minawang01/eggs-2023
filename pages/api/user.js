@@ -1,7 +1,5 @@
 import prisma from '../../lib/prisma'
 
-// POST /api/user
-// Required fields in body: uni, password
 export default async function handle(req, res) {
   const {uni, password} = req.body
 
