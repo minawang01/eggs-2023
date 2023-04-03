@@ -1,0 +1,70 @@
+.page {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+  }
+
+  .form {
+    width: 250px;
+  }
+
+  .login {
+    margin-bottom: 40px;
+    margin-top: 40px;
+    color: #e38eaf;
+    text-align: center;
+  }
+
+  .textinput {
+    padding: 0.5rem;
+    border: 0rem;
+    background-color: #f6edee;
+    min-width: 100%;
+    align-self: center;
+    height: 50px;
+    color: rgb(118, 118, 118);
+  }
+
+  .bio {
+    padding: 0.5rem;
+    border: 0rem;
+    background-color: #f6edee;
+    width: 100%;
+    align-self: center;
+    height: 150px;
+  }
+
+  .submit {
+    width: 100%;
+    align-self: center;
+    margin-top: 20px;
+    border-radius: 0;
+    border: 5px solid #f6edee;
+    background-color: white;
+    height: 50px;
+  }
+
+
+
+  .link {
+    color: #e38eaf;
+    text-decoration: none;
+    width:max-content;
+  }
+
+  .profile {
+    object-fit: cover;
+    width: 100%;
+    height: auto;
+  }
+
+  .img_container {
+    width: 100%;
+    aspect-ratio: 1/1;
+  }
+
+  .file_input {
+    position: absolute;
+    bottom: 0;
+    width: 20px;
+  }

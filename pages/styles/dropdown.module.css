@@ -1,0 +1,23 @@
+.dropdownbtn {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f6edee;
+    height: 50px;
+    color: rgb(118, 118, 118)
+}
+
+.dropdownbtn:hover {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    background-color: #f6edee;
+    height: 50px;
+    color: rgb(118, 118, 118)
+}
+
+.dropdownbtn::after {
+    display: flex;
+    align-self: center;
+}

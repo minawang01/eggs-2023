@@ -1,26 +1,32 @@
 import React, { useState } from 'react'
 import Router from 'next/router'
 import Layout from '../../components/Layout'
+import styles from '../styles/signup.module.css'
+
 
 const SignUp = () => {
+  const [first_name, setFirstName] = useState('')
+  const [last_name, setLastName] = useState('')
   const [uni, setUNI] = useState('')
   const [password, setPassword] = useState('')
+  const [email, setEmail] = useState('')
 
   const submitData = async e => {
     e.preventDefault()
+    console.log("submitting data")
+
     try {
-      const body = { uni, password }
-      let response = await fetch(`/api/user`, {
+      const body = { first_name, last_name, uni, password, email}
+      let response = await fetch(`/api/create_user`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
       })
-      console.log("success")
-      if(response.bodyUsed) {
-        console.log(response)
+      if(response.status==200) {
+        await Router.push('/onboarding/onboarding')
       } else {
-        console.log("user already exists. please log in")
-        await Router.push('/signin')
+        alert("this is already a user. please log in.")
+        await Router.push('/auth/signin')
       }
     } catch (error) {
       console.error(error)
@@ -29,60 +35,61 @@ const SignUp = () => {
 
   return (
     <Layout>
-      <div className="page">
+      <div className={styles.page}>
         <form
-          onSubmit={submitData}>
-          <h1>Create Account</h1>
-          <input
-            autoFocus
-            onChange={e => setUNI(e.target.value)}
-            placeholder="your uni"
-            type="text"
-            value={uni}
-          />
-          <input
-            onChange={e => setPassword(e.target.value)}
-            placeholder="your password"
-            type="password"
-            value={password}
-          />
-          <br></br>
-          <input
-            disabled={!uni || !password}
-            type="submit"
-            value="Signup"
-          />
-          <a className="back" href="#" onClick={() => Router.push('/signin')}>
-            Sign In
-        </a>
-        </form>
+            className={"d-flex justify-content-center flex-column"}
+            onSubmit={submitData}>
+            <h1 className={["d-flex justify-content-center", styles.login].join(' ')}>Create an Account</h1>
+            <input
+              autoFocus
+              className={styles.textinput}
+              onChange={e => setFirstName(e.target.value)}
+              placeholder="first name"
+              type="text"
+              value={first_name}
+            />
+            <br></br>
+            <input
+              className={styles.textinput}
+              onChange={e => setLastName(e.target.value)}
+              placeholder="surname"
+              type="text"
+              value={last_name}
+            />
+            <br></br>
+            <input
+              autoFocus
+              className={styles.textinput}
+              onChange={e => setUNI(e.target.value)}
+              placeholder="your uni"
+              type="text"
+              value={uni}
+            />
+            <br></br>
+            <input
+              className={styles.textinput}
+              onChange={e => setPassword(e.target.value)}
+              placeholder="your password"
+              type="password"
+              value={password}
+            />
+            <br></br>
+            <input
+              className={styles.textinput}
+              onChange={e => setEmail(e.target.value)}
+              placeholder="school email"
+              type="email"
+              value={email}
+            />
+            <br></br>
+            <input
+              className={styles.submit}
+              disabled={!uni || !password}
+              type="submit"
+              value="sign up!"
+            />
+          </form>
       </div>
-      <style jsx>{`
-      .page {
-        background: white;
-        padding: 3rem;
-        display: flex;
-        justify-content: center;
-      }
-
-      input[type='text'] {
-        width: 100%;
-        padding: 0.5rem;
-        margin: 0.5rem 0;
-        border-radius: 0.25rem;
-        border: 0.125rem solid rgba(0, 0, 0, 0.2);
-      }
-
-      input[type='submit'] {
-        background: #ececec;
-        border: 0;
-        padding: 1rem 2rem;
-      }
-
-      .back {
-        margin-left: 1rem;
-      }
-    `}</style>
     </Layout>
   )
 }
