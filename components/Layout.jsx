@@ -1,7 +1,6 @@
 import Header from './Header'
 import Head from 'next/head'
 import Footer from './Footer'
-import { useSession } from 'next-auth/react'
 
 
 const Layout = props => {

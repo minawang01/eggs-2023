@@ -1,7 +1,10 @@
 import Link from 'next/link'
 import { useRouter } from 'next/router'
 import { signOut, useSession } from 'next-auth/react'
-import Countdown from './Countdown'
+import dynamic from 'next/dynamic';
+
+const Countdown = dynamic(() => import("./Countdown"), { ssr: false });
+
 
 const Header = () => {
   const {data: session} = useSession()
