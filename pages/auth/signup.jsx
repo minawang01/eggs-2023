@@ -2,6 +2,8 @@ import React, { useState } from 'react'
 import Router from 'next/router'
 import Layout from '../../components/Layout'
 import styles from '../styles/signup.module.css'
+import { signIn } from 'next-auth/react'
+
 
 
 const SignUp = () => {
@@ -22,8 +24,14 @@ const SignUp = () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
       })
+      let result = await response.json()
       if(response.status==200) {
-        await Router.push('/onboarding/onboarding')
+        console.log(result)
+        let userSignIn = await signIn("credentials", {
+            uni: result.uni,
+            password: result.password,
+            redirect: '/onboarding/onboarding',
+        })
       } else {
         alert("this is already a user. please log in.")
         await Router.push('/auth/signin')

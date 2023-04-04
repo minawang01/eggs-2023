@@ -2,38 +2,35 @@ import React, { useState } from 'react'
 import Router from 'next/router'
 import Layout from '../../components/Layout'
 import styles from '../styles/onboarding.module.css'
-import Image from 'next/image'
 import DropdownComponent from '../../components/Dropdown'
-import { schoolDropdown } from '../../lib/constants'
+import SelectComponent from '../../components/SelectComponent'
+import { schoolDropdown, majorDropdown } from '../../lib/constants'
+import { useSession } from 'next-auth/react'
 
 
-const SignUp = () => {
+const Onboarding = () => {
   const [school, setSchool] = useState('')
   const [major, setMajor] = useState('')
   const [minor, setMinor] = useState('')
   const [bio, setBio] = useState('')
   const [file, setFile] = useState() 
   const [uri, setURI] = useState('/default_img.png')
+  const {data: session} = useSession()
 
   const submitData = async e => {
     e.preventDefault()
-    console.log(school)
-    console.log(major)
-    console.log(minor)
-    console.log(bio)
-    return
-
     try {
-      await uploadPicture()
+      // await uploadPicture()
       let pic_uri = null
-      if (uri!='/default_img.png') {
-        pic_uri = uri
-      }
-      const body = {school, major, minor, bio, pic_uri}
+      // if (uri!='/default_img.png') {
+      //   pic_uri = uri
+      // }
+      const updates = {school, major, minor, bio, pic_uri}
+      const id = session.user.id
       const response = await fetch('/api/update_user', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: body
+        body: JSON.stringify({id, updates})
       })
       if(response.status==200) {
         await Router.push('/')
@@ -80,13 +77,7 @@ const SignUp = () => {
   <br></br>{*/}
             <DropdownComponent title={schoolDropdown.title} options={schoolDropdown.options} handleClick={(selection) => setSchool(selection)}/>
             <br></br>
-            <input
-              className={styles.textinput}
-              onChange={e => setMajor(e.target.value)}
-              placeholder="major"
-              type="text"
-              value={major}
-            />
+            <SelectComponent options={majorDropdown} handleClick={(selection) => setMajor(selection)}/>
             <br></br>
             <input
               className={styles.textinput}
@@ -117,4 +108,4 @@ const SignUp = () => {
   )
 }
 
-export default SignUp
+export default Onboarding
