@@ -13,15 +13,15 @@ const DropdownComponent = (props) => {
     }
 
     return (
-        <Dropdown className={styles.dropdown}>
-            <Dropdown.Toggle className={styles.dropdownbtn} variant="success" id="dropdown-basic">
+        <Dropdown className={[styles.dropdown, "input"].join(' ')}>
+            <Dropdown.Toggle className={[styles.dropdownbtn, "input"].join(' ')} variant="success" id="dropdown-basic">
                 {selection}
             </Dropdown.Toggle>
-            <Dropdown.Menu>
+            <Dropdown.Menu className={styles.dropdownitem}>
                 {
                     options.map((input, index) => {
                         return (
-                            <Dropdown.Item key={index} onClick={() => handleSelection(input)}>{input}</Dropdown.Item>
+                            <Dropdown.Item  key={index} onClick={() => handleSelection(input)}>{input}</Dropdown.Item>
                         )
                     })
                 }

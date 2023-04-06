@@ -12,6 +12,5 @@ export default async function handle(req, res) {
         last_name: last_name,
     }
   })
-  console.log(new_user)
   res.json(new_user)
 }

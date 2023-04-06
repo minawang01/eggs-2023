@@ -3,6 +3,7 @@ import Router from 'next/router'
 import Layout from '../../components/Layout'
 import styles from '../styles/signup.module.css'
 import { signIn } from 'next-auth/react'
+import { faBullseye } from '@fortawesome/free-solid-svg-icons'
 
 
 
@@ -26,12 +27,14 @@ const SignUp = () => {
       })
       let result = await response.json()
       if(response.status==200) {
-        console.log(result)
-        let userSignIn = await signIn("credentials", {
+        let {ok, status} = await signIn("credentials", {
             uni: result.uni,
             password: result.password,
-            redirect: '/onboarding/onboarding',
+            redirect: false,
         })
+        if(ok && status==200) {
+          await Router.push('/onboarding/onboarding')
+        }
       } else {
         alert("this is already a user. please log in.")
         await Router.push('/auth/signin')

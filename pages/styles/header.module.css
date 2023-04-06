@@ -1,0 +1,3 @@
+.noarrow::after {
+    display: none;
+}

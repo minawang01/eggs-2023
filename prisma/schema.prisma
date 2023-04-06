@@ -15,6 +15,13 @@ model User {
   first_name  String?
   last_name  String?
   instagram String?
+  school String?
+  major String?
+  minor String?
+  bio String?
+  quote String?
+  zodiac String?
+  created_date DateTime @default(now())
   profile_photo ProfilePhoto[] @relation("user")
   matcher Matches[] @relation("matcher")
   matchee Matches[] @relation("matchee")
@@ -22,12 +29,13 @@ model User {
 
 model Matches {
   id Int @id @unique @default(sequence())
-  matcher User @relation(fields: [matcherId], references: [id], name: "matcher")
-  matcherId String
-  matchee User @relation(fields: [matcheeId], references: [id], name: "matchee")
-  matcheeId String
+  matcher User @relation(fields: [matcherUni], references: [uni], name: "matcher")
+  matcherUni String
+  matchee User @relation(fields: [matcheeUni], references: [uni], name: "matchee")
+  matcheeUni String
   send_anyways Boolean @default(false)
-  closed Boolean @default(false)
+  end_date DateTime?
+  created_date DateTime @default(now())
 }
 
 model ProfilePhoto {
@@ -35,6 +43,6 @@ model ProfilePhoto {
   user User @relation(fields: [userId], references: [id], name: "user")
   userId String
   key String
-  created_dt DateTime
+  created_dt DateTime @default(now())
   active Boolean @default(true)
 }

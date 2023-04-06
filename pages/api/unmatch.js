@@ -1,14 +1,22 @@
 import prisma from '../../lib/prisma'
 
 export default async function handle(req, res) {
-    if(req.method == 'GET') {
+    const {id} = req.body
 
-    } else {
-        const {matcher: matcherId, matchee: matcheeId} = req.body
+    let update = null
 
-        const matcher = await prisma.user.findUnique({ where: { id: matcherId }})
-        const matchee = await prisma.user.findUnique({ where: { id: matcheeId }})
-
-        
+    try {
+        update = await prisma.matches.update( {
+            where: {
+                id: id
+            },
+            data: {
+                end_date: new Date()
+            }
+        })
+    } catch(err) {
+        console.log(err)
+        return res.status(400)
     }
+    return res.status(200).json(update)
 }

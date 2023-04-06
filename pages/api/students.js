@@ -6,19 +6,7 @@ export default async function handle(req, res) {
 
     const response = await prisma.user.findMany({
         where: {
-            OR: [
-                { uni: {
-                    startsWith: search,
-                    not: self,
-                    mode: 'insensitive'
-                }},
-                {
-                    first_name: {
-                        startsWith: search,
-                        mode: 'insensitive'
-                    }
-                }
-            ]
+            uni: search
         }
     })
 

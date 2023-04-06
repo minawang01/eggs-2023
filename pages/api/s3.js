@@ -8,14 +8,25 @@ export const s3 = new S3({
     region: "us-east-2",
     accessKeyId: S3_ACCESS_KEY,
     secretAccessKey: S3_SECRET_KEY,
-    signatureVersion: "v4",
 })
 
-export function makePutFileParams({name, type}) {
+export function createURL(key,type) {
     return {
         Bucket: S3_BUCKET_NAME,
-        Key: name,
+        Fields: {
+            key: key,
+            'Content-Type': type,
+        },
+        Expires: 600
+    }
+}
+
+export function makePutFileParams(key, type, file) {
+    return {
+        Bucket: S3_BUCKET_NAME,
+        Key: key,
         Expires: 600,
+        Body: file,
         ContentType: type
     }
 }

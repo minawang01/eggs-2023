@@ -1,20 +1,25 @@
 .dropdownbtn {
     width: 100%;
-    display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: #f6edee;
     height: 50px;
-    color: rgb(118, 118, 118)
+    border: 0px;
 }
 
-.dropdownbtn:hover {
+.dropdownitem {
     width: 100%;
-    display: flex;
-    justify-content: space-between;
+    align-items: center;
     background-color: #f6edee;
+    color: rgb(118, 118, 118);
+    border-radius: 0px;
+}
+
+.dropdownbtn:hover, .dropdownbtn:focus {
+    width: 100%;
+    justify-content: space-between;
     height: 50px;
-    color: rgb(118, 118, 118)
+    background-color: #e38eaf;
+    border: 0px;
 }
 
 .dropdownbtn::after {
