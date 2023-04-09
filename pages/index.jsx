@@ -62,6 +62,7 @@ const Home = ({profiles, scramble_list, notify_list}) => {
 }
 
 export const getServerSideProps = async (context) => {
+  console.log("hello index")
   let profiles = await prisma.user.findMany({
     where: {
         status: 'confirmed'
