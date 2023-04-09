@@ -1,5 +1,4 @@
 import { useRouter } from 'next/router';
-import Router from 'next/router';
 import { signOut, useSession } from 'next-auth/react'
 import dynamic from 'next/dynamic';
 import Container from 'react-bootstrap/Container';
