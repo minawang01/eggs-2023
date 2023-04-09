@@ -5,7 +5,7 @@ import { signIn } from "next-auth/react";
 
 
 export const authOptions = {
-    secret: "tIGzGoy3pWzN74Qx960Qwn9WrNfX7M0oSS9WSh35JrA",//process.env.NEXTAUTH_SECRET,
+    secret: process.env.NEXTAUTH_SECRET,//"oj53UuSPRm4Zl7KB9e8eIQ0hygFKvdPm7bIlk23oTv4=", //"tIGzGoy3pWzN74Qx960Qwn9WrNfX7M0oSS9WSh35JrA", process.env.NEXTAUTH_SECRET,
     providers: [
         CredentialsProvider({
             name: 'Credentials',
@@ -41,6 +41,10 @@ export const authOptions = {
     },
     session: {
         strategy: "jwt",
+    },
+    jwt: {
+        maxAge: 60 * 60 * 24 * 14,
+        secret: process.env.NEXTAUTH_SECRET,
     },
     callbacks: {
         async session({session, token}) {
