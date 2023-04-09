@@ -1,7 +1,6 @@
-import {s3, makePutFileParams, makeGetFileParams, createURL} from './s3'
+import {s3, makePutFileParams } from './s3'
 import prisma from '../../lib/prisma'
 import { withFileUpload } from 'next-multiparty';
-import { getConfig } from 'formidable'
 
 async function handle(req, res) {  
     const uni = req.fields.uni
@@ -33,4 +32,3 @@ export const config = {
 
 
 export default withFileUpload(handle)
-//export const config = getConfig()

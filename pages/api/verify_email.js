@@ -1,16 +1,15 @@
 import { transporter } from '../../lib/nodemailer'
 import { createToken } from '../../lib/util'
+import { deployedURL } from '../../lib/constants';
 
 
 export default async function handler (req, res) {
-    //fix
 
     const { uni, email } = req.body;
-    console.log(req.body)
 
     const emailToken = createToken(uni)
     //fix
-    const link = `http://localhost:3000/api/confirmation/${emailToken}`
+    const link = `${deployedURL}/api/confirmation/${emailToken}`
 
   
 

@@ -1,6 +1,7 @@
 import prisma from "../../lib/prisma";
 import { transporter } from "../../lib/nodemailer";
 import { createToken } from "../../lib/util";
+import { deployedURL } from "../../lib/constants";
 
 
 export default async function handler (req, res) {
@@ -25,9 +26,7 @@ export default async function handler (req, res) {
 
     const emailToken = createToken(uni)
 
-    //fix
-
-    const link = `http://localhost:3000/api/reset_password/${emailToken}`
+    const link = `${deployedURL}/api/reset_password/${emailToken}`
 
     try {
         await transporter.sendMail({
