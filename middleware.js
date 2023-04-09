@@ -1,7 +1,9 @@
 export {withAuth } from 'next-auth/middleware'
 
+console.log(process.env.NEXTAUTH_SECRET)
+
 export default withAuth({
-  secret: process.env.SECRET,
+  secret: process.env.NEXTAUTH_SECRET,
 });
 
 export const config = { 
