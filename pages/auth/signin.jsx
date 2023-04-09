@@ -13,6 +13,8 @@ const SignIn = () => {
 
   const submitData = async e => {
     e.preventDefault()
+    console.log(process.env.NEXTAUTH_URL)
+    console.log(process.env.NEXTAUTH_SECRET)
     try {
       const response = await signIn("credentials", {
         uni: uni,
