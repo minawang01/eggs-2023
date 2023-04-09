@@ -1,4 +1,5 @@
-import { useRouter } from 'next/router'
+import { useRouter } from 'next/router';
+import Router from 'next/router';
 import { signOut, useSession } from 'next-auth/react'
 import dynamic from 'next/dynamic';
 import Container from 'react-bootstrap/Container';
@@ -59,8 +60,8 @@ const Header = () => {
                     marginLeft: '20px',
                     textAlign: 'end'
                   }} href="/">Search</Nav.Link>
-              <Nav.Link style={{textAlign: 'end', marginLeft: '20px'}} onClick={() => router.push('/list')}>Your List</Nav.Link>
-              <Nav.Link style={{textAlign: 'end', marginLeft: '20px'}} onClick={() => router.push('/match_list')}>Your Matches</Nav.Link>
+              <Nav.Link style={{textAlign: 'end', marginLeft: '20px'}} onClick={() => Router.push('/list')}>Your List</Nav.Link>
+              <Nav.Link style={{textAlign: 'end', marginLeft: '20px'}} onClick={() => Router.push('/match_list')}>Your Matches</Nav.Link>
               <NavDropdown style={{textAlign: 'end', marginLeft: '20px'}} title={
                     <>
                       <span >{session.user.uni}</span>
