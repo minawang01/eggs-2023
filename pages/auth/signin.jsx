@@ -17,7 +17,7 @@ const SignIn = () => {
       const response = await signIn("credentials", {
         uni: uni,
         password: password,
-        redirect: false,
+        //redirect: false,
       })
       if(response.error) {
         const error = JSON.parse(response.error)
