@@ -13,23 +13,30 @@ export const authOptions = {
                 password: { label: "Password", type: "password"}
             },
             async authorize(credentials, req) {
-                let user = await prisma.user.findUniqueOrThrow({
+                let user = await prisma.user.findUnique({
                     where: {
                     uni: credentials.uni,
                     }
                 })
                 if(user) {
                     if(user.password == credentials.password) {
-                        return user
+                        if(user.status == 'unconfirmed') {
+                            throw new Error(JSON.stringify({type: "NotConfirmed", message: "You have not confirmed your account in your email"}))
+                        } else {
+                            return user
+                        }
                     } else {
-                        throw new Error(JSON.stringify({type: "InvalidPassword", message: "Invalid password for " + credentials.uni}))
+                        throw new Error(JSON.stringify({type: "InvalidPassword", message: "Invalid password"}))
                     }
+                } else {
+                    throw new Error(JSON.stringify({type:'NoAccount', message: "No account with these credentials exists"}))
                 }   
             }
         })
     ],
     pages: {
-        signIn: '/auth/signin'
+        signIn: '/auth/signin',
+        signOut: '/auth/signIn'
     },
     session: {
         jwt: true,
@@ -44,8 +51,10 @@ export const authOptions = {
                 token.user = user
             }
             return token
-        }
+        },
     },
+    // fix
+    secret: "tIGzGoy3pWzN74Qx960Qwn9WrNfX7M0oSS9WSh35JrA",
 }
 
 export default NextAuth(authOptions)

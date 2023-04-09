@@ -1,11 +1,4 @@
-.page {
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
-  }
-
   .form {
-    width: 250px;
   }
 
   .login {
@@ -19,10 +12,14 @@
     padding: 0.5rem;
     border: 0rem;
     background-color: #f6edee;
-    min-width: 100%;
     align-self: center;
+    width: 100%;
     height: 50px;
     color: rgb(118, 118, 118);
+  }
+
+  .textinput:focus {
+    border: 1px solid var(--accent-color-pink);
   }
 
   .bio {
@@ -59,11 +56,16 @@
   }
 
   .img_container {
-    aspect-ratio: 1/1;
+    max-width: 300px;
   }
  
   .file_input {
     position: absolute;
     width: 250px;
     bottom: 0;
+    display: none;
+  }
+
+  .button {
+    height: 50px;
   }

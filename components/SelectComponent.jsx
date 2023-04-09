@@ -1,7 +1,7 @@
 import Select from 'react-select'
 import styles from '../pages/styles/dropdown.module.css'
 const SelectComponent = (props) => {
-    const { options, handleClick } = props
+    const { defaultValue, options, handleClick } = props
 
     const handleSelection = ({value, label}) => {
         handleClick(value)
@@ -27,7 +27,7 @@ const SelectComponent = (props) => {
                       neutral0: "#f6edee"
                     }
                   })}
-                defaultValue={options[0]}
+                defaultValue={defaultValue}
                 options={options}
                 onChange={handleSelection}
             />

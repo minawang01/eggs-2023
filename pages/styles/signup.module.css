@@ -1,9 +1,3 @@
-.page {
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
-  }
-
   .login {
     margin-bottom: 40px;
     margin-top: 40px;

@@ -2,7 +2,7 @@
 
 const InfoComponent = ({label, value}) => {
     return (
-        <div className="d-flex flex-row info-container">
+        <div className="d-flex flex-column info-container">
             <div className="label">
                 {label}
             </div>
@@ -16,8 +16,9 @@ const InfoComponent = ({label, value}) => {
                 }
 
                 .label {
-                    width: 100px;
+                    min-width: 150px;
                     padding: 10px;
+                    font-weight: bold;
 
                 }
                 .value {

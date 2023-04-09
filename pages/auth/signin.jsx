@@ -1,42 +1,45 @@
-import React, { useState } from 'react'
+import React, { useState, useRef, useEffect } from 'react'
 import Router from 'next/router'
 import Layout from '../../components/Layout'
 import { signIn } from 'next-auth/react'
 import styles from '../styles/signin.module.css'
-
+import { useSession } from 'next-auth/react'
+import ToastComponent from '../../components/ToastComponent'
 
 const SignIn = () => {
   const [uni, setUNI] = useState('')
   const [password, setPassword] = useState('')
-  const [errorMessage, setError] = useState('')
+  const toastRef = useRef();
 
   const submitData = async e => {
     e.preventDefault()
     try {
-      const {error, ok, status} = await signIn("credentials", {
+      const response = await signIn("credentials", {
         uni: uni,
         password: password,
         redirect: false,
       })
-      if(ok && status==200) {
-        return Router.push('/')
+      if(response.error) {
+        const error = JSON.parse(response.error)
+        toastRef.current.showToast(error.message, "Error");
       } else {
-        if(error == 'No User found') {
-          setError(error)
-        } else {
-          let json = JSON.parse(error)
-          if(json.type == 'InvalidPassword' || json.type == 'NoAccount') {
-            setError(json.message)
-          }
-        }
+        await Router.push('/')
       }
     } catch (error) {
       console.error(error)
     }
   }
 
+  const resendLink = async e => {
+    console.log("must resend link")
+
+  }
+
   return (
     <Layout>
+      <div style={{position:'absolute'}}>
+      <ToastComponent ref={toastRef}/>
+      </div>
       <div className={styles.page}>
         <form
           className={"d-flex justify-content-center flex-column"}
@@ -68,14 +71,16 @@ const SignIn = () => {
         </form>
         <div className={"d-flex align-items-center flex-column"}>
         <a className={["d-flex justify-content-center",styles.link].join(" ")} href="#" onClick={() => Router.push('/auth/signup')}>
-              Forgot Password
-          </a>
-          <a className={["d-flex justify-content-center",styles.link].join(" ")} href="#" onClick={() => Router.push('/auth/signup')}>
               Create an Account
           </a>
+        <a className={["d-flex justify-content-center",styles.link].join(" ")} href="#" onClick={() => Router.push('/enter_email')}>
+              Forgot Password
+          </a>
+        <a className={["d-flex justify-content-center",styles.link].join(" ")} href="#" onClick={() => Router.push('/new_token')}>
+              Resend Confirmation Link
+        </a>
+
         </div>
-        <br></br>
-        {errorMessage.length > 0 && <div><span>{errorMessage}</span></div>}
       </div>
     </Layout>
   )

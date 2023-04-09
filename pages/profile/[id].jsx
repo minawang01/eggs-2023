@@ -3,14 +3,14 @@ import Router from 'next/router'
 import { makeSerializable } from '../../lib/util'
 import prisma from '../../lib/prisma';
 import InfoComponent from '../../components/InfoComponent';
-import Image from 'next/image';
-import { profileSelectConfig, profileInfo, infoToValue } from '../../lib/constants';
-import { getServerSession } from 'next-auth/next';
+import { profileSelectConfig, profileInfo, infoToValue, defaultPhoto } from '../../lib/constants';
+import {unstable_getServerSession} from 'next-auth/next';
 import { authOptions } from '../api/auth/[...nextauth]';
 import { useState } from 'react';
 import { useSession } from 'next-auth/react';
+import { makeGetFileParams, s3 } from '../api/s3';
 
-const Profile = ({profile, hasScrambled, sendAnyway, id}) => {
+const Profile = ({profile, hasScrambled, sendAnyway, id, uri:signedURL}) => {
   const {data: session} = useSession()
   const [scramble, setScramble] = useState(hasScrambled)
   const [sendMatch, setSendMatch] = useState(sendAnyway)
@@ -85,9 +85,31 @@ const Profile = ({profile, hasScrambled, sendAnyway, id}) => {
 
   return (
     <Layout>
-      <div className="page d-flex flex-column width-60">
-        <div className="d-flex justify-content-center">{profile.uni}</div>
-        <Image src={profile.pic_uri ? profile.pic_uri : '/'} height={150} width={150}></Image>
+      <div className="page d-flex flex-column px-md-5">
+        <div className="d-flex flex-column justify-content-end">
+          <div className="header d-flex justify-content-center">{profile.uni}</div>
+          <div className="tag-container align-self-center justify-content-center d-flex mt-3">
+            {
+              [scramble, sendMatch].map((bool, index) => {
+                if(index == 0) {
+                  if (scramble) {
+                    return (
+                      <div style={{width: 'fit-content', paddingLeft: '10px', paddingRight: '10px', marginRight: '10px', marginLeft: '10px'}} className="tag input">#scrambled</div>
+                    )
+                  }
+                } else {
+                  if (sendMatch) {
+                    return (
+                      <div style={{width: 'fit-content', paddingLeft: '10px', paddingRight: '10px', marginLeft: '10px', marginRight: '10px'}} className="tag input">#notified</div>
+                    )
+                  }
+                }
+              })
+            }
+          </div>
+          <img src={signedURL ? signedURL : defaultPhoto } className="mt-5 mb-5 mr-lg-5 mr-5 rounded-circle"></img>
+          
+        </div>
         <div className="d-flex flex-row justify-content-evenly mb-5">
           {
             scramble ?  (
@@ -99,9 +121,9 @@ const Profile = ({profile, hasScrambled, sendAnyway, id}) => {
           }
           {
             sendMatch ? (
-              <button className="button scramble-btn" onClick={() => setSendMatch(false)} disabled={!scramble}>Don't Send Match!</button>
+              <button className="button scramble-btn" onClick={() => setSendMatch(false)} disabled={!scramble}>Don't Notify!</button>
             ) : (
-              <button className="button scramble-btn" onClick={() => setSendMatch(true)} disabled={!scramble}>Send Match!</button>
+              <button className="button scramble-btn" onClick={() => setSendMatch(true)} disabled={!scramble}>Notify!</button>
             )
           }
         </div>
@@ -120,7 +142,7 @@ const Profile = ({profile, hasScrambled, sendAnyway, id}) => {
           <br></br>
         </div>
         <button
-          className="button save-btn"
+          className="button save-btn align-self-center"
           onClick={save}
           disabled={(scramble == hasScrambled) && (sendMatch == sendAnyway)}>
           Save
@@ -128,6 +150,9 @@ const Profile = ({profile, hasScrambled, sendAnyway, id}) => {
         <button className="back button back-btn-global" onClick={async ()=> await Router.push('/')}>Back to Search</button>
       </div>
       <style jsx>{`
+        .page {
+          width: 80vw;
+        }
         .scramble-btn {
           height: 50px;
           width: 140px;
@@ -143,14 +168,24 @@ const Profile = ({profile, hasScrambled, sendAnyway, id}) => {
         .save-btn {
           font-size: 15px;
           height: 40px;
+          width: 120px;
+          margin-bottom: 5vh;
         }
 
         .back {
           bottom: 0;
-          position: absolute;
-          width: 100vw;
+          position: sticky;
           height: 5vh;
+          margin-top: 15px;
           left: 0;
+        }
+
+        img {
+          aspect-ratio: 1/1;
+          height: 200px;
+          width: 200px;
+          align-self: center;
+          object-fit: cover;
         }
       `}</style>
     </Layout>
@@ -163,7 +198,7 @@ export const getServerSideProps = async (context) => {
     where: { uni: id },
     select: profileSelectConfig
   })
-  const session = await getServerSession(context.req, context.res, authOptions)
+  const session = await unstable_getServerSession(context.req, context.res, authOptions)
   
   const matched = await prisma.matches.findFirst({
     where: {
@@ -176,6 +211,23 @@ export const getServerSideProps = async (context) => {
     },
   })
 
+  console.log(profile.profile_photo)
+
+  let key = null
+  for (let photo in profile.profile_photo) {
+    if(photo.active){
+      key = photo.key
+    }
+  }
+
+  const signedURL =  null
+
+  if (key) {
+    const params = makeGetFileParams(key)
+    signedURL = s3.getSignedUrl('getObject', params)
+  }
+  
+
   let hasMatched = matched ? true : false
   let sendAnyway = matched && matched.send_anyways ? true : false
   let matchId = matched ? matched.id : null
@@ -185,7 +237,8 @@ export const getServerSideProps = async (context) => {
       { profile: {...makeSerializable(profile)},
         hasScrambled: hasMatched,
         sendAnyway: sendAnyway,
-        id: matchId
+        id: matchId,
+        uri: signedURL
       } 
   }
 }

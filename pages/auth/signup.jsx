@@ -1,9 +1,9 @@
-import React, { useState } from 'react'
+import React, { useState, useRef } from 'react'
 import Router from 'next/router'
 import Layout from '../../components/Layout'
 import styles from '../styles/signup.module.css'
 import { signIn } from 'next-auth/react'
-import { faBullseye } from '@fortawesome/free-solid-svg-icons'
+import ToastComponent from '../../components/ToastComponent'
 
 
 
@@ -13,11 +13,10 @@ const SignUp = () => {
   const [uni, setUNI] = useState('')
   const [password, setPassword] = useState('')
   const [email, setEmail] = useState('')
+  const toastRef = useRef();
 
   const submitData = async e => {
     e.preventDefault()
-    console.log("submitting data")
-
     try {
       const body = { first_name, last_name, uni, password, email}
       let response = await fetch(`/api/create_user`, {
@@ -25,19 +24,18 @@ const SignUp = () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
       })
+      console.log(response)
       let result = await response.json()
       if(response.status==200) {
-        let {ok, status} = await signIn("credentials", {
-            uni: result.uni,
-            password: result.password,
-            redirect: false,
-        })
-        if(ok && status==200) {
-          await Router.push('/onboarding/onboarding')
-        }
+          const email_info = { uni, email }
+          const result = await fetch('/api/verify_email', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(email_info)
+          })
+          toastRef.current.showToast("An email verification link has been sent to your mailbox", "Success")
       } else {
-        alert("this is already a user. please log in.")
-        await Router.push('/auth/signin')
+        toastRef.current.showToast("This is already a user. Please log in instead.", "Error")
       }
     } catch (error) {
       console.error(error)
@@ -46,7 +44,10 @@ const SignUp = () => {
 
   return (
     <Layout>
-      <div className={styles.page}>
+      <div style={{position: 'absolute'}}>
+        <ToastComponent ref={toastRef}/>
+      </div>
+      <div className="page">
         <form
             className={"d-flex justify-content-center flex-column"}
             onSubmit={submitData}>
@@ -100,6 +101,11 @@ const SignUp = () => {
               value="sign up!"
             />
           </form>
+          <div className={"d-flex align-items-center flex-column"}>
+            <a className={["d-flex justify-content-center",styles.link].join(" ")} href="#" onClick={() => Router.push('/auth/signin')}>
+              Login
+            </a>
+          </div>
       </div>
     </Layout>
   )

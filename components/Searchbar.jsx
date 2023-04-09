@@ -1,53 +1,88 @@
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import { faSearch } from "@fortawesome/free-solid-svg-icons"
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { useSession } from 'next-auth/react'
 
 const Searchbar = props => {
-    const {setResult} = props
+    const {setResult, options} = props
     const [uni, setUni] = useState('')
+    const [dropdownOptions, setDropdown] = useState([])
     const {data: session} = useSession()
+
+    useEffect(() => {
+        const filter = options.filter((item) => {
+            const searchTerm = uni.toLowerCase()
+            return searchTerm && item.startsWith(searchTerm)
+        }).slice(0,10)
+        setDropdown(filter)
+    }, [uni])
 
 
     const handleSubmit = async e => {
         e.preventDefault()
-        if(uni.trim() == 'suggested' || uni.trim() == 'Suggested') {
-            getRecommendations()
-        } else {
-            searchStudent()
-        }
+        searchStudent()
         
     }
     
     const searchStudent = async () => {
         let url = "/api/students?self="+session.user.uni+"&search="+uni
         let result = await fetch(url)
-        let data = await result.json()
-        console.log(data)
-        setResult(data)
-    }
-
-    const getRecommendations = async () => {
-        console.log("geting recommendations")
+        result = await result.json()
+        let r = {
+            query: uni,
+            data: result
+        }
+        setResult(r)
     }
 
     return (
-            <form onSubmit={handleSubmit} className="row flex-row justify-content-center mt-md-5">
+        <div className="search-container">
+            <form onSubmit={handleSubmit} style={{width: '100%'}}className="d-flex flex-row mt-md-5">
                 <input 
                     autoFocus
-                    className="input searchbar col-md-6 col-11 col-xl-5 flex-wrap"
+                    onBlur={()=>setDropdown([])}
+                    className="input searchbar"
                     type="text"
-                    placeholder="Search uni or type 'suggested' for recommendations"
+                    style={{width:'inherit'}}
+                    placeholder="Search who you want to scramble by uni"
                     onChange={(e)=>setUni(e.target.value)}
                     value={uni}> 
                     </input>
-                <button type="submit" className="input search-btn justify-content-center align-items-center col-1"><FontAwesomeIcon icon={faSearch} /></button>
-                <style jsx>{`
+                <button type="submit" className="input search-btn justify-content-center align-items-center"><FontAwesomeIcon icon={faSearch} /></button>
+            </form>
+            <div style={{width: 'inherit', position: 'relative'}}>
+                    {
+                        dropdownOptions.map((item, index) => (
+                            <div className='dropdown-item'
+                                onMouseDown={() => setUni(item)}
+                                key={index}>
+                                {item}
+                            </div>
+                        ))
+                    }
+            </div>
+            <style jsx>{`
                     form {
                         height: 50px;
-                        width: 100vw;
                         flex-wrap: nowrap;
+                    }
+                    .dropdown-item {
+                        cursor: pointer;
+                        height: 40px;
+                        width: 100%;
+                        align-items: center;
+                        display: flex;
+                        position: absolute;
+                        background-color: #f6edee;
+                        padding-left: 20px;
+                        border-bottom: 1px solid;
+                        color: rgb(118, 118, 118);
+                    }
+
+                    .dropdown-item:hover {
+                        background-color: #e38eaf;
+                        color: white;
                     }
                     .searchbar {
                         border: 0px;
@@ -65,8 +100,8 @@ const Searchbar = props => {
                         position: absolute;
                         right: 0;
                     }
-                `}</style>
-            </form>
+            `}</style>
+        </div>
     )
 }
 

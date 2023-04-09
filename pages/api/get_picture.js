@@ -24,13 +24,22 @@ export default async function handle(req, res) {
         }
     })
 
-    
-    const params = makeGetFileParams(profile.key)
+    console.log(profile)
 
-    const signedURL = s3.getSignedUrl('getObject', params)
-	return res.json({
-		status: 'ok',
-		data: signedURL
-	})
+    if (profile) {
+        const params = makeGetFileParams(profile?.key)
+        const signedURL = s3.getSignedUrl('getObject', params)
+        return res.json({
+            status: 'ok',
+            data: signedURL
+        })
+    } else {
+        return res.json({
+            status: 'ok',
+            data: ''
+        })
+    }
+    
+    
 }
 

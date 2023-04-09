@@ -21,6 +21,7 @@ model User {
   bio String?
   quote String?
   zodiac String?
+  status String @default("unconfirmed")
   created_date DateTime @default(now())
   profile_photo ProfilePhoto[] @relation("user")
   matcher Matches[] @relation("matcher")

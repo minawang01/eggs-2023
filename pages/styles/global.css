@@ -24,6 +24,11 @@ input:focus-visible {
     outline: none;
 }
 
+.header {
+    color: var(--accent-color-pink);
+    font-size: 30px;
+}
+
 
 a:hover {
     text-decoration: underline;
@@ -49,5 +54,44 @@ a:hover {
 }
 
 .page {
-    padding-top: 8vh;
+    padding-top: 5vh;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
 }
+
+img {
+    aspect-ratio: 1/1;
+}
+
+.textinput {
+    padding: 0.5rem;
+    border: 0rem;
+    background-color: #f6edee;
+    min-width: 250px;
+    align-self: center;
+    height: 50px;
+  }
+
+.submit {
+    width: 250px;
+    align-self: center;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    border-radius: 0;
+    border: 5px solid #f6edee;
+    background-color: white;
+    height: 50px;
+}
+
+.login {
+    margin-bottom: 40px;
+    margin-top: 40px;
+    color: #e38eaf;
+}
+
+.link {
+    color: #e38eaf;
+    text-decoration: none;
+    width:max-content;
+  }
