@@ -13,5 +13,5 @@ export default withAuth({
 });
 
 export const config = { 
-    matcher: ['/onboarding', '/explanation', '/match_list', '/list', '/profile/:path*']
+    matcher: ['/','/onboarding', '/explanation', '/match_list', '/list', '/profile/:path*']
 }
