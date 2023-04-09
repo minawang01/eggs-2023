@@ -24,7 +24,6 @@ const SignUp = () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
       })
-      console.log(response)
       let result = await response.json()
       if(response.status==200) {
           const email_info = { uni, email }

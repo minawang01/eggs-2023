@@ -107,8 +107,6 @@ export const getServerSideProps = async (context) => {
     }
   }
 
-  console.log(profiles)
-
   return { 
     props: 
       { profiles: profiles,

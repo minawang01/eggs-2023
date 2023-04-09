@@ -39,7 +39,6 @@ const Onboarding = ({profile, url}) => {
         updates.key = res
       }
       const id = session.user.id
-      console.log(id)
       const response = await fetch('/api/update_user', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -150,8 +149,6 @@ export const getServerSideProps = async (context) => {
     const params = makeGetFileParams(curr_photo?.key)
     url = s3.getSignedUrl('getObject', params)
   }
-
-  console.log(url)
 
   return { 
     props: 

@@ -62,9 +62,7 @@ const Profile = ({profile, hasScrambled, sendAnyway, id, uri:signedURL}) => {
       headers: {"Content-Type": "application/json"},
       body: JSON.stringify(body)
     })
-    console.log(result)
     const res = await result.json()
-    console.log(res)
     if(res) {
       if(url=='unmatch') {
         id = null
@@ -210,8 +208,6 @@ export const getServerSideProps = async (context) => {
       created_date: 'desc',
     },
   })
-
-  console.log(profile.profile_photo)
 
   let key = null
   for (let photo in profile.profile_photo) {

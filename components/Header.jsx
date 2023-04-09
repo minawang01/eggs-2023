@@ -29,16 +29,13 @@ const Header = () => {
   useEffect (() => {
     async function getPhoto () {
       try {
-        console.log(session)
         const result = await fetch('/api/get_picture', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({id: session?.user.id})
         })
         const res = await result.json()
-        console.log(res)
         if (res.data) {
-          console.log("set")
           setProfile(res.data)
         }
       } catch(err) {

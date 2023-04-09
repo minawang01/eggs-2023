@@ -10,7 +10,6 @@ const EnterEmail = () => {
 
     const submitData = async e => {
         e.preventDefault()
-        console.log("sending")
         const result = await fetch('/api/reset_password', {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},

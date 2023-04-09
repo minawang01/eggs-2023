@@ -11,13 +11,11 @@ const RegenerateToken = (props) => {
 
     const submitData = async e => {
         e.preventDefault()
-        console.log("sending")
         const result = await fetch('/api/verify_email', {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
             body: JSON.stringify({uni, email})
         })
-        console.log(result)
         
         if(result.status==200) {
             toastRef.current.showToast("Successfully regenerated token! Check your email :)", "Success")
