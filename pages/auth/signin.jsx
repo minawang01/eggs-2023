@@ -30,11 +30,6 @@ const SignIn = () => {
     }
   }
 
-  const resendLink = async e => {
-    console.log("must resend link")
-
-  }
-
   return (
     <Layout>
       <div style={{position:'absolute'}}>
