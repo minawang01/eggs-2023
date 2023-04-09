@@ -4,6 +4,7 @@ import prisma from '../../../lib/prisma'
 
 
 export const authOptions = {
+    secret: "tIGzGoy3pWzN74Qx960Qwn9WrNfX7M0oSS9WSh35JrA",//process.env.NEXTAUTH_SECRET,
     providers: [
         CredentialsProvider({
             name: 'Credentials',
@@ -51,9 +52,7 @@ export const authOptions = {
             }
             return token
         },
-    },
-    // fix
-    secret: process.env.NEXTAUTH_SECRET,
+    },  
 }
 
 export default NextAuth(authOptions)
