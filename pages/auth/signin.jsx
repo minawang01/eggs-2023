@@ -23,6 +23,7 @@ const SignIn = () => {
         const error = JSON.parse(response.error)
         toastRef.current.showToast(error.message, "Error");
       } else {
+        console.log("router push")
         await Router.push('/')
       }
     } catch (error) {
