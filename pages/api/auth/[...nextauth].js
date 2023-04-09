@@ -35,8 +35,7 @@ export const authOptions = {
         })
     ],
     pages: {
-        //signIn: '/auth/signin',
-        signOut: '/auth/signIn'
+        signIn: '/auth/signin',
     },
     session: {
         jwt: true,
