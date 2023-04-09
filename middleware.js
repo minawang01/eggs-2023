@@ -1,4 +1,4 @@
-export {withAuth } from 'next-auth/middleware'
+import { withAuth } from 'next-auth/middleware'
 
 console.log(process.env.NEXTAUTH_SECRET)
 
