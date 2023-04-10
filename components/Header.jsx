@@ -82,9 +82,18 @@ const Header = () => {
         </Container>
       </Navbar>
       ) : (
-        <>
+        <Navbar expand="lg" style={{backgroundColor: '#f6edee', marginTop: '-10px', paddingBottom: '0'}}>
+        <Container>
           <Countdown/>
-        </>
+            <Nav>
+              <Nav.Link 
+                    style={{
+                    marginLeft: '20px',
+                    textAlign: 'end'
+                  }} onClick={() => Router.push('/auth/signin')}>Sign In</Nav.Link>
+            </Nav>
+        </Container>
+      </Navbar>
       )
     } 
     <style jsx>{`
