@@ -4,9 +4,10 @@ console.log(process.env.NEXTAUTH_SECRET)
 
 export default withAuth({
     callbacks: {
-        authorized: ({ token }) => {
-          console.log("Authorized callback, token: ", token);
-          return !!token;
+        authorized: (p) => {
+          console.log(Object.keys(p))
+          console.log("Authorized callback, token: ", p.token);
+          return !!p.token;
         },
     },
     secret: process.env.NEXTAUTH_SECRET,

@@ -1,10 +1,11 @@
 import NextAuth from "next-auth";
 import CredentialsProvider  from "next-auth/providers/credentials";
 import prisma from '../../../lib/prisma'
+import { signIn } from "next-auth/react";
 
 
 export const authOptions = {
-    secret: "tIGzGoy3pWzN74Qx960Qwn9WrNfX7M0oSS9WSh35JrA",//process.env.NEXTAUTH_SECRET,
+    secret: process.env.NEXTAUTH_SECRET,//"oj53UuSPRm4Zl7KB9e8eIQ0hygFKvdPm7bIlk23oTv4=", //"tIGzGoy3pWzN74Qx960Qwn9WrNfX7M0oSS9WSh35JrA", process.env.NEXTAUTH_SECRET,
     providers: [
         CredentialsProvider({
             name: 'Credentials',
@@ -40,6 +41,7 @@ export const authOptions = {
     },
     session: {
         jwt: true,
+        secret: process.env.NEXTAUTH_SECRET,
     },
     callbacks: {
         async session({session, token}) {
