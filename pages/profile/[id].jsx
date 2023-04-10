@@ -140,12 +140,19 @@ const Profile = ({profile, hasScrambled, sendAnyway, id, uri:signedURL}) => {
           }
           <br></br>
         </div>
-        <button
-          className="button save-btn align-self-center"
-          onClick={save}
-          disabled={(scramble == hasScrambled) && (sendMatch == sendAnyway)}>
-          Save
-        </button>
+        {
+          (session?.user && session?.user.uni != profile.uni) ? (
+            <button
+              className="button save-btn align-self-center"
+              onClick={save}
+              disabled={(scramble == hasScrambled) && (sendMatch == sendAnyway)}>
+              Save
+            </button>
+          ) :
+          (
+            <></>
+          )
+        }
         <button className="back button back-btn-global" onClick={async ()=> await Router.push('/')}>Back to Search</button>
       </div>
       <style jsx>{`
@@ -199,7 +206,7 @@ export const getServerSideProps = async (context) => {
   })
   const session = await getServerSession(context.req, context.res, authOptions)
 
-  const matched = null
+  let matched = null
   if (session?.user) {
     matched = await prisma.matches.findFirst({
       where: {
