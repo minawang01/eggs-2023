@@ -12,6 +12,7 @@ export default withAuth({
     secret: process.env.NEXTAUTH_SECRET,
 });
 
-export const config = { 
-    matcher: ['/onboarding', '/match_list', '/list', '/profile/:path*']
+export const config = {
+    matcher: ['/onboarding', '/match_list', '/profile/:path*']
+
 }

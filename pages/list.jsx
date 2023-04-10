@@ -2,13 +2,16 @@ import Layout from "../components/Layout"
 import ProfileCardComponent from "../components/ProfileCardComponent"
 import Router from "next/router"
 import { profilePillSelectConfig } from "../lib/constants"
-import { unstable_getServerSession } from "next-auth"
+import { getServerSession } from "next-auth"
 import { makeGetFileParams, s3 } from "./api/s3"
 import { authOptions } from "./api/auth/[...nextauth]"
 import prisma from "../lib/prisma"
+import { useSession } from "next-auth/react"
 
 
 const List = ({scrambles}) => {
+    const {data: session} = useSession()
+
     return (
         <Layout>
             <div className="page">
@@ -28,7 +31,7 @@ const List = ({scrambles}) => {
                                     handleClick={()=> Router.push('/profile/'+s.profile.uni)}/>
                             )
                             
-                          }) : <div>You have no people you are scrambling yet</div>
+                          }) : <div>{session ? "You have no people you are scrambling yet" : "You are not logged in. Log in to start scrambling!"}</div>
                     }
                 </div>
             </div>     
@@ -46,31 +49,34 @@ const List = ({scrambles}) => {
 
 export const getServerSideProps = async (context) => {
 
-    const session = await unstable_getServerSession(context.req, context.res, authOptions)
-  
-    let scrambles = await prisma.matches.findMany({
-      where: {
-        matcherUni: session.user.uni,
-        end_date: null 
-      },
-    })
+    const session = await getServerSession(context.req, context.res, authOptions)
+    let scrambles = []
 
-    for (let s in scrambles) {
-        let uni = scrambles[s].matcheeUni
-        let prof = await prisma.user.findUnique( {
-            where: {
-                uni: uni
-            },
-            select: profilePillSelectConfig
+    if (session) {
+        scrambles = await prisma.matches.findMany({
+        where: {
+            matcherUni: session.user.uni,
+            end_date: null 
+        },
         })
-        let photo = prof.profile_photo.filter((photo) => photo.active)[0]
-        if (photo) {
-            const params = makeGetFileParams(photo?.key)
-            scrambles[s].url = s3.getSignedUrl('getObject', params)
+
+        for (let s in scrambles) {
+            let uni = scrambles[s].matcheeUni
+            let prof = await prisma.user.findUnique( {
+                where: {
+                    uni: uni
+                },
+                select: profilePillSelectConfig
+            })
+            let photo = prof.profile_photo.filter((photo) => photo.active)[0]
+            if (photo) {
+                const params = makeGetFileParams(photo?.key)
+                scrambles[s].url = s3.getSignedUrl('getObject', params)
+            }
+            delete prof.profile_photo
+            delete scrambles[s].created_date
+            scrambles[s].profile = prof
         }
-        delete prof.profile_photo
-        delete scrambles[s].created_date
-        scrambles[s].profile = prof
     }
   
     return { 
