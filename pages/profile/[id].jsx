@@ -4,7 +4,7 @@ import { makeSerializable } from '../../lib/util'
 import prisma from '../../lib/prisma';
 import InfoComponent from '../../components/InfoComponent';
 import { profileSelectConfig, profileInfo, infoToValue, defaultPhoto } from '../../lib/constants';
-import {unstable_getServerSession} from 'next-auth/next';
+import { getServerSession } from 'next-auth/next';
 import { authOptions } from '../api/auth/[...nextauth]';
 import { useState } from 'react';
 import { useSession } from 'next-auth/react';
@@ -101,23 +101,31 @@ const Profile = ({profile, hasScrambled, sendAnyway, id, uri:signedURL}) => {
           <img src={signedURL ? signedURL : defaultPhoto } className="mt-5 mb-5 mr-lg-5 mr-5 rounded-circle"></img>
           
         </div>
-        <div className="d-flex flex-row justify-content-evenly mb-5">
-          {
-            scramble ?  (
-              <button className="button scramble-btn" onClick={() => {setScramble(false); setSendMatch(false)}}>UnScramble!</button>  
-            ) : 
+        {
+          (session?.user && session?.user.uni != profile.uni) ?
             (
-              <button className="button scramble-btn" onClick={() => setScramble(true)}>Scramble!</button>
+              <div className="d-flex flex-row justify-content-evenly mb-5">
+                {
+                  scramble ?  (
+                    <button className="button scramble-btn" onClick={() => {setScramble(false); setSendMatch(false)}}>UnScramble!</button>  
+                  ) : 
+                  (
+                    <button className="button scramble-btn" onClick={() => setScramble(true)}>Scramble!</button>
+                  )
+                }
+                {
+                  sendMatch ? (
+                    <button className="button scramble-btn" onClick={() => setSendMatch(false)} disabled={!scramble}>Don't Notify!</button>
+                  ) : (
+                    <button className="button scramble-btn" onClick={() => setSendMatch(true)} disabled={!scramble}>Notify!</button>
+                  )
+                }
+              </div>
+            ) :
+            (
+              <></>
             )
-          }
-          {
-            sendMatch ? (
-              <button className="button scramble-btn" onClick={() => setSendMatch(false)} disabled={!scramble}>Don't Notify!</button>
-            ) : (
-              <button className="button scramble-btn" onClick={() => setSendMatch(true)} disabled={!scramble}>Notify!</button>
-            )
-          }
-        </div>
+        }
         <div className="info-container d-flex flex-column">
           {
             profileInfo.map((element, index) => {
@@ -189,18 +197,21 @@ export const getServerSideProps = async (context) => {
     where: { uni: id },
     select: profileSelectConfig
   })
-  const session = await unstable_getServerSession(context.req, context.res, authOptions)
-  
-  const matched = await prisma.matches.findFirst({
-    where: {
-      matcherUni: session.user.uni ,
-      matcheeUni: id,
-      end_date: null,
-    },
-    orderBy: {
-      created_date: 'desc',
-    },
-  })
+  const session = await getServerSession(context.req, context.res, authOptions)
+
+  const matched = null
+  if (session?.user) {
+    matched = await prisma.matches.findFirst({
+      where: {
+        matcherUni: session.user.uni ,
+        matcheeUni: id,
+        end_date: null,
+      },
+      orderBy: {
+        created_date: 'desc',
+      },
+    })
+  }
 
   let key = null
   for (let photo in profile.profile_photo) {
