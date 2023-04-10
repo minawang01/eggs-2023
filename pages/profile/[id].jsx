@@ -240,7 +240,7 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, uri:signedURL}) =>
                 border: '5px solid #f6edee',
                 backgroundColor: 'white'}}
               className="button save-btn align-self-center"
-              onClick={save}
+              //onClick={()}
               disabled={(scramble == hasScrambled) && (sendMatch == sendAnyway)}>
               Save
             </button>
