@@ -6,14 +6,17 @@ import InfoComponent from '../../components/InfoComponent';
 import { profileSelectConfig, profileInfo, infoToValue, defaultPhoto } from '../../lib/constants';
 import { getServerSession } from 'next-auth/next';
 import { authOptions } from '../api/auth/[...nextauth]';
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { useSession } from 'next-auth/react';
 import { makeGetFileParams, s3 } from '../api/s3';
+import ToastComponent from "../../components/ToastComponent"
+
 
 const Profile = ({profile, hasScrambled, sendAnyway, id, uri:signedURL}) => {
   const {data: session} = useSession()
   const [scramble, setScramble] = useState(hasScrambled)
   const [sendMatch, setSendMatch] = useState(sendAnyway)
+  const toastRef = useRef()
 
   const save = async e => {
     e.preventDefault()
@@ -74,8 +77,19 @@ const Profile = ({profile, hasScrambled, sendAnyway, id, uri:signedURL}) => {
     }
   }
 
+  const handleNotifyClick = () => {
+    if(!scramble) {
+      toastRef.current.showToast("You must be scrambling someone if you plan on notifying them!", "Error")
+    } else {
+      setSendMatch(true)
+    }
+  }
+
   return (
     <Layout>
+      <div>
+        <ToastComponent ref={toastRef}/>
+      </div>
       <div className="page d-flex flex-column px-md-5">
         <div className="d-flex flex-column justify-content-end">
           <div className="header d-flex justify-content-center">{profile.uni}</div>
@@ -117,7 +131,7 @@ const Profile = ({profile, hasScrambled, sendAnyway, id, uri:signedURL}) => {
                   sendMatch ? (
                     <button className="button scramble-btn" onClick={() => setSendMatch(false)} disabled={!scramble}>Don't Notify!</button>
                   ) : (
-                    <button className="button scramble-btn" onClick={() => setSendMatch(true)} disabled={!scramble}>Notify!</button>
+                    <button className="button scramble-btn" onClick={handleNotifyClick} disabled={!scramble}>Notify!</button>
                   )
                 }
               </div>
@@ -143,6 +157,9 @@ const Profile = ({profile, hasScrambled, sendAnyway, id, uri:signedURL}) => {
         {
           (session?.user && session?.user.uni != profile.uni) ? (
             <button
+              style={{
+                border: '5px solid #f6edee',
+                backgroundColor: 'white'}}
               className="button save-btn align-self-center"
               onClick={save}
               disabled={(scramble == hasScrambled) && (sendMatch == sendAnyway)}>
