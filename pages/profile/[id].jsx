@@ -67,13 +67,6 @@ const Profile = ({profile, hasScrambled, sendAnyway, id, uri:signedURL}) => {
       if(url=='unmatch') {
         id = null
       }
-      /*  sendAnyway = false
-        hasScrambled = false
-      } else {
-        id = res.id
-        hasScrambled = true
-        sendAnyway = res.send_anyways
-      }*/
       hasScrambled = scramble
       sendAnyway = sendMatch
     } else {

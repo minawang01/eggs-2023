@@ -6,7 +6,7 @@ import Searchbar from '../components/Searchbar'
 import prisma from '../lib/prisma'
 import { searchExplanation,profilePillSelectConfig } from '../lib/constants'
 import Router from 'next/router'
-import { unstable_getServerSession } from 'next-auth'
+import { getServerSession } from 'next-auth'
 import { authOptions } from './api/auth/[...nextauth]'
 import { makeGetFileParams, s3 } from './api/s3'
 
@@ -62,7 +62,6 @@ const Home = ({profiles, scramble_list, notify_list}) => {
 }
 
 export const getServerSideProps = async (context) => {
-  console.log("hello index")
   let profiles = await prisma.user.findMany({
     where: {
         status: 'confirmed'
@@ -85,21 +84,22 @@ export const getServerSideProps = async (context) => {
   })
 
 
-  const session = await unstable_getServerSession(context.req, context.res, authOptions)
-
-  const scrambles = await prisma.matches.findMany({
-    where: {
-      matcherUni: session.user.uni,
-      end_date: null 
-    },
-  })
-
+  const session = await getServerSession(context.req, context.res, authOptions)
   const scramble_list = []
   const notify_list = []
-  for (let s in scrambles) {
-    scramble_list.push(scrambles[s].matcheeUni)
-    if (scrambles[s].send_anyways) {
-      notify_list.push(scrambles[s].matcheeUni)
+
+  if (session) {
+    const scrambles = await prisma.matches.findMany({
+      where: {
+        matcherUni: session.user.uni,
+        end_date: null 
+      },
+    })
+    for (let s in scrambles) {
+      scramble_list.push(scrambles[s].matcheeUni)
+      if (scrambles[s].send_anyways) {
+        notify_list.push(scrambles[s].matcheeUni)
+      }
     }
   }
 
