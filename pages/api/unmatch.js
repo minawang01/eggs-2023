@@ -3,10 +3,8 @@ import prisma from '../../lib/prisma'
 export default async function handle(req, res) {
     const {id} = req.body
 
-    let update = null
-
     try {
-        update = await prisma.matches.update( {
+        await prisma.matches.update( {
             where: {
                 id: id
             },
@@ -18,5 +16,5 @@ export default async function handle(req, res) {
         console.log(err)
         return res.status(400)
     }
-    return res.status(200).json(update)
+    return res.status(200)
 }

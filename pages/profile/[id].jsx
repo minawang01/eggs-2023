@@ -15,10 +15,13 @@ import ToastComponent from "../../components/ToastComponent"
 const Profile = ({profile, hasScrambled, sendAnyway, id, uri:signedURL}) => {
   const {data: session} = useSession()
   const [scramble, setScramble] = useState(hasScrambled)
-  const [sendMatch, setSendMatch] = useState(sendAnyway)
+  const [sendMatch, setNotify] = useState(sendAnyway)
+  const [id, setID] = useState(id ? id : null)
   const toastRef = useRef()
+  const errorMessage = "Unable to save changes"
+  const successMessage = "Matches updated successfully"
 
-  const save = async e => {
+  /*const save = async e => {
     e.preventDefault()
     let url = ""
     let body = null
@@ -75,13 +78,89 @@ const Profile = ({profile, hasScrambled, sendAnyway, id, uri:signedURL}) => {
     } else {
       console.log("error")
     }
+  }*/
+
+  const apiRequest = async (url, body) => {
+    const result = await fetch('/api/'+url, {
+      method: 'POST',
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(body)
+    })
+    return await result.json()
   }
 
-  const handleNotifyClick = () => {
+  const handleScramble = async e => {
+    e.preventDefault()
+    let body = {}
+    if (id) {
+      body = {
+        matcher: session.user.uni,
+        matchee: profile.uni,
+        old_match: id,
+        //send_anyways: false
+      }
+    } else {
+      body = {
+        //send_anyways: false,
+        matcher: session.user.uni,
+        matchee: profile.uni,
+        old_match: null,
+      }
+    }
+    const result = await apiRequest('match', body)
+    console.log(result)
+    if (result) {
+      toastRef.current.showToast(successMessage, "Success")
+      setScramble(true)
+      setID(result.id)
+    } else {
+      toastRef.current.showToast(errorMessage, "Error")
+    }
+  }
+
+  const handleUnscramble = async e => {
+    e.preventDefault()
+    const result = await apiRequest('unmatch', {id:id})
+    console.log(result)
+    if (result) {
+      toastRef.current.showToast(successMessage, "Success")
+      setScramble(false)
+      setNotify(false)
+      setID(null)
+    } else {
+      toastRef.current.showToast(errorMessage, "Error")
+    }
+  }
+
+  const handleDontNotify = async e => {
+    e.preventDefault()
+    const body = {
+      id: id,
+      send_anyways: false
+    }
+    const result = await apiRequest('update_match', body)
+    if (result) {
+      setNotify(false)
+    } else {
+      toastRef.current.showToast(errorMessage, "Error")
+    }
+  }
+
+  const handleNotify = async (e) => {
+    e.preventDefault()
     if(!scramble) {
       toastRef.current.showToast("You must be scrambling someone if you plan on notifying them!", "Error")
     } else {
-      setSendMatch(true)
+      const body = {
+        id: id,
+        send_anyways: true
+      }
+      const result = await apiRequest('update_match', body)
+      if (result) {
+        setNotify(true)
+      } else {
+        toastRef.current.showToast(errorMessage, "Error")
+      }
     }
   }
 
@@ -121,17 +200,17 @@ const Profile = ({profile, hasScrambled, sendAnyway, id, uri:signedURL}) => {
               <div className="d-flex flex-row justify-content-evenly mb-5">
                 {
                   scramble ?  (
-                    <button className="button scramble-btn" onClick={() => {setScramble(false); setSendMatch(false)}}>UnScramble!</button>  
+                    <button className="button scramble-btn" onClick={handleUnscramble}>UnScramble!</button>  
                   ) : 
                   (
-                    <button className="button scramble-btn" onClick={() => setScramble(true)}>Scramble!</button>
+                    <button className="button scramble-btn" onClick={handleScramble}>Scramble!</button>
                   )
                 }
                 {
                   sendMatch ? (
-                    <button className="button scramble-btn" onClick={() => setSendMatch(false)} disabled={!scramble}>Don't Notify!</button>
+                    <button className="button scramble-btn" onClick={handleDontNotify} disabled={!scramble}>Don't Notify!</button>
                   ) : (
-                    <button className="button scramble-btn" onClick={handleNotifyClick} disabled={!scramble}>Notify!</button>
+                    <button className="button scramble-btn" onClick={handleNotify} disabled={!scramble}>Notify!</button>
                   )
                 }
               </div>
