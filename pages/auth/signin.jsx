@@ -13,8 +13,6 @@ const SignIn = () => {
 
   const submitData = async e => {
     e.preventDefault()
-    console.log(process.env.NEXTAUTH_URL)
-    console.log(process.env.NEXTAUTH_SECRET)
     try {
       const response = await signIn("credentials", {
         uni: uni,
@@ -25,7 +23,6 @@ const SignIn = () => {
         const error = JSON.parse(response.error)
         toastRef.current.showToast(error.message, "Error");
       } else {
-        console.log("router push")
         await Router.push('/')
       }
     } catch (error) {
