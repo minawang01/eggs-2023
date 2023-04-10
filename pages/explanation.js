@@ -3,7 +3,7 @@ import Layout from '../components/Layout'
 import { useSession } from "next-auth/react"
 import Router from "next/router"
 
-const Explanation = props => {
+const Explanation = () => {
     const {data:session} = useSession()
 
     return (
@@ -16,7 +16,7 @@ const Explanation = props => {
                         <div key={index} className="explanation">{index+1}. {element}</div>
                     )
                 })}
-                <button onClick={() => Router.push('/')}className="button scramble-btn">Start Scrambling!</button>
+                <button onClick={() => {session?.user ? Router.push('/') : Router.push('/auth/signin')}}className="button scramble-btn">Start Scrambling!</button>
             </div>
         <style jsx>{`
             div {
