@@ -144,6 +144,7 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, uri:signedURL}) =>
     console.log(result)
     if (result.ok) {
       setNotify(false)
+      toastRef.current.showToast(successMessage, "Error")
     } else {
       toastRef.current.showToast(errorMessage, "Error")
     }
@@ -162,6 +163,7 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, uri:signedURL}) =>
       console.log(result)
       if (result.ok) {
         setNotify(true)
+        toastRef.current.showToast(successMessage, "Error")
       } else {
         toastRef.current.showToast(errorMessage, "Error")
       }
