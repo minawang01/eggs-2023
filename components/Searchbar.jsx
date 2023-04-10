@@ -20,7 +20,7 @@ const Searchbar = props => {
     const handleSubmit = async e => {
         e.preventDefault()
         searchStudent()
-        
+        setDropdown([])
     }
     
     const searchStudent = async () => {
