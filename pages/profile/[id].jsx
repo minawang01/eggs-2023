@@ -4,78 +4,111 @@ import { makeSerializable } from '../../lib/util'
 import prisma from '../../lib/prisma';
 import InfoComponent from '../../components/InfoComponent';
 import { profileSelectConfig, profileInfo, infoToValue, defaultPhoto } from '../../lib/constants';
-import {unstable_getServerSession} from 'next-auth/next';
+import { getServerSession } from 'next-auth/next';
 import { authOptions } from '../api/auth/[...nextauth]';
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { useSession } from 'next-auth/react';
 import { makeGetFileParams, s3 } from '../api/s3';
+import ToastComponent from "../../components/ToastComponent"
 
-const Profile = ({profile, hasScrambled, sendAnyway, id, uri:signedURL}) => {
+
+const Profile = ({profile, hasScrambled, sendAnyway, matchId, uri:signedURL}) => {
   const {data: session} = useSession()
   const [scramble, setScramble] = useState(hasScrambled)
-  const [sendMatch, setSendMatch] = useState(sendAnyway)
+  const [sendMatch, setNotify] = useState(sendAnyway)
+  const [id, setID] = useState(matchId ? matchId : null)
+  const toastRef = useRef()
+  const errorMessage = "Unable to save changes"
+  const successMessage = "Matches updated successfully"
 
-  const save = async e => {
-    e.preventDefault()
-    let url = ""
-    let body = null
-    if(id) {
-      if(scramble == hasScrambled) {
-        // modify existing match
-        body = {
-          id: id,
-          send_anyways: sendMatch
-        }
-        url = 'update_match'
-      } else {
-        if(scramble) {
-          // create new scramble + close the old one if it existed
-          body = {
-            matcher: session.user.uni,
-            matchee: profile.uni,
-            old_match: id,
-            send_anyways: sendMatch
-          }
-          url = 'match'
-        } else {
-          // kill old match
-          body = {
-            id: id,
-          }
-          url = 'unmatch'
-        }
-      }
-    } else if (scramble != hasScrambled) {
-      // create a match
-      if (scramble) {
-        url = 'match'
-        body = {
-          send_anyways: sendMatch,
-          matcher: session.user.uni,
-          matchee: profile.uni,
-          old_match: null,
-        }
-      } 
-    }
+  const apiRequest = async (url, body) => {
     const result = await fetch('/api/'+url, {
       method: 'POST',
       headers: {"Content-Type": "application/json"},
       body: JSON.stringify(body)
     })
-    const res = await result.json()
-    if(res) {
-      if(url=='unmatch') {
-        id = null
+    return result
+  }
+
+  const handleScramble = async e => {
+    e.preventDefault()
+    let body = {}
+    if (id) {
+      body = {
+        matcher: session.user.uni,
+        matchee: profile.uni,
+        old_match: id,
       }
-      hasScrambled = scramble
-      sendAnyway = sendMatch
     } else {
-      console.log("error")
+      body = {
+        matcher: session.user.uni,
+        matchee: profile.uni,
+        old_match: null,
+      }
+    }
+    const result = await apiRequest('match', body)
+    if (result.ok) {
+      toastRef.current.showToast(successMessage, "Success")
+      setScramble(true)
+      const res = await result.json()
+      setID(res.id)
+    } else {
+      toastRef.current.showToast(errorMessage, "Error")
+    }
+  }
+
+  const handleUnscramble = async e => {
+    e.preventDefault()
+    const result = await apiRequest('unmatch', {id:id})
+    if (result.ok) {
+      toastRef.current.showToast(successMessage, "Success")
+      setScramble(false)
+      setNotify(false)
+      setID(null)
+    } else {
+      toastRef.current.showToast(errorMessage, "Error")
+    }
+  }
+
+  const handleDontNotify = async e => {
+    e.preventDefault()
+    const body = {
+      id: id,
+      send_anyways: false
+    }
+    const result = await apiRequest('update_match', body)
+    if (result.ok) {
+      setNotify(false)
+      toastRef.current.showToast(successMessage, "Success")
+    } else {
+      toastRef.current.showToast(errorMessage, "Error")
+    }
+  }
+
+  const handleNotify = async (e) => {
+    e.preventDefault()
+    if(!scramble) {
+      toastRef.current.showToast("You must be scrambling someone if you plan on notifying them!", "Error")
+    } else {
+      const body = {
+        id: id,
+        send_anyways: true
+      }
+      const result = await apiRequest('update_match', body)
+      if (result.ok) {
+        setNotify(true)
+        toastRef.current.showToast(successMessage, "Success")
+      } else {
+        toastRef.current.showToast(errorMessage, "Error")
+      }
     }
   }
 
   return (
     <Layout>
+      <div style={{position: 'absolute'}}>
+        <ToastComponent ref={toastRef}/>
+      </div>
       <div className="page d-flex flex-column px-md-5">
         <div className="d-flex flex-column justify-content-end">
           <div className="header d-flex justify-content-center">{profile.uni}</div>
@@ -101,23 +134,31 @@ const Profile = ({profile, hasScrambled, sendAnyway, id, uri:signedURL}) => {
           <img src={signedURL ? signedURL : defaultPhoto } className="mt-5 mb-5 mr-lg-5 mr-5 rounded-circle"></img>
           
         </div>
-        <div className="d-flex flex-row justify-content-evenly mb-5">
-          {
-            scramble ?  (
-              <button className="button scramble-btn" onClick={() => {setScramble(false); setSendMatch(false)}}>UnScramble!</button>  
-            ) : 
+        {
+          (session?.user && session?.user.uni != profile.uni) ?
             (
-              <button className="button scramble-btn" onClick={() => setScramble(true)}>Scramble!</button>
+              <div className="d-flex flex-row justify-content-evenly mb-5">
+                {
+                  scramble ?  (
+                    <button className="button scramble-btn" onClick={handleUnscramble}>UnScramble!</button>  
+                  ) : 
+                  (
+                    <button className="button scramble-btn" onClick={handleScramble}>Scramble!</button>
+                  )
+                }
+                {
+                  sendMatch ? (
+                    <button className="button scramble-btn" onClick={handleDontNotify} disabled={!scramble}>Don't Notify!</button>
+                  ) : (
+                    <button className="button scramble-btn" onClick={handleNotify} disabled={!scramble}>Notify!</button>
+                  )
+                }
+              </div>
+            ) :
+            (
+              <></>
             )
-          }
-          {
-            sendMatch ? (
-              <button className="button scramble-btn" onClick={() => setSendMatch(false)} disabled={!scramble}>Don't Notify!</button>
-            ) : (
-              <button className="button scramble-btn" onClick={() => setSendMatch(true)} disabled={!scramble}>Notify!</button>
-            )
-          }
-        </div>
+        }
         <div className="info-container d-flex flex-column">
           {
             profileInfo.map((element, index) => {
@@ -132,12 +173,6 @@ const Profile = ({profile, hasScrambled, sendAnyway, id, uri:signedURL}) => {
           }
           <br></br>
         </div>
-        <button
-          className="button save-btn align-self-center"
-          onClick={save}
-          disabled={(scramble == hasScrambled) && (sendMatch == sendAnyway)}>
-          Save
-        </button>
         <button className="back button back-btn-global" onClick={async ()=> await Router.push('/')}>Back to Search</button>
       </div>
       <style jsx>{`
@@ -189,18 +224,22 @@ export const getServerSideProps = async (context) => {
     where: { uni: id },
     select: profileSelectConfig
   })
-  const session = await unstable_getServerSession(context.req, context.res, authOptions)
-  
-  const matched = await prisma.matches.findFirst({
-    where: {
-      matcherUni: session.user.uni ,
-      matcheeUni: id,
-      end_date: null,
-    },
-    orderBy: {
-      created_date: 'desc',
-    },
-  })
+  const session = await getServerSession(context.req, context.res, authOptions)
+
+
+  let matched = null
+  if (session?.user) {
+    matched = await prisma.matches.findFirst({
+      where: {
+        matcherUni: session.user.uni ,
+        matcheeUni: id,
+        end_date: null,
+      },
+      orderBy: {
+        created_date: 'desc',
+      },
+    })
+  }
 
   let key = null
   for (let photo in profile.profile_photo) {
@@ -218,7 +257,7 @@ export const getServerSideProps = async (context) => {
   
 
   let hasMatched = matched ? true : false
-  let sendAnyway = matched && matched.send_anyways ? true : false
+  let sendAnyway = matched && matched?.send_anyways ? true : false
   let matchId = matched ? matched.id : null
 
   return { 
@@ -226,7 +265,7 @@ export const getServerSideProps = async (context) => {
       { profile: {...makeSerializable(profile)},
         hasScrambled: hasMatched,
         sendAnyway: sendAnyway,
-        id: matchId,
+        matchId: matchId,
         uri: signedURL
       } 
   }

@@ -2,7 +2,7 @@ import prisma from '../../lib/prisma'
 
 
 export default async function handle(req, res) {
-    const {matcher, matchee, old_match, send_anyways} = req.body
+    const {matcher, matchee, old_match } = req.body
 
     let match = null
 
@@ -22,7 +22,6 @@ export default async function handle(req, res) {
             data: {
                 matcherUni: matcher,
                 matcheeUni: matchee,
-                send_anyways: send_anyways
             }
         })
 

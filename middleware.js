@@ -14,5 +14,4 @@ export default withAuth({
 
 export const config = {
     matcher: ['/onboarding']
-
 }
