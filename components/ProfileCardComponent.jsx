@@ -7,7 +7,7 @@ const ProfileCardComponent = ({student, scramble, notify, handleClick, url}) => 
             <div className="info d-flex flex-column justify-content-start p-3" style={{backgroundColor: 'var(--base-color-pink)'}}>
                 <div style={{fontSize: '16px', color: 'rgb(118, 118, 118)'}} className="d-flex flex-row flex-wrap">
                     {
-                        scramble ? ( <span>#scrambled</span>) : ( <></>)
+                        scramble ? <span>#scrambled</span> : <></>
                     }
                     {
                         notify ? <span>#will notify</span> : <></>
@@ -17,7 +17,7 @@ const ProfileCardComponent = ({student, scramble, notify, handleClick, url}) => 
                     <strong>{student?.uni}</strong>
                 </div>
                 <div style={{fontSize: '15px'}}>
-                    <span>{student?.major ? `${student?.major}, ` : ""}</span><span>{student?.school}</span>
+                    <span style={{textTransform: 'capitalize'}}>{student?.major ? `${student?.major}, ` : null}</span><span>{student?.school}</span>
                 </div>
                 
             </div>
