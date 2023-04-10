@@ -87,7 +87,8 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, uri:signedURL}) =>
       headers: {"Content-Type": "application/json"},
       body: JSON.stringify(body)
     })
-    return await result.json()
+    console.log(result)
+    return result
   }
 
   const handleScramble = async e => {
@@ -98,22 +99,21 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, uri:signedURL}) =>
         matcher: session.user.uni,
         matchee: profile.uni,
         old_match: id,
-        //send_anyways: false
       }
     } else {
       body = {
-        //send_anyways: false,
         matcher: session.user.uni,
         matchee: profile.uni,
         old_match: null,
       }
     }
     const result = await apiRequest('match', body)
-    console.log(result)
-    if (result) {
+    if (result.ok) {
       toastRef.current.showToast(successMessage, "Success")
       setScramble(true)
-      setID(result.id)
+      const res = await result.json()
+      console.log(res)
+      setID(res.id)
     } else {
       toastRef.current.showToast(errorMessage, "Error")
     }
@@ -123,7 +123,7 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, uri:signedURL}) =>
     e.preventDefault()
     const result = await apiRequest('unmatch', {id:id})
     console.log(result)
-    if (result) {
+    if (result.ok) {
       toastRef.current.showToast(successMessage, "Success")
       setScramble(false)
       setNotify(false)
@@ -140,7 +140,7 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, uri:signedURL}) =>
       send_anyways: false
     }
     const result = await apiRequest('update_match', body)
-    if (result) {
+    if (result.ok) {
       setNotify(false)
     } else {
       toastRef.current.showToast(errorMessage, "Error")
@@ -157,7 +157,7 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, uri:signedURL}) =>
         send_anyways: true
       }
       const result = await apiRequest('update_match', body)
-      if (result) {
+      if (result.ok) {
         setNotify(true)
       } else {
         toastRef.current.showToast(errorMessage, "Error")
