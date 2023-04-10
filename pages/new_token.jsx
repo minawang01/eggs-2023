@@ -23,7 +23,7 @@ const RegenerateToken = (props) => {
     }
     return (
         <Layout>
-            <div style={{position: 'sticky'}}>
+            <div style={{position: 'fixed'}}>
                 <ToastComponent ref={toastRef}></ToastComponent>
             </div>
             <div className="page">

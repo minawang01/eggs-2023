@@ -43,7 +43,7 @@ const SignUp = () => {
 
   return (
     <Layout>
-      <div style={{position: 'sticky', top: '40px'}}>
+      <div style={{position: 'fixed'}}>
         <ToastComponent ref={toastRef}/>
       </div>
       <div className="page">
