@@ -12,11 +12,11 @@ import { makeGetFileParams, s3 } from '../api/s3';
 import ToastComponent from "../../components/ToastComponent"
 
 
-const Profile = ({profile, hasScrambled, sendAnyway, id, uri:signedURL}) => {
+const Profile = ({profile, hasScrambled, sendAnyway, matchId, uri:signedURL}) => {
   const {data: session} = useSession()
   const [scramble, setScramble] = useState(hasScrambled)
   const [sendMatch, setNotify] = useState(sendAnyway)
-  const [id, setID] = useState(id ? id : null)
+  const [id, setID] = useState(matchId ? matchId : null)
   const toastRef = useRef()
   const errorMessage = "Unable to save changes"
   const successMessage = "Matches updated successfully"
@@ -340,7 +340,7 @@ export const getServerSideProps = async (context) => {
       { profile: {...makeSerializable(profile)},
         hasScrambled: hasMatched,
         sendAnyway: sendAnyway,
-        id: matchId,
+        matchId: matchId,
         uri: signedURL
       } 
   }
