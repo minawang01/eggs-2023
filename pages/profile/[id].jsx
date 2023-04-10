@@ -141,6 +141,7 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, uri:signedURL}) =>
       send_anyways: false
     }
     const result = await apiRequest('update_match', body)
+    console.log(result)
     if (result.ok) {
       setNotify(false)
     } else {
@@ -158,6 +159,7 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, uri:signedURL}) =>
         send_anyways: true
       }
       const result = await apiRequest('update_match', body)
+      console.log(result)
       if (result.ok) {
         setNotify(true)
       } else {
@@ -168,7 +170,7 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, uri:signedURL}) =>
 
   return (
     <Layout>
-      <div>
+      <div style={{position: 'absolute'}}>
         <ToastComponent ref={toastRef}/>
       </div>
       <div className="page d-flex flex-column px-md-5">
