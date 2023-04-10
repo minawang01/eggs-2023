@@ -17,69 +17,9 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, uri:signedURL}) =>
   const [scramble, setScramble] = useState(hasScrambled)
   const [sendMatch, setNotify] = useState(sendAnyway)
   const [id, setID] = useState(matchId ? matchId : null)
-  console.log(id)
   const toastRef = useRef()
   const errorMessage = "Unable to save changes"
   const successMessage = "Matches updated successfully"
-
-  /*const save = async e => {
-    e.preventDefault()
-    let url = ""
-    let body = null
-    if(id) {
-      if(scramble == hasScrambled) {
-        // modify existing match
-        body = {
-          id: id,
-          send_anyways: sendMatch
-        }
-        url = 'update_match'
-      } else {
-        if(scramble) {
-          // create new scramble + close the old one if it existed
-          body = {
-            matcher: session.user.uni,
-            matchee: profile.uni,
-            old_match: id,
-            send_anyways: sendMatch
-          }
-          url = 'match'
-        } else {
-          // kill old match
-          body = {
-            id: id,
-          }
-          url = 'unmatch'
-        }
-      }
-    } else if (scramble != hasScrambled) {
-      // create a match
-      if (scramble) {
-        url = 'match'
-        body = {
-          send_anyways: sendMatch,
-          matcher: session.user.uni,
-          matchee: profile.uni,
-          old_match: null,
-        }
-      } 
-    }
-    const result = await fetch('/api/'+url, {
-      method: 'POST',
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify(body)
-    })
-    const res = await result.json()
-    if(res) {
-      if(url=='unmatch') {
-        id = null
-      }
-      hasScrambled = scramble
-      sendAnyway = sendMatch
-    } else {
-      console.log("error")
-    }
-  }*/
 
   const apiRequest = async (url, body) => {
     const result = await fetch('/api/'+url, {
@@ -87,7 +27,6 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, uri:signedURL}) =>
       headers: {"Content-Type": "application/json"},
       body: JSON.stringify(body)
     })
-    console.log(result)
     return result
   }
 
@@ -112,7 +51,6 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, uri:signedURL}) =>
       toastRef.current.showToast(successMessage, "Success")
       setScramble(true)
       const res = await result.json()
-      console.log(res)
       setID(res.id)
     } else {
       toastRef.current.showToast(errorMessage, "Error")
@@ -122,8 +60,6 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, uri:signedURL}) =>
   const handleUnscramble = async e => {
     e.preventDefault()
     const result = await apiRequest('unmatch', {id:id})
-    console.log("hellO")
-    console.log(result)
     if (result.ok) {
       toastRef.current.showToast(successMessage, "Success")
       setScramble(false)
@@ -141,7 +77,6 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, uri:signedURL}) =>
       send_anyways: false
     }
     const result = await apiRequest('update_match', body)
-    console.log(result)
     if (result.ok) {
       setNotify(false)
       toastRef.current.showToast(successMessage, "Success")
@@ -160,7 +95,6 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, uri:signedURL}) =>
         send_anyways: true
       }
       const result = await apiRequest('update_match', body)
-      console.log(result)
       if (result.ok) {
         setNotify(true)
         toastRef.current.showToast(successMessage, "Success")
@@ -239,22 +173,6 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, uri:signedURL}) =>
           }
           <br></br>
         </div>
-        {
-          (session?.user && session?.user.uni != profile.uni) ? (
-            <button
-              style={{
-                border: '5px solid #f6edee',
-                backgroundColor: 'white'}}
-              className="button save-btn align-self-center"
-              //onClick={()}
-              disabled={(scramble == hasScrambled) && (sendMatch == sendAnyway)}>
-              Save
-            </button>
-          ) :
-          (
-            <></>
-          )
-        }
         <button className="back button back-btn-global" onClick={async ()=> await Router.push('/')}>Back to Search</button>
       </div>
       <style jsx>{`
