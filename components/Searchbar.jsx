@@ -2,13 +2,11 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import { faSearch } from "@fortawesome/free-solid-svg-icons"
 import { useState, useEffect } from "react"
-import { useSession } from 'next-auth/react'
 
 const Searchbar = props => {
     const {setResult, options} = props
     const [uni, setUni] = useState('')
     const [dropdownOptions, setDropdown] = useState([])
-    const {data: session} = useSession()
 
     useEffect(() => {
         const filter = options.filter((item) => {
@@ -22,11 +20,11 @@ const Searchbar = props => {
     const handleSubmit = async e => {
         e.preventDefault()
         searchStudent()
-        
+        setDropdown([])
     }
     
     const searchStudent = async () => {
-        let url = "/api/students?self="+session.user.uni+"&search="+uni
+        let url = "/api/students?search="+uni
         let result = await fetch(url)
         result = await result.json()
         let r = {
