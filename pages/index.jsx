@@ -89,6 +89,7 @@ export const getServerSideProps = async (context) => {
   const notify_list = []
 
   if (session) {
+    profiles = profiles.filter((p) => p.uni != session.user.uni)
     const scrambles = await prisma.matches.findMany({
       where: {
         matcherUni: session.user.uni,
