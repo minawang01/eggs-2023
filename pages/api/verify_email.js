@@ -15,7 +15,7 @@ export default async function handler (req, res) {
 
     try {
         await transporter.sendMail({
-            from: '"Senior Scramble Team" <team@seniorscramble.com>',
+            from: process.env.SMTP_USER,
             to: email,
             subject: `Verify your email for Senior Scramble, ${uni} :)`,
             html: `<p>Hi, ${uni}, welcome to Columbia Senior Scramble!</p><br>
