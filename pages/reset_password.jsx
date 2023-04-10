@@ -34,7 +34,7 @@ const ResetPassword = () => {
     }
     return (
         <Layout>
-            <div style={{position: 'absolute'}}>
+            <div style={{position: 'sticky'}}>
                 <ToastComponent ref={toastRef}></ToastComponent>
 
             </div>

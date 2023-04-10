@@ -106,7 +106,7 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, uri:signedURL}) =>
 
   return (
     <Layout>
-      <div style={{position: 'absolute'}}>
+      <div style={{position: 'sticky'}}>
         <ToastComponent ref={toastRef}/>
       </div>
       <div className="page d-flex flex-column px-md-5">

@@ -15,8 +15,7 @@ const RegenerateToken = (props) => {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
             body: JSON.stringify({uni, email})
-        })
-        
+        })        
         if(result.status==200) {
             toastRef.current.showToast("Successfully regenerated token! Check your email :)", "Success")
         }
@@ -24,7 +23,7 @@ const RegenerateToken = (props) => {
     }
     return (
         <Layout>
-            <div style={{position: 'absolute'}}>
+            <div style={{position: 'sticky'}}>
                 <ToastComponent ref={toastRef}></ToastComponent>
             </div>
             <div className="page">
