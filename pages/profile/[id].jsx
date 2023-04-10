@@ -122,8 +122,9 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, uri:signedURL}) =>
   const handleUnscramble = async e => {
     e.preventDefault()
     const result = await apiRequest('unmatch', {id:id})
+    console.log("hellO")
     console.log(result)
-    if (result.ok) {
+    if (result.status == 200) {
       toastRef.current.showToast(successMessage, "Success")
       setScramble(false)
       setNotify(false)
