@@ -40,10 +40,7 @@ export const authOptions = {
         signIn: '/auth/signin',
     },
     session: {
-        strategy: "jwt",
-    },
-    jwt: {
-        maxAge: 60 * 60 * 24 * 14,
+        jwt: true,
         secret: process.env.NEXTAUTH_SECRET,
     },
     callbacks: {
