@@ -21,7 +21,7 @@ const EnterEmail = () => {
     }
     return (
         <Layout>
-            <div style={{position: 'absolute'}}>
+            <div style={{position: 'fixed'}}>
                 <ToastComponent ref={toastRef} header="Success"></ToastComponent>
 
             </div>

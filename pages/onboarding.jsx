@@ -74,7 +74,7 @@ const Onboarding = ({profile, url}) => {
 
   return (
     <Layout>
-      <div style={{position: 'absolute'}}>
+      <div style={{position: 'fixed'}}>
         <ToastComponent ref={toastRef}/>
       </div>
       <div className="page d-flex justify-content-center">

@@ -32,7 +32,7 @@ const SignIn = () => {
 
   return (
     <Layout>
-      <div style={{position:'absolute'}}>
+      <div style={{position: 'fixed'}}>
       <ToastComponent ref={toastRef}/>
       </div>
       <div className={styles.page}>
