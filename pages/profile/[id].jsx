@@ -17,6 +17,7 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, uri:signedURL}) =>
   const [scramble, setScramble] = useState(hasScrambled)
   const [sendMatch, setNotify] = useState(sendAnyway)
   const [id, setID] = useState(matchId ? matchId : null)
+  console.log(id)
   const toastRef = useRef()
   const errorMessage = "Unable to save changes"
   const successMessage = "Matches updated successfully"
@@ -302,6 +303,8 @@ export const getServerSideProps = async (context) => {
   })
   const session = await getServerSession(context.req, context.res, authOptions)
 
+  console.log(profile)
+
   let matched = null
   if (session?.user) {
     matched = await prisma.matches.findFirst({
@@ -315,6 +318,7 @@ export const getServerSideProps = async (context) => {
       },
     })
   }
+  console.log(matched)
 
   let key = null
   for (let photo in profile.profile_photo) {
@@ -332,8 +336,10 @@ export const getServerSideProps = async (context) => {
   
 
   let hasMatched = matched ? true : false
-  let sendAnyway = matched && matched.send_anyways ? true : false
+  let sendAnyway = matched && matched?.send_anyways ? true : false
   let matchId = matched ? matched.id : null
+
+  console.log(matchId)
 
   return { 
     props: 

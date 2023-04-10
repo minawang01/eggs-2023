@@ -3,6 +3,8 @@ import prisma from '../../lib/prisma'
 export default async function handle(req, res) {
     const {id} = req.body
 
+    console.log(id)
+
     try {
         await prisma.matches.update( {
             where: {
