@@ -5,12 +5,11 @@ import Router from "next/router"
 
 const Explanation = props => {
     const {data:session} = useSession()
-    const uni = session?.user.uni
 
     return (
         <Layout>
             <div className="page px-5 d-flex justify-content-center align-items-center">
-                <h3 className="title">Welcome <span>{uni}</span>!</h3>
+                <h3 className="title">Welcome<span> {session?.user.uni}</span>!</h3>
                 <div className="subtitle">We're so happy you've joined the scramble :)</div>
                 {onboardingExplanation.map((element, index) => {
                     return (
