@@ -124,7 +124,7 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, uri:signedURL}) =>
     const result = await apiRequest('unmatch', {id:id})
     console.log("hellO")
     console.log(result)
-    if (result.status == 200) {
+    if (result.ok) {
       toastRef.current.showToast(successMessage, "Success")
       setScramble(false)
       setNotify(false)
@@ -144,7 +144,7 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, uri:signedURL}) =>
     console.log(result)
     if (result.ok) {
       setNotify(false)
-      toastRef.current.showToast(successMessage, "Error")
+      toastRef.current.showToast(successMessage, "Success")
     } else {
       toastRef.current.showToast(errorMessage, "Error")
     }
@@ -163,7 +163,7 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, uri:signedURL}) =>
       console.log(result)
       if (result.ok) {
         setNotify(true)
-        toastRef.current.showToast(successMessage, "Error")
+        toastRef.current.showToast(successMessage, "Success")
       } else {
         toastRef.current.showToast(errorMessage, "Error")
       }
@@ -308,7 +308,6 @@ export const getServerSideProps = async (context) => {
   })
   const session = await getServerSession(context.req, context.res, authOptions)
 
-  console.log(profile)
 
   let matched = null
   if (session?.user) {
@@ -323,7 +322,6 @@ export const getServerSideProps = async (context) => {
       },
     })
   }
-  console.log(matched)
 
   let key = null
   for (let photo in profile.profile_photo) {
@@ -343,8 +341,6 @@ export const getServerSideProps = async (context) => {
   let hasMatched = matched ? true : false
   let sendAnyway = matched && matched?.send_anyways ? true : false
   let matchId = matched ? matched.id : null
-
-  console.log(matchId)
 
   return { 
     props: 

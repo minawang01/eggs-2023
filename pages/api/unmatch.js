@@ -6,7 +6,7 @@ export default async function handle(req, res) {
     console.log(id)
 
     try {
-        await prisma.matches.update( {
+        const update = await prisma.matches.update( {
             where: {
                 id: id
             },
@@ -14,9 +14,12 @@ export default async function handle(req, res) {
                 end_date: new Date()
             }
         })
+
+        console.log(update)
+        return res.status(200).json()
     } catch(err) {
+        console.log("Error server side")
         console.log(err)
-        return res.status(400)
+        return res.status(400).json()
     }
-    return res.status(200)
 }
