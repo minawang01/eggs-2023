@@ -1,3 +1,4 @@
+
 generator client {
   provider = "prisma-client-js"
 }
@@ -5,7 +6,7 @@ generator client {
 
 datasource db {
   provider = "cockroachdb"
-  url      = "postgresql://vercel:V9t90kZkk3qdIz7q_rbwYQ@murky-kelpie-9867.7tt.cockroachlabs.cloud:26257/defaultdb?sslmode=verify-full" //env("DATABASE_URL")
+  url      =  env("DATABASE_URL") //"postgresql://vercel:V9t90kZkk3qdIz7q_rbwYQ@murky-kelpie-9867.7tt.cockroachlabs.cloud:26257/defaultdb?sslmode=verify-full" //env("DATABASE_URL")
 }
 
 model User {
