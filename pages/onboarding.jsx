@@ -10,7 +10,7 @@ import { getServerSession } from 'next-auth/next';
 import prisma from '../lib/prisma'
 import { makeSerializable } from '../lib/util'
 import { authOptions } from './api/auth/[...nextauth]'
-import { makeGetFileParams, s3 } from './api/s3'
+import { makePutFileParams, s3 } from './api/s3'
 import ToastComponent from '../components/ToastComponent'
 
 
@@ -56,7 +56,17 @@ const Onboarding = ({profile, url}) => {
   }
 
   const uploadPicture = async e => {
-    const fd = new FormData()
+
+    const uploadParams = makePutFileParams(`${session.user.uni}_${file.originalFilename}`, file)
+    s3.upload(uploadParams, (err, data) => {
+      if (err) {
+        toastRef.current.showToast("error uploading", "Error")
+      } else {
+        toastRef.current.showToast("success uploading", "Error")
+
+      }
+    })
+    /*const fd = new FormData()
     fd.append("file", file)
     fd.append("uni", session.user.uni)
     const result = await fetch('/api/upload_picture', {
@@ -70,7 +80,7 @@ const Onboarding = ({profile, url}) => {
     } else {
       toastRef.current.showToast("There was an error in saving your profile photo, please try again at another time.", "Error")
       console.log("error")
-    } 
+    } */
   }
 
   return (
