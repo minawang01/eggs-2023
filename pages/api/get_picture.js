@@ -9,6 +9,8 @@ export default async function handle(req, res) {
         optionsSuccessStatus: 200,
     })
 
+    const url = "https://seniorscramblebucket.s3.us-east-2.amazonaws.com/"
+
     const {id} = req.body
 
     const profile = await prisma.profilePhoto.findFirst({
@@ -25,11 +27,9 @@ export default async function handle(req, res) {
     })
 
     if (profile) {
-        const params = makeGetFileParams(profile?.key)
-        const signedURL = s3.getSignedUrl('getObject', params)
         return res.json({
             status: 'ok',
-            data: signedURL
+            data: `${url}${profile.key}`
         })
     } else {
         return res.json({
