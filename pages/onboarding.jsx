@@ -6,7 +6,7 @@ import DropdownComponent from '../components/Dropdown'
 import SelectComponent from '../components/SelectComponent'
 import { schoolDropdown, majorDropdown, zodiacDropdown, profileSelectConfig } from '../lib/constants'
 import { useSession } from 'next-auth/react'
-import {unstable_getServerSession} from 'next-auth/next';
+import { getServerSession } from 'next-auth/next';
 import prisma from '../lib/prisma'
 import { makeSerializable } from '../lib/util'
 import { authOptions } from './api/auth/[...nextauth]'
@@ -30,14 +30,13 @@ const Onboarding = ({profile, url}) => {
   const submitData = async e => {
     e.preventDefault()
     try {
-      let res = null
       if(file) {
-        res = await uploadPicture()
+        uploadPicture()
       }
       let updates = {school, major, minor, quote, instagram, zodiac}
-      if(res) {
+      /*if(res) {
         updates.key = res
-      }
+      }*/
       const id = session.user.id
       const response = await fetch('/api/update_user', {
         method: 'POST',
@@ -66,8 +65,10 @@ const Onboarding = ({profile, url}) => {
     })
     const {status, data} = await result.json()
     if(status == 'ok') {
-      return data
+      toastRef.current.showToast("Successfully saved photo", "Success")
+      //return data
     } else {
+      toastRef.current.showToast("There was an error in saving your profile photo, please try again at another time.", "Error")
       console.log("error")
     } 
   }
@@ -132,7 +133,7 @@ const Onboarding = ({profile, url}) => {
 
 export const getServerSideProps = async (context) => {
   //get most recently active account
-  const session = await unstable_getServerSession(context.req, context.res, authOptions)
+  const session = await getServerSession(context.req, context.res, authOptions)
 
   const profile = await prisma.user.findUnique({
     where: {
@@ -146,8 +147,8 @@ export const getServerSideProps = async (context) => {
   const photos = profile.profile_photo.filter((photo) => photo.active)
   const curr_photo = photos[0]
   if(curr_photo) {
-    const params = makeGetFileParams(curr_photo?.key)
-    url = s3.getSignedUrl('getObject', params)
+    //const params = makeGetFileParams(curr_photo?.key)
+    url = `https://seniorscramblebucket.s3.us-east-2.amazonaws.com/${curr_photo.key}` //s3.getSignedUrl('getObject', params)
   }
 
   return { 

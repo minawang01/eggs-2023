@@ -23,7 +23,7 @@ export const s3 = new S3({
 
 export function makePutFileParams(key, type, file) {
     return {
-        Bucket: process.env.S3_BUCKET_NAME,
+        Bucket: "seniorscramblebucket", //process.env.S3_BUCKET_NAME,
         Key: key,
         Expires: 600,
         Body: file,

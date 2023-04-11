@@ -10,7 +10,7 @@ export default async function handle(req, res) {
                 uni: user
             },
             data: {
-                status: 'confirmed'
+                status: 'onboarding'
             }
         })
         return res.redirect('/auth/signin')
