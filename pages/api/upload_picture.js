@@ -31,6 +31,7 @@ async function handle(req, res) {
 export const config = {
     api: {
       bodyParser: false,
+      limit: '6mb'
     },
 };
 
