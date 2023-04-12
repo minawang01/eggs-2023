@@ -7,11 +7,22 @@ export default async function handler (req, res) {
 
     const { uni, email } = req.body;
 
-    const emailToken = createToken(uni)
-    //fix
-    const link = `${deployedURL}/api/confirmation/${emailToken}`
+    try {
+        const user = await prisma.user.findUnique({
+            where: {
+                uni: uni,
+                email: email
+            }
+        })
+        if (!user) {
+            return res.status(500).json({error: "Unable to find a user with these credentials"})
+        }
+    } catch(err) {
+        console.log(err)
+    }
 
-  
+    const emailToken = createToken(uni)
+    const link = `${deployedURL}/api/confirmation/${emailToken}`
 
     try {
         await transporter.sendMail({
@@ -23,8 +34,8 @@ export default async function handler (req, res) {
                 <p><strong>Link </strong> ${link}</p><br>
             `
         });
+        return res.status(200).json({ error: "" });
     } catch (error) {
         return res.status(500).json({ error: error.message || error.toString() });
-    }
-    return res.status(200).json({ error: "" });
+    } 
 }

@@ -18,6 +18,9 @@ const RegenerateToken = (props) => {
         })        
         if(result.status==200) {
             toastRef.current.showToast("Successfully regenerated token! Check your email :)", "Success")
+        } else {
+            const message = await result.json()
+            toastRef.current.showToast(message.error, "Error")
         }
 
     }
