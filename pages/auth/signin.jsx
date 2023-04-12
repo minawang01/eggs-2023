@@ -19,7 +19,7 @@ const SignIn = () => {
 
     try {
       const response = await signIn("credentials", {
-        uni: uni,
+        uni: uni.toLowerCase(),
         password: password,
         redirect: false,
       })
