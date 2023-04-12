@@ -1,15 +1,19 @@
 import prisma from '../../lib/prisma'
 
 export default async function handle(req, res) {  
-    const { id, old_key, new_key } = req.body
+    const { id, new_key } = req.body
     console.log(id)
-    console.log(old_key)
     console.log(new_key)
     try {
-        const oldPhoto = await prisma.profilePhoto.update({
+        const user = await prisma.user.findUnique( {
             where: {
-                userId: id,
-                key: old_key
+                id: id
+            }
+        } )
+        const oldPhoto = await prisma.profilePhoto.updateMany({
+            where: {
+                user: {connect: {id: user.id}},
+                active: true,
             },
             data: {
                 active: false
@@ -18,7 +22,7 @@ export default async function handle(req, res) {
         console.log(oldPhoto)
         const newPhoto = await prisma.profilePhoto.create( {
             data: {
-                userId: id,
+                user: {connect: {id: user.id}},
                 key: new_key,
             }
         })

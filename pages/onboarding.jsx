@@ -14,8 +14,7 @@ import { makePutFileParams, s3 } from './api/s3'
 import ToastComponent from '../components/ToastComponent'
 
 
-const Onboarding = ({profile, url, key}) => {
-  console.log(key)
+const Onboarding = ({profile, url}) => {
   const [school, setSchool] = useState(profile.school ? profile.school : '')
   const [major, setMajor] = useState(profile.major ? profile.major : '')
   const [minor, setMinor] = useState(profile.minor ? profile.minor : '')
@@ -67,7 +66,6 @@ const Onboarding = ({profile, url, key}) => {
         console.log(key)
         const body = {
           id: session.user.id,
-          old_key: key,
           new_key: new_key,
         }
         const result = await fetch('/api/upload_picture', {
@@ -156,20 +154,17 @@ export const getServerSideProps = async (context) => {
   })
   
   let url = ''
-  let key = ''
 
   const photos = profile.profile_photo.filter((photo) => photo.active)
   if (photos.length > 0) {
     const curr_photo = photos[0]
-    key = curr_photo.key
-    url = `https://seniorscramblebucket.s3.us-east-2.amazonaws.com/${key}` //s3.getSignedUrl('getObject', params)
+    url = `https://seniorscramblebucket.s3.us-east-2.amazonaws.com/${curr_photo.key}` //s3.getSignedUrl('getObject', params)
   }
 
   return { 
     props: 
       { profile: {...makeSerializable(profile)},
         url: url,
-        key: key
       } 
   }
 }
