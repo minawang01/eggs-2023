@@ -62,7 +62,14 @@ const Home = ({profiles, scramble_list, notify_list}) => {
 export const getServerSideProps = async (context) => {
   let profiles = await prisma.user.findMany({
     where: {
-        status: 'active'
+      OR: [
+        {
+          status: {
+            equals: 'active',
+          },
+        },
+        { status: { equals: 'onboarding' } },
+      ],
     },
     orderBy: {
       created_date: 'desc'
