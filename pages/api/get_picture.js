@@ -1,5 +1,4 @@
 import prisma from '../../lib/prisma';
-import { makeGetFileParams, s3 } from './s3';
 import NextCors from 'nextjs-cors';
 
 export default async function handle(req, res) {
@@ -9,8 +8,6 @@ export default async function handle(req, res) {
         optionsSuccessStatus: 200,
     })
 
-    const url = "https://seniorscramblebucket.s3.us-east-2.amazonaws.com/"
-
     const {id} = req.body
 
     const profile = await prisma.profilePhoto.findFirst({
@@ -18,18 +15,15 @@ export default async function handle(req, res) {
             userId:id,
             active:true
         },
-        orderBy: {
-            created_dt: 'desc'
-        },
         select: {
             key: true,
         }
     })
 
-    if (profile) {
+    if (profile && profile.id) {
         return res.json({
             status: 'ok',
-            data: `${url}${profile.key}`
+            data: `${process.env.S3_BUCKET_LINK}${profile.key}`
         })
     } else {
         return res.json({

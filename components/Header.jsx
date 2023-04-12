@@ -35,6 +35,7 @@ const Header = () => {
           body: JSON.stringify({id: session?.user.id})
         })
         const res = await result.json()
+        console.log(res)
         if (res.data) {
           setProfile(res.data)
         }
@@ -67,7 +68,7 @@ const Header = () => {
                         <img className="rounded-circle" 
                             src={profile} 
                             alt="profile pic"
-                            style={{height: '30px', width: '30px', marginLeft: '10px'}}
+                            style={{height: '30px', width: '30px', marginLeft: '10px', objectFit: 'cover'}}
                         />
                     </>
                 }  id="basic-nav-dropdown" align="end">
