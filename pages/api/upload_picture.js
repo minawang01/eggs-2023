@@ -12,7 +12,7 @@ export default async function handle(req, res) {
         } )
         const oldPhoto = await prisma.profilePhoto.updateMany({
             where: {
-                user: {connect: {id: user.id}},
+                userId: id,
                 active: true,
             },
             data: {
@@ -22,7 +22,7 @@ export default async function handle(req, res) {
         console.log(oldPhoto)
         const newPhoto = await prisma.profilePhoto.create( {
             data: {
-                user: {connect: {id: user.id}},
+                userId: id,
                 key: new_key,
             }
         })
