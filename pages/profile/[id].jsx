@@ -252,7 +252,7 @@ export const getServerSideProps = async (context) => {
 
   if (key) {
     const params = makeGetFileParams(key)
-    signedURL = s3.getSignedUrl('getObject', params)
+    signedURL = `https://seniorscramblebucket.s3.us-east-2.amazonaws.com/${key}`  //s3.getSignedUrl('getObject', params)
   }
   
 

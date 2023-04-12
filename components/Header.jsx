@@ -35,6 +35,8 @@ const Header = () => {
           body: JSON.stringify({id: session?.user.id})
         })
         const res = await result.json()
+        console.log("get photo")
+        console.log(res)
         if (res.data) {
           setProfile(res.data)
         }
