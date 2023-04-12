@@ -35,5 +35,5 @@
   .link {
     color: #e38eaf;
     text-decoration: none;
-    width:max-content;
+    width: inherit;
   }
