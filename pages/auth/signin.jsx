@@ -77,7 +77,9 @@ const SignIn = () => {
         <a className={["d-flex justify-content-center",styles.link].join(" ")} href="#" onClick={() => Router.push('/new_token')}>
               Resend Confirmation Link
         </a>
-
+        <a className={["d-flex justify-content-center",styles.link].join(" ")} href="#" onClick={() => Router.push('/new_token')}>
+              Questions? Email us at <span style={{textDecoration:'underline'}}>seniorscramble2023@gmail.com</span>
+        </a>
         </div>
       </div>
     </Layout>
