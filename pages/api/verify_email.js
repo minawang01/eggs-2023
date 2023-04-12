@@ -6,7 +6,7 @@ import prisma from '../../lib/prisma';
 
 export default async function handler (req, res) {
 
-    const { uni } = req.body
+    const { uni, email } = req.body
 
     try {
         const user = await prisma.user.findUnique({
@@ -14,7 +14,10 @@ export default async function handler (req, res) {
                 uni: uni,
             }
         })
-        const email = user.email
+        if(user.email != email ) {
+            return res.status(500).json({error: "Unable to find a user with this email"})
+        }
+
         const emailToken = createToken(uni)
         const link = `${deployedURL}/api/confirmation/${emailToken}`
 
@@ -30,24 +33,6 @@ export default async function handler (req, res) {
         return res.status(200).json();
     } catch(err) {
         console.log(err)
-        return res.status(500).json({error: "Unable to find a user with these credentials"})
+        return res.status(500).json({error: "Unable to find a user with this UNI"})
     }
-
-    const emailToken = createToken(uni)
-    const link = `${deployedURL}/api/confirmation/${emailToken}`
-
-    try {
-        await transporter.sendMail({
-            from: process.env.SMTP_USER,
-            to: email,
-            subject: `Verify your email for Senior Scramble, ${uni} :)`,
-            html: `<p>Hi, ${uni}, welcome to Columbia Senior Scramble!</p><br>
-                <p>To get started, verify your account by clicking the link below: </p><br>
-                <p><strong>Link </strong> ${link}</p><br>
-            `
-        });
-        return res.status(200).json();
-    } catch (error) {
-        return res.status(500).json({ error: error.message || error.toString() });
-    } 
 }
