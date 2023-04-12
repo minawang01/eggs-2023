@@ -1,11 +1,11 @@
 import NextAuth from "next-auth";
 import CredentialsProvider  from "next-auth/providers/credentials";
 import prisma from '../../../lib/prisma'
-import { signIn } from "next-auth/react";
+import CryptoJS from "crypto-js";
 
 
 export const authOptions = {
-    secret: process.env.NEXTAUTH_SECRET,//"oj53UuSPRm4Zl7KB9e8eIQ0hygFKvdPm7bIlk23oTv4=", //"tIGzGoy3pWzN74Qx960Qwn9WrNfX7M0oSS9WSh35JrA", process.env.NEXTAUTH_SECRET,
+    secret: process.env.NEXTAUTH_SECRET,
     providers: [
         CredentialsProvider({
             name: 'Credentials',
@@ -21,7 +21,9 @@ export const authOptions = {
                     }
                 })
                 if(user) {
-                    if(user.password == credentials.password) {
+                    const bytes  = CryptoJS.AES.decrypt(user.password, process.env.ENCRYPTION_KEY);
+                    const password = bytes.toString(CryptoJS.enc.Utf8);
+                    if(password == credentials.password) {
                         if(user.status == 'unconfirmed') {
                             throw new Error(JSON.stringify({type: "NotConfirmed", message: "You have not confirmed your account in your email"}))
                         } else {
