@@ -25,7 +25,8 @@ const SignUp = () => {
         toastRef.current.showToast("Your uni can only contain letters and numbers", "FYI")
         return
       }
-      const body = { first_name, last_name, uni, password, email}
+
+      const body = { first_name: first_name.trim(), last_name: last_name.trim(), uni: uni, password: password, email: email.trim()}
       let response = await fetch(`/api/create_user`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -33,7 +34,7 @@ const SignUp = () => {
       })
       let result = await response.json()
       if(response.status==200) {
-          const email_info = { uni, email }
+          const email_info = { uni: result.uni, email: result.email }
           const result = await fetch('/api/verify_email', {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
