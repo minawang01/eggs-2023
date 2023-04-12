@@ -17,13 +17,13 @@ const Searchbar = props => {
     }, [uni])
 
 
-    const handleSubmit = async e => {
+    const handleSubmit = async (e) => {
         e.preventDefault()
         searchStudent()
         setDropdown([])
     }
     
-    const searchStudent = async (item=null) => {
+    const searchStudent = async () => {
         console.log(item)
         if (item) {
             setUni(item)
@@ -57,7 +57,7 @@ const Searchbar = props => {
                     {
                         dropdownOptions.map((item, index) => (
                             <div className='dropdown-item'
-                                onMouseDown={() => { setUni(item); handleSubmit()}}
+                                onMouseDown={setUni(item)}
                                 key={index}>
                                 {item}
                             </div>
