@@ -56,7 +56,7 @@ const Onboarding = ({profile, url, onboarding}) => {
       })
       if(response.status==200) {
         toastRef.current.showToast("Profile updated :)", "Success")
-        if (onboarding) {
+        if (onboarding && !toastRef.current.showToast) {
           await Router.push('/explanation')
         } else {
           await Router.push('/')
