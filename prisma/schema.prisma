@@ -32,9 +32,9 @@ model User {
 
 model Matches {
   id Int @id @unique @default(sequence())
-  matcher User @relation(fields: [matcherUni], references: [uni], name: "matcher")
+  matcher User @relation(fields: [matcherUni], references: [uni], name: "matcher", onDelete: Cascade)
   matcherUni String
-  matchee User @relation(fields: [matcheeUni], references: [uni], name: "matchee")
+  matchee User @relation(fields: [matcheeUni], references: [uni], name: "matchee", onDelete: Cascade)
   matcheeUni String
   send_anyways Boolean @default(false)
   end_date DateTime?
@@ -43,7 +43,7 @@ model Matches {
 
 model ProfilePhoto {
   id Int @id @unique @default(sequence())
-  user User @relation(fields: [userId], references: [id], name: "user")
+  user User @relation(fields: [userId], references: [id], name: "user", onDelete: Cascade)
   userId String
   key String
   created_dt DateTime @default(now())
