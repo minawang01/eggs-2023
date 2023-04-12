@@ -41,7 +41,7 @@ const Searchbar = props => {
             <form onSubmit={handleSubmit} style={{width: '100%'}}className="d-flex flex-row mt-md-5">
                 <input 
                     autoFocus
-                    onBlur={()=>setDropdown([])}
+                    //onBlur={()=>setDropdown([])}
                     className="input searchbar"
                     type="text"
                     style={{width:'inherit'}}
