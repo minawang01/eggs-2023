@@ -1,9 +1,8 @@
 import Layout from "../components/Layout"
 import ProfileCardComponent from "../components/ProfileCardComponent"
 import Router from "next/router"
-import { profilePillSelectConfig } from "../lib/constants"
+import { defaultPhoto, profilePillSelectConfig } from "../lib/constants"
 import { getServerSession } from "next-auth"
-import { makeGetFileParams, s3 } from "./api/s3"
 import { authOptions } from "./api/auth/[...nextauth]"
 import prisma from "../lib/prisma"
 import { useSession } from "next-auth/react"
@@ -30,7 +29,7 @@ const List = ({scrambles}) => {
                         scrambles.length > 0 ? scrambles.map((s, index) => {
                             return (
                                 <ProfileCardComponent
-                                    url={s.url}
+                                    url={s.url ? s.url : defaultPhoto}
                                     scramble={true}
                                     notify={s.send_anyways} key={index} student={s.profile}
                                     handleClick={()=> Router.push('/profile/'+s.profile.uni)}/>
@@ -73,11 +72,15 @@ export const getServerSideProps = async (context) => {
                 },
                 select: profilePillSelectConfig
             })
-            let photo = prof.profile_photo.filter((photo) => photo.active)[0]
-            if (photo) {
-                const params = makeGetFileParams(photo?.key)
-                scrambles[s].url = s3.getSignedUrl('getObject', params)
+            scrambles[s].url = ''
+
+            if(prof.profile_photo.length > 0) {
+                let photo = prof.profile_photo.filter((photo) => photo.active)
+                if (photo.length > 0) {
+                    scrambles[s].url = `${process.env.S3_BUCKET_LINK}${photo[0].key}`
+                }
             }
+
             delete prof.profile_photo
             delete scrambles[s].created_date
             scrambles[s].profile = prof
