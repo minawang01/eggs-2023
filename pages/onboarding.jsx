@@ -58,6 +58,8 @@ const Onboarding = ({profile, url}) => {
 
   const uploadPicture = async e => {
     console.log("uploading picture")
+    console.log(file)
+
 
     const uploadParams = makePutFileParams(`${session.user.uni}_${file.originalFilename}`, file)
     s3.upload(uploadParams, (err, data) => {
