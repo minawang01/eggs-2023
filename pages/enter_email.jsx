@@ -7,23 +7,28 @@ const EnterEmail = () => {
     const [uni, setUNI] = useState('')
     const toastRef = useRef()
 
-
     const submitData = async e => {
         e.preventDefault()
+        if(!uni) {
+            toastRef.current.showToast("You haven't entered a valid uni!", "FYI")
+            return
+        }
         const result = await fetch('/api/reset_password', {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
             body: JSON.stringify({uni})
         })
-
-    
-
+        if (result.ok) {
+            toastRef.current.showToast("Successfully sent you your password reset link", "Success")
+        } else {
+            toastRef.current.showToast("Sorry, we were unable to send you a password reset link at this time.", "Error")
+        }
     }
+
     return (
         <Layout>
             <div style={{position: 'fixed'}}>
-                <ToastComponent ref={toastRef} header="Success"></ToastComponent>
-
+                <ToastComponent ref={toastRef}></ToastComponent>
             </div>
             <div className="page">
                 <form
@@ -42,12 +47,11 @@ const EnterEmail = () => {
                 <br></br>
                 <input
                     className="submit"
-                    disabled={!uni}
                     type="submit"
                     value="Send Link"
                 />
                 </form>
-                <a className="link d-flex align-self-center justify-content-center" href="#" onClick={() => Router.push('/auth/signin')}>
+                <a className="link d-flex align-self-center justify-content-center" onClick={() => Router.push('/auth/signin')}>
                     Login
                 </a>
             </div>
