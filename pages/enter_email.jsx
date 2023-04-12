@@ -47,6 +47,7 @@ const EnterEmail = () => {
                 />
                 <br></br>
                 <input
+                    style={{color: '#f6edee'}}
                     className="submit"
                     type="submit"
                     value="Send Link"
