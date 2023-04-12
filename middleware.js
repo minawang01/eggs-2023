@@ -1,11 +1,8 @@
 import { withAuth } from 'next-auth/middleware'
 
-console.log(process.env.NEXTAUTH_SECRET)
-
 export default withAuth({
     callbacks: {
         authorized: ({ token }) => {
-          console.log("Authorized callback, token: ", token);
           return !!token;
         },
     },

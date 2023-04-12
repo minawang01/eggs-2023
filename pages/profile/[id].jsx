@@ -244,7 +244,7 @@ export const getServerSideProps = async (context) => {
   let signedURL =  null
 
   if (key) {
-    signedURL = `https://seniorscramblebucket.s3.us-east-2.amazonaws.com/${key}`  //s3.getSignedUrl('getObject', params)
+    signedURL = `${process.env.S3_BUCKET_LINK}${key}`  //s3.getSignedUrl('getObject', params)
   }
   
 

@@ -9,7 +9,8 @@ import { getServerSession } from 'next-auth/next';
 import prisma from '../lib/prisma'
 import { makeSerializable } from '../lib/util'
 import { authOptions } from './api/auth/[...nextauth]'
-import { makePutFileParams, s3 } from './api/s3'
+//import { makePutFileParams, s3 } from './api/s3'
+import { makePutFileParams, s3 } from '../lib/s3'
 import ToastComponent from '../components/ToastComponent'
 
 
@@ -187,7 +188,7 @@ export const getServerSideProps = async (context) => {
   const photos = profile.profile_photo.filter((photo) => photo.active)
   if (photos.length > 0) {
     const curr_photo = photos[0]
-    url = `https://seniorscramblebucket.s3.us-east-2.amazonaws.com/${curr_photo.key}` //s3.getSignedUrl('getObject', params)
+    url = `${process.env.S3_BUCKET_LINK}${curr_photo.key}`
   }
 
   return { 
