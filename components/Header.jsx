@@ -27,6 +27,7 @@ const Header = () => {
   }
 
   useEffect (() => {
+    console.log(session)
     async function getPhoto () {
       try {
         const result = await fetch('/api/get_picture', {
