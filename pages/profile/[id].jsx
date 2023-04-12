@@ -118,7 +118,7 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, uri:signedURL}) =>
                 } else {
                   if (sendMatch) {
                     return (
-                      <div style={{width: 'fit-content', paddingLeft: '10px', paddingRight: '10px', marginLeft: '10px', marginRight: '10px'}} className="tag input">#notified</div>
+                      <div style={{width: 'fit-content', paddingLeft: '10px', paddingRight: '10px', marginLeft: '10px', marginRight: '10px'}} className="tag input">#will notify</div>
                     )
                   }
                 }
