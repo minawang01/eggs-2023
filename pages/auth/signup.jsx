@@ -21,6 +21,10 @@ const SignUp = () => {
       return
     }
     try {
+      if (!uni.match(/^[A-Za-z0-9]*$/)) {
+        toastRef.current.showToast("Your uni can only contain letters and numbers", "FYI")
+        return
+      }
       const body = { first_name, last_name, uni, password, email}
       let response = await fetch(`/api/create_user`, {
         method: 'POST',
