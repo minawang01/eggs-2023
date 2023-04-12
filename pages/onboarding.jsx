@@ -10,7 +10,6 @@ import prisma from '../lib/prisma'
 import { makeSerializable } from '../lib/util'
 import { authOptions } from './api/auth/[...nextauth]'
 import { makePutFileParams, s3 } from './api/s3'
-//import { makePutFileParams, s3 } from '../lib/s3'
 import ToastComponent from '../components/ToastComponent'
 
 
@@ -41,13 +40,9 @@ const Onboarding = ({profile, url, onboarding}) => {
         }
       }
       if (Object.keys(data).length === 0) {
-        console.log(file)
         if (!file) {  
           toastRef.current.showToast("Profile updated :)", "Success")
-        } else {
-          console.log("setting picture?")
         }
-
         setTimeout(async () => {
           if (onboarding) {
             await Router.push('/explanation')
@@ -81,7 +76,6 @@ const Onboarding = ({profile, url, onboarding}) => {
   const uploadPicture = async e => {
     const new_key = [session.user.uni, file.name].join("_")
     const uploadParams = makePutFileParams(new_key, file)
-    console.log(uploadParams)
     s3.upload(uploadParams, async (err, data) => {
       if (err) {
         toastRef.current.showToast("Error uploading your profile photo", "Error")
@@ -95,7 +89,6 @@ const Onboarding = ({profile, url, onboarding}) => {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(body)
         })
-        console.log("result")
         if (result.status == 200) {
           toastRef.current.showToast("Profile successfully updated :)", "Success")
         } else {
