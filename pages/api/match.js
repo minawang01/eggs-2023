@@ -12,7 +12,6 @@ export default async function handle(req, res) {
             }
         })
 
-        console.log(activeMatches)
         if (activeMatches.length == 10) {
             return res.status(200).json(false)
         }

@@ -36,13 +36,11 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, uri:signedURL}) =>
       matcher: session.user.uni,
       matchee: profile.uni,
     }
-    console.log(body)
     const result = await apiRequest('match', body)
     if(result.ok) {
       const fullRes = await result.json()
-      console.log(fullRes)
       if (!fullRes) {
-        toastRef.current.showToast("You've exceeded the maximum number of people you can scramble with", "Er")
+        toastRef.current.showToast("You've exceeded the maximum number of people you can scramble with!", "FYI")
       } else  {
         toastRef.current.showToast(successMessage, "Success")
         setScramble(true)
@@ -144,9 +142,9 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, uri:signedURL}) =>
                 }
                 {
                   sendMatch ? (
-                    <button className="button scramble-btn" onClick={handleDontNotify} disabled={!scramble}>Don't Notify!</button>
+                    <button className="button scramble-btn" onClick={handleDontNotify}>Don't Notify!</button>
                   ) : (
-                    <button className="button scramble-btn" onClick={handleNotify} disabled={!scramble}>Notify!</button>
+                    <button className="button scramble-btn" onClick={handleNotify}>Notify!</button>
                   )
                 }
               </div>
