@@ -34,14 +34,23 @@ const Onboarding = ({profile, url}) => {
         uploadPicture()
       }
       let updates = {school, major, minor, quote, instagram, zodiac}
-      /*if(res) {
-        updates.key = res
-      }*/
+      let data = {}
+      for (let key in updates) {
+        if (updates[key] && updates[key] != profile[key]) {
+            data[key] = updates[key]
+        }
+      }
+      console.log(data)
+      if (Object.keys(data).length === 0) {
+        console.log("return")
+        return
+      }
+      console.log("after return")
       const id = session.user.id
       const response = await fetch('/api/update_user', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({id, updates})
+        body: JSON.stringify({id, data})
       })
       if(response.status==200) {
         toastRef.current.showToast("Profile updated :)", "Success")
@@ -56,31 +65,28 @@ const Onboarding = ({profile, url}) => {
   }
 
   const uploadPicture = async e => {
-
-    const uploadParams = makePutFileParams(`${session.user.uni}_${file.originalFilename}`, file)
-    s3.upload(uploadParams, (err, data) => {
+    const new_key = [session.user.uni, file.name].join("_")
+    const uploadParams = makePutFileParams(new_key, file)
+    s3.upload(uploadParams, async (err, data) => {
       if (err) {
-        toastRef.current.showToast("error uploading", "Error")
+        toastRef.current.showToast("Error uploading your profile photo", "Error")
       } else {
-        toastRef.current.showToast("success uploading", "Error")
-
+        const body = {
+          id: session.user.id,
+          new_key: new_key,
+        }
+        const result = await fetch('/api/upload_picture', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        })
+        if (result.status == 200) {
+          toastRef.current.showToast("Profile successfully updated :)", "Success")
+        } else {
+          toastRef.current.showToast("Error uploading your profile photo", "Error")
+        }
       }
     })
-    /*const fd = new FormData()
-    fd.append("file", file)
-    fd.append("uni", session.user.uni)
-    const result = await fetch('/api/upload_picture', {
-      method: 'POST',
-      body: fd
-    })
-    const {status, data} = await result.json()
-    if(status == 'ok') {
-      toastRef.current.showToast("Successfully saved photo", "Success")
-      //return data
-    } else {
-      toastRef.current.showToast("There was an error in saving your profile photo, please try again at another time.", "Error")
-      console.log("error")
-    } */
   }
 
   return (
@@ -142,9 +148,7 @@ const Onboarding = ({profile, url}) => {
 }
 
 export const getServerSideProps = async (context) => {
-  //get most recently active account
   const session = await getServerSession(context.req, context.res, authOptions)
-
   const profile = await prisma.user.findUnique({
     where: {
       id: session.user.id
@@ -155,16 +159,15 @@ export const getServerSideProps = async (context) => {
   let url = ''
 
   const photos = profile.profile_photo.filter((photo) => photo.active)
-  const curr_photo = photos[0]
-  if(curr_photo) {
-    //const params = makeGetFileParams(curr_photo?.key)
+  if (photos.length > 0) {
+    const curr_photo = photos[0]
     url = `https://seniorscramblebucket.s3.us-east-2.amazonaws.com/${curr_photo.key}` //s3.getSignedUrl('getObject', params)
   }
 
   return { 
     props: 
       { profile: {...makeSerializable(profile)},
-        url: url
+        url: url,
       } 
   }
 }

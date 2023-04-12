@@ -6,8 +6,8 @@ const S3_SECRET_KEY="+raS0XRrcxBwwdMSiZahX+Esi0xOm3qzu63HJaaX"*/
 
 export const s3 = new S3({
     region: "us-east-2",
-    accessKeyId: process.env.S3_ACCESS_KEY,
-    secretAccessKey: process.env.S3_SECRET_KEY,
+    accessKeyId: "AKIAZMFUHV4BTFBTFANF", //process.env.S3_ACCESS_KEY,
+    secretAccessKey: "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" //process.env.S3_SECRET_KEY,
 })
 
 /*export function createURL(key,type) {
@@ -22,10 +22,12 @@ export const s3 = new S3({
 }*/
 
 export function makePutFileParams(key, file) {
+    console.log("putting files")
     return {
         Bucket: "seniorscramblebucket", //process.env.S3_BUCKET_NAME,
         Key: key,
         Expires: 600,
+        type: file.type,
         Body: file,
     }
 }
