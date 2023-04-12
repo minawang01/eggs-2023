@@ -26,7 +26,7 @@ export default async function handle(req, res) {
         })
 
     } catch(err) {
-        console.log(err)
+        //console.log(err)
         return res.status(400)
     }
 

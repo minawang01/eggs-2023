@@ -10,19 +10,7 @@ export const s3 = new S3({
     secretAccessKey: "+raS0XRrcxBwwdMSiZahX+Esi0xOm3qzu63HJaaX" //process.env.S3_SECRET_KEY,
 })
 
-/*export function createURL(key,type) {
-    return {
-        Bucket: process.env.S3_BUCKET_NAME,
-        Fields: {
-            key: key,
-            'Content-Type': type,
-        },
-        Expires: 600
-    }
-}*/
-
 export function makePutFileParams(key, file) {
-    console.log("putting files")
     return {
         Bucket: "seniorscramblebucket", //process.env.S3_BUCKET_NAME,
         Key: key,
