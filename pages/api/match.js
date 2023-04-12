@@ -2,23 +2,22 @@ import prisma from '../../lib/prisma'
 
 
 export default async function handle(req, res) {
-    const {matcher, matchee, old_match } = req.body
-
-    let match = null
+    const {matcher, matchee } = req.body
 
     try {
-        if(old_match) {
-            await prisma.matches.update( {
-                where: {
-                    id: old_match
-                },
-                data: {
-                    end_date: new Date()
-                }
-            })
-        }
+        let activeMatches = await prisma.matches.findMany({
+            where: {
+                matcherUni: match,
+                end_date: null
+            }
+        })
         
-        match = await prisma.matches.create({
+        console.log(activeMatches)
+        if (activeMatches.length == 10) {
+            return res.status(200).json(false)
+        }
+
+        const match = await prisma.matches.create({
             data: {
                 matcherUni: matcher,
                 matcheeUni: matchee,

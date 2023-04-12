@@ -32,27 +32,22 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, uri:signedURL}) =>
 
   const handleScramble = async e => {
     e.preventDefault()
-    let body = {}
-    if (id) {
-      body = {
-        matcher: session.user.uni,
-        matchee: profile.uni,
-        old_match: id,
-      }
-    } else {
-      body = {
-        matcher: session.user.uni,
-        matchee: profile.uni,
-        old_match: null,
-      }
+    let body = {
+      matcher: session.user.uni,
+      matchee: profile.uni,
     }
     console.log(body)
     const result = await apiRequest('match', body)
-    if (result.ok) {
-      toastRef.current.showToast(successMessage, "Success")
-      setScramble(true)
-      const res = await result.json()
-      setID(res.id)
+    if(result.ok) {
+      const fullRes = await result.json()
+      console.log(fullRes)
+      if (!fullRes) {
+        toastRef.current.showToast("You've exceeded the maximum number of people you can scramble with", "Er")
+      } else  {
+        toastRef.current.showToast(successMessage, "Success")
+        setScramble(true)
+        setID(fullRes.id)
+      }
     } else {
       toastRef.current.showToast(errorMessage, "Error")
     }
