@@ -7,11 +7,11 @@ export default async function handle(req, res) {
     try {
         let activeMatches = await prisma.matches.findMany({
             where: {
-                matcherUni: match,
+                matcherUni: matcher,
                 end_date: null
             }
         })
-        
+
         console.log(activeMatches)
         if (activeMatches.length == 10) {
             return res.status(200).json(false)
