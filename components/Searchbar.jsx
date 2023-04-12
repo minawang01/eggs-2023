@@ -27,6 +27,14 @@ const Searchbar = props => {
         let url = "/api/students?search="+uni
         let result = await fetch(url)
         result = await result.json()
+        result = result.map((elem, index) => {
+            let photo = elem.profile_photo.filter((p) => p.active)
+            if (photo) {
+                elem.url = `${process.env.S3_BUCKET_LINK}${photo[0].key}`
+            }
+            delete elem.profile_photo
+            return elem
+        })
         let r = {
             query: uni,
             data: result
