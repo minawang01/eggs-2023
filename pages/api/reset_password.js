@@ -12,7 +12,7 @@ export default async function handler (req, res) {
     try {
         const user = await prisma.user.findUnique({
             where: {
-                uni: uni,
+                uni: uni.toLowerCase(),
             },
             select: {
                 email: true
@@ -24,7 +24,7 @@ export default async function handler (req, res) {
     }
 
 
-    const emailToken = createToken(uni)
+    const emailToken = createToken(uni.toLowerCase())
 
     const link = `${deployedURL}/api/reset_password/${emailToken}`
 
