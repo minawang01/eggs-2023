@@ -31,18 +31,23 @@ const Onboarding = ({profile, url}) => {
     e.preventDefault()
     try {
       if(file) {
-        console.log("file")
         uploadPicture()
       }
       let updates = {school, major, minor, quote, instagram, zodiac}
-      /*if(res) {
-        updates.key = res
-      }*/
+      let data = {}
+      for (let key in updates) {
+        if (updates[key]) {
+            data[key] = updates[key]
+        }
+      }
+      if (data == {}) {
+        return
+      }
       const id = session.user.id
       const response = await fetch('/api/update_user', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({id, updates})
+        body: JSON.stringify({id, data})
       })
       if(response.status==200) {
         toastRef.current.showToast("Profile updated :)", "Success")
@@ -72,10 +77,8 @@ const Onboarding = ({profile, url}) => {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(body)
         })
-        console.log(result)
-
         if (result.status == 200) {
-          toastRef.current.showToast("Success uploading your profile photo", "Success")
+          toastRef.current.showToast("Profile successfully updated :)", "Success")
         } else {
           toastRef.current.showToast("Error uploading your profile photo", "Error")
         }
@@ -142,9 +145,7 @@ const Onboarding = ({profile, url}) => {
 }
 
 export const getServerSideProps = async (context) => {
-  //get most recently active account
   const session = await getServerSession(context.req, context.res, authOptions)
-
   const profile = await prisma.user.findUnique({
     where: {
       id: session.user.id
