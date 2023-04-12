@@ -14,6 +14,7 @@ const SignIn = () => {
   const [user, setUser] = useState(null)
 
   useEffect(() => {
+    console.log(session)
     if (session?.user) {
       setUser(session.user)
     }
@@ -31,6 +32,7 @@ const SignIn = () => {
         const error = JSON.parse(response.error)
         toastRef.current.showToast(error.message, "Error");
       } else {
+        console.log("if statement")
         if (user?.status == 'onboarding') {
           await Router.push('/onboarding')
         } else {

@@ -5,14 +5,21 @@ export default async function handle(req, res) {
     const token = req.query.token
     try {
         const {user} = jwt.verify(token, "IAMOwu4ZIq")
-        await prisma.user.update({
+        let profile = await prisma.user.update({
             where: {
                 uni: user
             },
-            data: {
-                status: 'onboarding'
-            }
         })
+        if (profile.status == 'unconfirmed') {
+            await prisma.user.update({
+                where: {
+                    uni: user
+                },
+                data: {
+                    status: 'onboarding'
+                }
+            })
+        }
         return res.redirect('/auth/signin')
     } catch(err) {
         console.log(err)
