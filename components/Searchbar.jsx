@@ -24,6 +24,7 @@ const Searchbar = props => {
     }
     
     const searchStudent = async (item=null) => {
+        console.log(item)
         if (item) {
             setUni(item)
         }
@@ -56,7 +57,7 @@ const Searchbar = props => {
                     {
                         dropdownOptions.map((item, index) => (
                             <div className='dropdown-item'
-                                onMouseDown={() => { setUni(item); searchStudent(item); setDropdown([])}}
+                                onMouseDown={(e) => { e.stopPropagation(); setUni(item); searchStudent(item); setDropdown([])}}
                                 key={index}>
                                 {item}
                             </div>
