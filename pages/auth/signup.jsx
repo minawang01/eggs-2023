@@ -16,6 +16,10 @@ const SignUp = () => {
 
   const submitData = async e => {
     e.preventDefault()
+    if (!email || !uni || !password) {
+      toastRef.current.showToast("You must add a uni, email, and password to sign up", "FYI")
+      return
+    }
     try {
       const body = { first_name, last_name, uni, password, email}
       let response = await fetch(`/api/create_user`, {
@@ -94,7 +98,6 @@ const SignUp = () => {
             <br></br>
             <input
               className={styles.submit}
-              disabled={!uni || !password}
               type="submit"
               value="sign up!"
             />

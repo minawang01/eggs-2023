@@ -12,6 +12,11 @@ const SignIn = () => {
 
   const submitData = async e => {
     e.preventDefault()
+    if (!uni || !password) {
+      toastRef.current.showToast("You haven't entered any login information", "FYI")
+      return
+    }
+
     try {
       const response = await signIn("credentials", {
         uni: uni,
@@ -58,7 +63,6 @@ const SignIn = () => {
           <br></br>
           <input
             className={styles.submit}
-            disabled={!uni || !password}
             type="submit"
             value="Scramble!"
           />

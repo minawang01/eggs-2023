@@ -6,12 +6,16 @@ import Router from "next/router"
 const ResetPassword = () => {
     const [password, setPassword] = useState('')
     const [uni, setUNI] = useState('')
-    const [login, setLogin] = useState(false)
     const toastRef = useRef()
 
 
     const submitData = async e => {
         e.preventDefault()
+        if (!uni || !password) {
+            toastRef.current.showToast("You haven't entered any password reset information", "FYI")
+            return
+        }
+
         const reset = await fetch('/api/update_password', {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
@@ -19,19 +23,11 @@ const ResetPassword = () => {
         })
         if(reset.status == 200) {
             toastRef.current.showToast("Password Reset Successfully. Go to Login", "Success")
-            setLogin(true)
         } else {
             toastRef.current.showToast("Unable to reset password at the moment. Try again later or regenerate your password reset token.", "Error")
         }
     }
 
-    const handleClick = async e => {
-        if(!login) {
-            toastRef.current.showToast("You haven't entered the proper verification information")
-        } else {
-            await Router.push('/auth/signin')
-        }
-    }
     return (
         <Layout>
             <div style={{position: 'fixed'}}>
@@ -63,7 +59,6 @@ const ResetPassword = () => {
                 <br></br>
                 <input
                     className="submit"
-                    disabled={!password || !uni}
                     type="submit"
                     value="Reset Password"
                 />
