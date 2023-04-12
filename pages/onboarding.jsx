@@ -50,11 +50,11 @@ const Onboarding = ({profile, url, onboarding}) => {
           await picture
         }
 
-        setTimeout(() => {
+        setTimeout(async () => {
           if (onboarding) {
-            Router.push('/explanation')
+            await Router.push('/explanation')
           } else {
-            Router.push('/')
+            await Router.push('/')
           }
         }, 2200)
       }
@@ -67,11 +67,11 @@ const Onboarding = ({profile, url, onboarding}) => {
       })
       if(response.status==200) {
         toastRef.current.showToast("Profile updated :)", "Success")
-        setTimeout(() => {
+        setTimeout(async () => {
           if (onboarding) {
-            Router.push('/explanation')
+            await Router.push('/explanation')
           } else {
-            Router.push('/')
+            await Router.push('/')
           }
         }, 2200)
       } 
