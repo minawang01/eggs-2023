@@ -53,7 +53,7 @@ const Searchbar = props => {
                     {
                         dropdownOptions.map((item, index) => (
                             <div className='dropdown-item'
-                                onMouseDown={() => setUni(item)}
+                                onMouseDown={() => { setUni(item); searchStudent(); setDropdown([])}}
                                 key={index}>
                                 {item}
                             </div>
