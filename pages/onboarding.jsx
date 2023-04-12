@@ -40,9 +40,12 @@ const Onboarding = ({profile, url}) => {
             data[key] = updates[key]
         }
       }
+      console.log(data)
       if (data == {}) {
+        console.log("return")
         return
       }
+      console.log("after return")
       const id = session.user.id
       const response = await fetch('/api/update_user', {
         method: 'POST',
