@@ -6,10 +6,20 @@ export default async function handle(req, res) {
 
     const response = await prisma.user.findMany({
         where: {
-          status: 'confirmed',
-          uni: {
-            startsWith: search
-          }
+          OR: [
+            { 
+              status: 'active',
+              uni: {
+                startsWith: search
+              }
+             },
+            { 
+              status: 'onboarding',
+              uni: {
+                startsWith: search
+              }
+            },
+          ]
         },
         select: profilePillSelectConfig
     })
