@@ -17,6 +17,7 @@ export default async function handle(req, res) {
                 },
                 data: {
                     status: 'onboarding',
+                    created_date: Date.now()
                 }
             })
         } 
