@@ -48,11 +48,13 @@ const Onboarding = ({profile, url, onboarding}) => {
           await picture
         }
 
-        if (onboarding) {
-          await Router.push('/explanation')
-        } else {
-          await Router.push('/')
-        }
+        setTimeout(() => {
+          if (onboarding) {
+            Router.push('/explanation')
+          } else {
+            Router.push('/')
+          }
+        }, 2200)
       }
 
       const id = session.user.id
