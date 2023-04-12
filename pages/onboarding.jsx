@@ -41,7 +41,7 @@ const Onboarding = ({profile, url}) => {
         }
       }
       console.log(data)
-      if (data == {}) {
+      if (Object.keys(data).length === 0) {
         console.log("return")
         return
       }
