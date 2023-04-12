@@ -22,7 +22,6 @@ const Home = ({profiles, scramble_list, notify_list}) => {
   return (
     <Layout>
       <div className="page">
-        
         <div className="d-flex flex-column justify-content-center">
           <Searchbar options={unis} setResult={(result) => setResults(result)}/>
           <div className="align-self-center" style={{width: 'fit-content'}}>*{searchExplanation}</div>

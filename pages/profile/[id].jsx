@@ -46,6 +46,7 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, uri:signedURL}) =>
         old_match: null,
       }
     }
+    console.log(body)
     const result = await apiRequest('match', body)
     if (result.ok) {
       toastRef.current.showToast(successMessage, "Success")

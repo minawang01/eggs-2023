@@ -25,10 +25,8 @@ export default async function handle(req, res) {
             }
         })
 
+        return res.status(200).json(match)
     } catch(err) {
-        //console.log(err)
         return res.status(400)
     }
-
-    return res.status(200).json(match)
 }
