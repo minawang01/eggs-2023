@@ -3,7 +3,7 @@ import Router from 'next/router'
 import Layout from '../components/Layout'
 import styles from './styles/onboarding.module.css'
 import DropdownComponent from '../components/Dropdown'
-import { schoolDropdown, zodiacDropdown, profileSelectConfig } from '../lib/constants'
+import { schoolDropdown, zodiacDropdown, profileSelectConfig, defaultPhoto } from '../lib/constants'
 import { useSession } from 'next-auth/react'
 import { getServerSession } from 'next-auth/next';
 import prisma from '../lib/prisma'
@@ -21,7 +21,7 @@ const Onboarding = ({profile, url, onboarding}) => {
   const [instagram, setInstagram] = useState(profile.instagram ? profile.instagram : '')
   const [zodiac, setZodiac] = useState(profile.zodiac ? profile.zodiac : '')
   const [file, setFile] = useState()
-  const [uri, setURI] = useState(url ? url : '/default_img.png')
+  const [uri, setURI] = useState(url ? url : defaultPhoto)
   const {data: session} = useSession()
   const toastRef = useRef()
   const fileRef = useRef()
