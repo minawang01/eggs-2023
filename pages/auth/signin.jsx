@@ -10,6 +10,14 @@ const SignIn = () => {
   const [uni, setUNI] = useState('')
   const [password, setPassword] = useState('')
   const toastRef = useRef();
+  const { data: session } = useSession()
+  const [user, setUser] = useState(null)
+
+  useEffect(() => {
+    if (session?.user) {
+      setUser(session.user)
+    }
+  }, [session])
 
   const submitData = async e => {
     e.preventDefault()
@@ -23,7 +31,11 @@ const SignIn = () => {
         const error = JSON.parse(response.error)
         toastRef.current.showToast(error.message, "Error");
       } else {
-        await Router.push('/')
+        if (user?.status == 'onboarding') {
+          await Router.push('/onboarding')
+        } else {
+          await Router.push('/')
+        }    
       }
     } catch (error) {
       console.error(error)

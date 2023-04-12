@@ -14,7 +14,7 @@ import { makePutFileParams, s3 } from './api/s3'
 import ToastComponent from '../components/ToastComponent'
 
 
-const Onboarding = ({profile, url}) => {
+const Onboarding = ({profile, url, onboarding}) => {
   const [school, setSchool] = useState(profile.school ? profile.school : '')
   const [major, setMajor] = useState(profile.major ? profile.major : '')
   const [minor, setMinor] = useState(profile.minor ? profile.minor : '')
@@ -51,7 +51,9 @@ const Onboarding = ({profile, url}) => {
       })
       if(response.status==200) {
         toastRef.current.showToast("Profile updated :)", "Success")
-        if (session.user.status == 'onboarding') {
+        if (onboarding) {
+          await Router.push('/explanation')
+        } else {
           await Router.push('/')
         }
       } 
@@ -95,7 +97,11 @@ const Onboarding = ({profile, url}) => {
         <form className={["d-flex align-self-center flex-column col-10 col-md-6", styles.form].join(' ')}>
           <div className={[styles.img_container, "d-flex align-self-center flex-column"].join(" ")}>
             <img src={uri} className={["rounded-circle", styles.profile].join(" ")}/>
-            <button onClick={(e) => {e.preventDefault(); fileRef.current.click()}} className={["button mt-4", styles.button].join(' ')}>Update Profile Photo</button>
+            <button 
+              onClick={(e) => {e.preventDefault(); fileRef.current.click()}} 
+              className={["button mt-4", styles.button].join(' ')}>
+                {url ? "Update my profile photo" : "Add a profile photo"}
+              </button>
             <input ref={fileRef} className={styles.file_input} id="file-input" type="file" 
               onChange={(e) => {
                 setFile(e.target.files[0]);
@@ -134,8 +140,8 @@ const Onboarding = ({profile, url}) => {
           <br></br>
           <button className={styles.submit} onClick={submitData}>save</button>
           <button
-            className={[styles.submit, "mt-2"].join(' ')} onClick={async (e) => {e.preventDefault(); await Router.push('/')}}
-          >{session?.user.status == 'onboarding' ? "i'll do it later" : "cancel"}</button>
+            className={[styles.submit, "mt-2"].join(' ')} onClick={async (e) => {e.preventDefault(); onboarding ? await Router.push('/explanation') : await Router.push('/explanation')}}
+          >{onboarding ? "i'll do it later" : "cancel"}</button>
         </form>
         <div className="py-5"></div>
       </div>
@@ -151,6 +157,20 @@ export const getServerSideProps = async (context) => {
     },
     select: profileSelectConfig
   })
+  let wasOnboarding = false
+
+  if (profile.status == 'onboarding') {
+    wasOnboarding = true
+    await prisma.user.update({
+      where: {
+        id: session.user.id,
+      },
+      data: {
+        status: 'active'
+      }
+    })
+  }
+
   
   let url = ''
 
@@ -164,6 +184,7 @@ export const getServerSideProps = async (context) => {
     props: 
       { profile: {...makeSerializable(profile)},
         url: url,
+        onboarding: wasOnboarding
       } 
   }
 }

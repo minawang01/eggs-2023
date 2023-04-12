@@ -4,7 +4,7 @@ import jwt from "jsonwebtoken"
 export default async function handle(req, res) {
     const token = req.query.token
     try {
-        const {user} = jwt.verify(token, "IAMOwu4ZIq")
+        //const {user} = jwt.verify(token, "IAMOwu4ZIq")
         await prisma.user.update({
             where: {
                 uni: user
