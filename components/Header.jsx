@@ -27,7 +27,6 @@ const Header = () => {
   }
 
   useEffect (() => {
-    console.log(session)
     async function getPhoto () {
       if(session) {
         try {
@@ -37,7 +36,6 @@ const Header = () => {
             body: JSON.stringify({id: session.user.id})
           })
           const res = await result.json()
-          console.log(res)
           if (res.data) {
             setProfile(res.data)
           }
