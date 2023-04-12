@@ -27,7 +27,6 @@ const Searchbar = props => {
         let url = "/api/students?search="+uni
         let result = await fetch(url)
         result = await result.json()
-        console.log(result)
         let r = {
             query: uni,
             data: result
