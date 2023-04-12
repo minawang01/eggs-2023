@@ -13,6 +13,8 @@ const Searchbar = props => {
             const searchTerm = uni.toLowerCase()
             return searchTerm && item.startsWith(searchTerm)
         }).slice(0,10)
+
+        console.log(filter)
         setDropdown(filter)
     }, [uni])
 
