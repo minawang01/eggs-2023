@@ -30,8 +30,9 @@ const Onboarding = ({profile, url, onboarding}) => {
   const submitData = async e => {
     e.preventDefault()
     try {
+      let picture = null
       if(file) {
-        uploadPicture()
+        picture = uploadPicture()
       }
       let updates = {school, major, minor, quote, instagram, zodiac}
       let data = {}
@@ -41,13 +42,19 @@ const Onboarding = ({profile, url, onboarding}) => {
         }
       }
       if (Object.keys(data).length === 0) {
-        toastRef.current.showToast("Profile updated :)", "Success")
+        if (!file) {  
+          toastRef.current.showToast("Profile updated :)", "Success")
+        } else {
+          await picture
+        }
+
         if (onboarding) {
           await Router.push('/explanation')
         } else {
           await Router.push('/')
         }
       }
+
       const id = session.user.id
       const response = await fetch('/api/update_user', {
         method: 'POST',
@@ -56,11 +63,13 @@ const Onboarding = ({profile, url, onboarding}) => {
       })
       if(response.status==200) {
         toastRef.current.showToast("Profile updated :)", "Success")
-        if (onboarding && !toastRef.current.showToast) {
-          await Router.push('/explanation')
-        } else {
-          await Router.push('/')
-        }
+        setTimeout(() => {
+          if (onboarding) {
+            Router.push('/explanation')
+          } else {
+            Router.push('/')
+          }
+        }, 2200)
       } 
     } catch (error) {
       toastRef.current.showToast("Unable to save updates to profile", "Error")
