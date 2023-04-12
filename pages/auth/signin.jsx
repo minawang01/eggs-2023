@@ -27,10 +27,11 @@ const SignIn = () => {
         const error = JSON.parse(response.error)
         toastRef.current.showToast(error.message, "Error");
       } else {
-        await Router.push(`/api/redirect/${uni}`)
+        await Router.push(`/api/redirect/${uni.toLowerCase()}`)
       }
     } catch (error) {
-      console.error(error)
+      toastRef.current.showToast("There was an issue logging you in", "Error")
+      //console.error(error)
     }
   }
 
