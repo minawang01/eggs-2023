@@ -1,6 +1,5 @@
 import prisma from "../../../lib/prisma"
 import jwt from "jsonwebtoken"
-require('dotenv').config()
 
 export default async function handle(req, res) {
     const token = req.query.token
