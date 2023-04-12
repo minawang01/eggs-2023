@@ -9,8 +9,8 @@ import { getServerSession } from 'next-auth/next';
 import prisma from '../lib/prisma'
 import { makeSerializable } from '../lib/util'
 import { authOptions } from './api/auth/[...nextauth]'
-//import { makePutFileParams, s3 } from './api/s3'
-import { makePutFileParams, s3 } from '../lib/s3'
+import { makePutFileParams, s3 } from './api/s3'
+//import { makePutFileParams, s3 } from '../lib/s3'
 import ToastComponent from '../components/ToastComponent'
 
 
