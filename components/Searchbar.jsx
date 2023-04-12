@@ -23,7 +23,10 @@ const Searchbar = props => {
         setDropdown([])
     }
     
-    const searchStudent = async () => {
+    const searchStudent = async (item=null) => {
+        if (item) {
+            setUni(item)
+        }
         let url = "/api/students?search="+uni
         let result = await fetch(url)
         result = await result.json()
@@ -53,7 +56,7 @@ const Searchbar = props => {
                     {
                         dropdownOptions.map((item, index) => (
                             <div className='dropdown-item'
-                                onMouseDown={() => { setUni(item); searchStudent(); setDropdown([])}}
+                                onMouseDown={() => { setUni(item); searchStudent(item); setDropdown([])}}
                                 key={index}>
                                 {item}
                             </div>
@@ -64,6 +67,10 @@ const Searchbar = props => {
                     form {
                         height: 50px;
                         flex-wrap: nowrap;
+                    }
+
+                    .dropdown-time:first-child {
+                        border-top: 1px rgb(118, 118, 118, 0.5) solid;
                     }
 
                     .dropdown-item {
