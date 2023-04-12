@@ -235,17 +235,15 @@ export const getServerSideProps = async (context) => {
     })
   }
 
-  let key = null
-  for (let photo in profile.profile_photo) {
-    if(photo.active){
-      key = photo.key
-    }
+  let key = ''
+  const prof_photo = profile.profile_photo.filter((photo) => photo.active)
+  if (prof_photo.length > 0) {
+    key = prof_photo[0].key
   }
 
-  const signedURL =  null
+  let signedURL =  null
 
   if (key) {
-    const params = makeGetFileParams(key)
     signedURL = `https://seniorscramblebucket.s3.us-east-2.amazonaws.com/${key}`  //s3.getSignedUrl('getObject', params)
   }
   
