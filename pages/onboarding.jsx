@@ -31,6 +31,7 @@ const Onboarding = ({profile, url}) => {
     e.preventDefault()
     try {
       if(file) {
+        console.log("file")
         uploadPicture()
       }
       let updates = {school, major, minor, quote, instagram, zodiac}
@@ -56,6 +57,7 @@ const Onboarding = ({profile, url}) => {
   }
 
   const uploadPicture = async e => {
+    console.log("uploading picture")
 
     const uploadParams = makePutFileParams(`${session.user.uni}_${file.originalFilename}`, file)
     s3.upload(uploadParams, (err, data) => {
