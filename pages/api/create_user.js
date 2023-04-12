@@ -9,9 +9,9 @@ export default async function handle(req, res) {
   try {
     let new_user = await prisma.user.create({
       data: {
-          uni: uni,
+          uni: uni.toLowerCase(),
           password: encrypted_password,
-          email: email,
+          email: email.toLowerCase(),
           first_name: first_name,
           last_name: last_name,
       }

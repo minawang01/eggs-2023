@@ -9,7 +9,7 @@ export default async function handle(req, res) {
     try {
         const user = await prisma.user.update({
             where: {
-                uni: uni
+                uni: uni.toLowerCase()
             },
             data: {
                 password: encrypted_password

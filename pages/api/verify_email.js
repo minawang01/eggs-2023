@@ -6,7 +6,9 @@ import prisma from '../../lib/prisma';
 
 export default async function handler (req, res) {
 
-    const { uni, email } = req.body
+    let { uni, email } = req.body
+    uni = uni.toLowerCase()
+    email = email.toLowerCase()
 
     try {
         const user = await prisma.user.findUnique({
