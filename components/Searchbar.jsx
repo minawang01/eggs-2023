@@ -29,6 +29,7 @@ const Searchbar = props => {
         result = await result.json()
         result = result.map((elem, index) => {
             let photo = elem.profile_photo.filter((p) => p.active)
+            console.log(photo)
             if (photo) {
                 elem.url = `${process.env.S3_BUCKET_LINK}${photo[0].key}`
             }
