@@ -63,7 +63,6 @@ const Onboarding = ({profile, url}) => {
       if (err) {
         toastRef.current.showToast("Error uploading your profile photo", "Error")
       } else {
-        console.log(key)
         const body = {
           id: session.user.id,
           new_key: new_key,
