@@ -81,6 +81,7 @@ const Onboarding = ({profile, url, onboarding}) => {
   const uploadPicture = async e => {
     const new_key = [session.user.uni, file.name].join("_")
     const uploadParams = makePutFileParams(new_key, file)
+    console.log(uploadParams)
     s3.upload(uploadParams, async (err, data) => {
       if (err) {
         toastRef.current.showToast("Error uploading your profile photo", "Error")
