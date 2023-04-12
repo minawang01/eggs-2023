@@ -67,16 +67,16 @@ const Searchbar = props => {
                         height: 50px;
                         flex-wrap: nowrap;
                     }
+                    
                     .dropdown-item {
                         cursor: pointer;
                         height: 40px;
                         width: 100%;
                         align-items: center;
                         display: flex;
-                        position: absolute;
                         background-color: #f6edee;
                         padding-left: 20px;
-                        border-bottom: 1px solid;
+                        border-bottom: 1px rgb(118, 118, 118, 0.5) solid;
                         color: rgb(118, 118, 118);
                     }
 
