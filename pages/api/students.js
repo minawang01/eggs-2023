@@ -28,9 +28,11 @@ export default async function handle(req, res) {
     })
 
     result = result.map((elem, index) => {
-      let photo = elem.profile_photo.filter((p) => p.active)
-      if (photo) {
+      if(elem.profile_photo?.length > 0) {
+        let photo = elem.profile_photo.filter((p) => p.active)
+        if (photo.length > 0) {
           elem.url = `${process.env.S3_BUCKET_LINK}${photo[0].key}`
+        }
       }
       delete elem.profile_photo
       return elem
