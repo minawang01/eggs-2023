@@ -15,6 +15,7 @@ import ToastComponent from '../components/ToastComponent'
 
 
 const Onboarding = ({profile, url, key}) => {
+  console.log(key)
   const [school, setSchool] = useState(profile.school ? profile.school : '')
   const [major, setMajor] = useState(profile.major ? profile.major : '')
   const [minor, setMinor] = useState(profile.minor ? profile.minor : '')
@@ -63,6 +64,7 @@ const Onboarding = ({profile, url, key}) => {
       if (err) {
         toastRef.current.showToast("Error uploading your profile photo", "Error")
       } else {
+        console.log(key)
         const body = {
           id: session.user.id,
           old_key: key,
