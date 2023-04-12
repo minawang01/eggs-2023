@@ -6,9 +6,10 @@ import { deployedURL } from '../../lib/constants';
 export default async function handler (req, res) {
 
     const { uni, email } = req.body;
+    let user = null
 
     try {
-        const user = await prisma.user.findUnique({
+        user = await prisma.user.findUnique({
             where: {
                 uni: uni,
                 email: email
@@ -34,7 +35,7 @@ export default async function handler (req, res) {
                 <p><strong>Link </strong> ${link}</p><br>
             `
         });
-        return res.status(200).json({ error: "" });
+        return res.status(200).json(user);
     } catch (error) {
         return res.status(500).json({ error: error.message || error.toString() });
     } 

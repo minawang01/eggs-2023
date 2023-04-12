@@ -15,11 +15,12 @@ const RegenerateToken = (props) => {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
             body: JSON.stringify({uni, email})
-        })        
+        }) 
+        const message = await result.json()
+        console.log(message)       
         if(result.status==200) {
             toastRef.current.showToast("Successfully regenerated token! Check your email :)", "Success")
         } else {
-            const message = await result.json()
             toastRef.current.showToast(message.error, "Error")
         }
 
