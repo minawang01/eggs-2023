@@ -74,8 +74,7 @@ export const getServerSideProps = async (context) => {
     const prof_photo = p.profile_photo.filter((photo) => photo.active)
     const curr_photo = prof_photo[0]
     if(curr_photo) {
-      //const params = makeGetFileParams(curr_photo?.key)
-      p.url = `https://seniorscramblebucket.s3.us-east-2.amazonaws.com/${curr_photo.key}`//s3.getSignedUrl('getObject', params)
+      p.url = `${process.env.S3_BUCKET_LINK}${curr_photo.key}`
     }
     delete p.profile_photo
     return p

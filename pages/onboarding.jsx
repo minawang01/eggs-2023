@@ -30,7 +30,7 @@ const Onboarding = ({profile, url, onboarding}) => {
     e.preventDefault()
     try {
       if(file) {
-        uploadPicture()
+        await uploadPicture()
       }
       let updates = {school, major, minor, quote, instagram, zodiac}
       let data = {}
@@ -40,25 +40,32 @@ const Onboarding = ({profile, url, onboarding}) => {
         }
       }
       if (Object.keys(data).length === 0) {
-        toastRef.current.showToast("Profile updated :)", "Success")
-        if (onboarding) {
-          await Router.push('/explanation')
-        } else {
-          await Router.push('/')
+        if (!file) {  
+          toastRef.current.showToast("Profile updated :)", "Success")
         }
-      }
-      const id = session.user.id
-      const response = await fetch('/api/update_user', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({id, data})
-      })
-      if(response.status==200) {
-        toastRef.current.showToast("Profile updated :)", "Success")
-        if (onboarding) {
-          await Router.push('/explanation')
-        } else {
-          await Router.push('/')
+        setTimeout(async () => {
+          if (onboarding) {
+            await Router.push('/explanation')
+          } else {
+            await Router.push('/')
+          }
+        }, 2200)
+      } else {
+        const id = session.user.id
+        const response = await fetch('/api/update_user', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({id, data})
+        })
+        if(response.status==200) {
+          toastRef.current.showToast("Profile updated :)", "Success")
+          setTimeout(async () => {
+            if (onboarding) {
+              await Router.push('/explanation')
+            } else {
+              await Router.push('/')
+            }
+          }, 2200)
         }
       } 
     } catch (error) {
@@ -187,7 +194,7 @@ export const getServerSideProps = async (context) => {
   const photos = profile.profile_photo.filter((photo) => photo.active)
   if (photos.length > 0) {
     const curr_photo = photos[0]
-    url = `https://seniorscramblebucket.s3.us-east-2.amazonaws.com/${curr_photo.key}` //s3.getSignedUrl('getObject', params)
+    url = `${process.env.S3_BUCKET_LINK}${curr_photo.key}`
   }
 
   return { 
