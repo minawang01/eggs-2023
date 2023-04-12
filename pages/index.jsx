@@ -43,7 +43,7 @@ const Home = ({profiles, scramble_list, notify_list}) => {
                     handleClick={()=> Router.push('/profile/'+profile.uni)}/>
                 )
               }
-            }) : <div>{`No results for ${results.query}`}</div>
+            }) : <div>{results.query ? `No results for ${results.query}` : ""}</div>
           }
         </div>
       </div>
