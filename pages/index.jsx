@@ -8,7 +8,6 @@ import { searchExplanation,profilePillSelectConfig } from '../lib/constants'
 import Router from 'next/router'
 import { getServerSession } from 'next-auth'
 import { authOptions } from './api/auth/[...nextauth]'
-import { makeGetFileParams, s3 } from './api/s3'
 
 const Home = ({profiles, scramble_list, notify_list}) => {
   const unis = profiles.map((elem) => elem['uni'])

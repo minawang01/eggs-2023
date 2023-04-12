@@ -73,6 +73,7 @@ const Onboarding = ({profile, url, key}) => {
           headers: { 'Content-Type': 'application/json' },
           body: body
         })
+        console.log(result)
 
         if (result.status == 200) {
           toastRef.current.showToast("Success uploading your profile photo", "Success")

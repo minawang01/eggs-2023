@@ -27,6 +27,7 @@ export function makePutFileParams(key, file) {
         Bucket: "seniorscramblebucket", //process.env.S3_BUCKET_NAME,
         Key: key,
         Expires: 600,
+        type: file.type,
         Body: file,
     }
 }
