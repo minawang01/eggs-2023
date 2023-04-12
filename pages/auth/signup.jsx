@@ -33,8 +33,9 @@ const SignUp = () => {
         body: JSON.stringify(body),
       })
       let result = await response.json()
+      console.log(result)
       if(response.status==200) {
-          const email_info = { uni: result.uni, email: result.email }
+          const email_info = { uni: uni.toLowerCase(), email: result.email }
           const result = await fetch('/api/verify_email', {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
