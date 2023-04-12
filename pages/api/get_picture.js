@@ -20,7 +20,7 @@ export default async function handle(req, res) {
         }
     })
 
-    if (profile && profile.id) {
+    if (profile.key) {
         return res.json({
             status: 'ok',
             data: `${process.env.S3_BUCKET_LINK}${profile.key}`,

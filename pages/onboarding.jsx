@@ -84,6 +84,7 @@ const Onboarding = ({profile, url, onboarding}) => {
           id: session.user.id,
           new_key: new_key,
         }
+        console.log(body)
         const result = await fetch('/api/upload_picture', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
