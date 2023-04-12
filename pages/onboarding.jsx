@@ -36,7 +36,7 @@ const Onboarding = ({profile, url}) => {
       let updates = {school, major, minor, quote, instagram, zodiac}
       let data = {}
       for (let key in updates) {
-        if (updates[key]) {
+        if (updates[key] != profile[key]) {
             data[key] = updates[key]
         }
       }
