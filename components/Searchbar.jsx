@@ -13,8 +13,6 @@ const Searchbar = props => {
             const searchTerm = uni.toLowerCase()
             return searchTerm && item.startsWith(searchTerm)
         }).slice(0,10)
-
-        console.log(filter)
         setDropdown(filter)
     }, [uni])
 
@@ -41,7 +39,7 @@ const Searchbar = props => {
             <form onSubmit={handleSubmit} style={{width: '100%'}}className="d-flex flex-row mt-md-5">
                 <input 
                     autoFocus
-                    //onBlur={()=>setDropdown([])}
+                    onBlur={()=>setDropdown([])}
                     className="input searchbar"
                     type="text"
                     style={{width:'inherit'}}
@@ -67,7 +65,7 @@ const Searchbar = props => {
                         height: 50px;
                         flex-wrap: nowrap;
                     }
-                    
+
                     .dropdown-item {
                         cursor: pointer;
                         height: 40px;
