@@ -68,7 +68,7 @@ const Onboarding = ({profile, url, key}) => {
         const body = {
           id: session.user.id,
           old_key: key,
-          new_key: new_key
+          new_key: new_key,
         }
         const result = await fetch('/api/upload_picture', {
           method: 'POST',
