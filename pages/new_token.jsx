@@ -16,6 +16,7 @@ const RegenerateToken = (props) => {
             headers: {'Content-Type': 'application/json'},
             body: JSON.stringify({uni, email})
         }) 
+        console.log(result)
         const message = await result.json()
         console.log(message)       
         if(result.status==200) {
