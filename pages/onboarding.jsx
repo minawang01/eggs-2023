@@ -40,12 +40,9 @@ const Onboarding = ({profile, url}) => {
             data[key] = updates[key]
         }
       }
-      console.log(data)
       if (Object.keys(data).length === 0) {
-        console.log("return")
         return
       }
-      console.log("after return")
       const id = session.user.id
       const response = await fetch('/api/update_user', {
         method: 'POST',
@@ -60,7 +57,6 @@ const Onboarding = ({profile, url}) => {
       } 
     } catch (error) {
       toastRef.current.showToast("Unable to save updates to profile", "Error")
-      console.error(error)
     }
   }
 
