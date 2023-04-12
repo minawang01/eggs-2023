@@ -18,10 +18,11 @@ const EnterEmail = () => {
             headers: {'Content-Type': 'application/json'},
             body: JSON.stringify({uni})
         })
-        if (result.ok) {
+        if (result.status == 200) {
             toastRef.current.showToast("Successfully sent you your password reset link", "Success")
         } else {
-            toastRef.current.showToast("Sorry, we were unable to send you a password reset link at this time.", "Error")
+            const message = await result.json()
+            toastRef.current.showToast(message.error, "Error")
         }
     }
 

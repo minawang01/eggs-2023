@@ -20,7 +20,7 @@ export default async function handler (req, res) {
         })
         email = user.email
     } catch(err) {
-        return res.status(500).json({message: "This user doesn't exist"})
+        return res.status(500).json({error: "This user doesn't exist"})
     }
 
 
@@ -37,9 +37,8 @@ export default async function handler (req, res) {
                 <p><strong>Link </strong> ${link}</p><br>
             `
         });
+        return res.status(200).json({ error: "" });
     } catch (error) {
         return res.status(500).json({ error: error.message || error.toString() });
     }
-    
-    return res.status(200).json({ error: "" });
 }
