@@ -18,6 +18,11 @@ const List = ({scrambles}) => {
                 <div style={{fontSize: '20px'}} className="header mt-3 align-self-center">
                     Your List of Scrambles!
                 </div>
+                {
+                    scrambles.length > 0 ? (
+                        <div>You are currently scrambling <span>{scrambles.length}</span> {scrambles.length == 1 ? "person" : "people"}</div>
+                    ) : <></>
+                }
                 <div 
                     style={{marginBottom:'100px'}} 
                     className="profile-container d-flex flex-wrap col-12 col-md-8 col-sm-10  justify-content-center align-self-center">
