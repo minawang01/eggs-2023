@@ -11,17 +11,19 @@ const RegenerateToken = (props) => {
 
     const submitData = async e => {
         e.preventDefault()
+        if (!uni || !email) {
+            toastRef.current.showToast("You must enter valid credentials to regenerate your token", "FYI")
+            return
+        }
         const result = await fetch('/api/verify_email', {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
             body: JSON.stringify({uni, email})
         }) 
-        console.log(result)
-        const message = await result.json()
-        console.log(message)       
         if(result.status==200) {
             toastRef.current.showToast("Successfully regenerated token! Check your email :)", "Success")
         } else {
+            const message = await result.json()
             toastRef.current.showToast(message.error, "Error")
         }
 
@@ -47,7 +49,6 @@ const RegenerateToken = (props) => {
                 />
                 <br></br>
                 <input
-                    autoFocus
                     className="textinput"
                     onChange={e => setEmail(e.target.value)}
                     placeholder="your email"
@@ -57,12 +58,11 @@ const RegenerateToken = (props) => {
                 <br></br>
                 <input
                     className="submit"
-                    disabled={!uni}
                     type="submit"
                     value="Send Link"
                 />
                 </form>
-                <a className="link d-flex align-self-center justify-content-center" href="#" onClick={() => Router.push('/auth/signin')}>
+                <a className="link d-flex align-self-center justify-content-center" onClick={() => Router.push('/auth/signin')}>
                     Login
                 </a>
             </div>
