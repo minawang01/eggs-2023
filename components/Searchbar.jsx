@@ -50,6 +50,7 @@ const Searchbar = props => {
                 <button type="submit" className="input search-btn justify-content-center align-items-center"><FontAwesomeIcon icon={faSearch} /></button>
             </form>
             <div style={{width: 'inherit', position: 'relative'}}>
+                <div className="cont" style={{position: 'absolute', width: '100%', top: '0'}}>
                     {
                         dropdownOptions.map((item, index) => (
                             <div className='dropdown-item'
@@ -59,22 +60,22 @@ const Searchbar = props => {
                             </div>
                         ))
                     }
+                </div>
             </div>
             <style jsx>{`
                     form {
                         height: 50px;
                         flex-wrap: nowrap;
                     }
+
                     .dropdown-item {
                         cursor: pointer;
                         height: 40px;
                         width: 100%;
                         align-items: center;
                         display: flex;
-                        position: absolute;
                         background-color: #f6edee;
                         padding-left: 20px;
-                        border-bottom: 1px solid;
                         color: rgb(118, 118, 118);
                     }
 

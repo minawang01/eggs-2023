@@ -4,7 +4,7 @@ import { profilePillSelectConfig } from '../../lib/constants'
 export default async function handle(req, res) {
     const { search } = req.query
 
-    const response = await prisma.user.findMany({
+    let result = await prisma.user.findMany({
         where: {
           OR: [
             { 
@@ -21,8 +21,22 @@ export default async function handle(req, res) {
             },
           ]
         },
+        orderBy: {
+          created_date: 'desc'
+        },
         select: profilePillSelectConfig
     })
 
-    return res.status(200).json(response)
+    result = result.map((elem, index) => {
+      if(elem.profile_photo?.length > 0) {
+        let photo = elem.profile_photo.filter((p) => p.active)
+        if (photo.length > 0) {
+          elem.url = `${process.env.S3_BUCKET_LINK}${photo[0].key}`
+        }
+      }
+      delete elem.profile_photo
+      return elem
+    })
+
+    return res.status(200).json(result)
 }
