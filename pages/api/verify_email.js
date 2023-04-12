@@ -20,6 +20,7 @@ export default async function handler (req, res) {
         }
     } catch(err) {
         console.log(err)
+        return res.status(500).json({error: "Unable to find a user with these credentials"})
     }
 
     const emailToken = createToken(uni)
