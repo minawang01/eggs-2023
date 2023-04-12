@@ -1,9 +1,8 @@
-import React, { useState, useRef, useEffect } from 'react'
+import React, { useState, useRef } from 'react'
 import Router from 'next/router'
 import Layout from '../../components/Layout'
 import { signIn } from 'next-auth/react'
 import styles from '../styles/signin.module.css'
-import { useSession } from 'next-auth/react'
 import ToastComponent from '../../components/ToastComponent'
 
 const SignIn = () => {

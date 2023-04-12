@@ -16,10 +16,11 @@ export default async function handle(req, res) {
                     uni: user
                 },
                 data: {
-                    status: 'onboarding'
+                    status: 'onboarding',
+                    created_date: Date.now()
                 }
             })
-        }
+        } 
         return res.redirect('/auth/signin')
     } catch(err) {
         console.log(err)

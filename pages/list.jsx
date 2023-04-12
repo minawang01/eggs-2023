@@ -20,7 +20,7 @@ const List = ({scrambles}) => {
                 </div>
                 {
                     scrambles.length > 0 ? (
-                        <div>You are currently scrambling <span>{scrambles.length}</span> {scrambles.length == 1 ? "person" : "people"}</div>
+                        <div className="align-self-center">You are currently scrambling <span style={{color: '#e38eaf'}}>{scrambles.length}</span> {scrambles.length == 1 ? "person" : "people"}</div>
                     ) : <></>
                 }
                 <div 

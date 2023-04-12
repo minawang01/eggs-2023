@@ -1,10 +1,9 @@
-import React, { useEffect, useState, useRef} from 'react'
+import React, { useState, useRef} from 'react'
 import Router from 'next/router'
 import Layout from '../components/Layout'
 import styles from './styles/onboarding.module.css'
 import DropdownComponent from '../components/Dropdown'
-import SelectComponent from '../components/SelectComponent'
-import { schoolDropdown, majorDropdown, zodiacDropdown, profileSelectConfig } from '../lib/constants'
+import { schoolDropdown, zodiacDropdown, profileSelectConfig, defaultPhoto } from '../lib/constants'
 import { useSession } from 'next-auth/react'
 import { getServerSession } from 'next-auth/next';
 import prisma from '../lib/prisma'
@@ -22,7 +21,7 @@ const Onboarding = ({profile, url, onboarding}) => {
   const [instagram, setInstagram] = useState(profile.instagram ? profile.instagram : '')
   const [zodiac, setZodiac] = useState(profile.zodiac ? profile.zodiac : '')
   const [file, setFile] = useState()
-  const [uri, setURI] = useState(url ? url : '/default_img.png')
+  const [uri, setURI] = useState(url ? url : defaultPhoto)
   const {data: session} = useSession()
   const toastRef = useRef()
   const fileRef = useRef()
@@ -41,7 +40,12 @@ const Onboarding = ({profile, url, onboarding}) => {
         }
       }
       if (Object.keys(data).length === 0) {
-        return
+        toastRef.current.showToast("Profile updated :)", "Success")
+        if (onboarding) {
+          await Router.push('/explanation')
+        } else {
+          await Router.push('/')
+        }
       }
       const id = session.user.id
       const response = await fetch('/api/update_user', {
@@ -111,7 +115,13 @@ const Onboarding = ({profile, url, onboarding}) => {
           <br></br>
           <DropdownComponent title={school ? school : schoolDropdown.title} options={schoolDropdown.options} handleClick={(selection) => setSchool(selection)}/>
           <br></br>
-          <SelectComponent defaultValue={major} options={majorDropdown} handleClick={(selection) => setMajor(selection)}/>
+          <input
+            className={styles.textinput}
+            onChange={e => setMajor(e.target.value)}
+            placeholder="major"
+            type="text"
+            value={major}
+          />
           <br></br>
           <input
             className={styles.textinput}
@@ -140,7 +150,7 @@ const Onboarding = ({profile, url, onboarding}) => {
           <br></br>
           <button className={styles.submit} onClick={submitData}>save</button>
           <button
-            className={[styles.submit, "mt-2"].join(' ')} onClick={async (e) => {e.preventDefault(); onboarding ? await Router.push('/explanation') : await Router.push('/explanation')}}
+            className={[styles.submit, "mt-2"].join(' ')} onClick={async (e) => {e.preventDefault(); onboarding ? await Router.push('/explanation') : await Router.push('/')}}
           >{onboarding ? "i'll do it later" : "cancel"}</button>
         </form>
         <div className="py-5"></div>

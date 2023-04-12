@@ -2,7 +2,6 @@ import React, { useState, useRef } from 'react'
 import Router from 'next/router'
 import Layout from '../../components/Layout'
 import styles from '../styles/signup.module.css'
-import { signIn } from 'next-auth/react'
 import ToastComponent from '../../components/ToastComponent'
 
 
