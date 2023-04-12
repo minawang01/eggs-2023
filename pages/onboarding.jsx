@@ -30,9 +30,8 @@ const Onboarding = ({profile, url, onboarding}) => {
   const submitData = async e => {
     e.preventDefault()
     try {
-      let picture = null
       if(file) {
-        picture = uploadPicture()
+        await uploadPicture()
       }
       let updates = {school, major, minor, quote, instagram, zodiac}
       let data = {}
@@ -47,7 +46,6 @@ const Onboarding = ({profile, url, onboarding}) => {
           toastRef.current.showToast("Profile updated :)", "Success")
         } else {
           console.log("setting picture?")
-          await picture
         }
 
         setTimeout(async () => {
@@ -57,23 +55,23 @@ const Onboarding = ({profile, url, onboarding}) => {
             await Router.push('/')
           }
         }, 2200)
-      }
-
-      const id = session.user.id
-      const response = await fetch('/api/update_user', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({id, data})
-      })
-      if(response.status==200) {
-        toastRef.current.showToast("Profile updated :)", "Success")
-        setTimeout(async () => {
-          if (onboarding) {
-            await Router.push('/explanation')
-          } else {
-            await Router.push('/')
-          }
-        }, 2200)
+      } else {
+        const id = session.user.id
+        const response = await fetch('/api/update_user', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({id, data})
+        })
+        if(response.status==200) {
+          toastRef.current.showToast("Profile updated :)", "Success")
+          setTimeout(async () => {
+            if (onboarding) {
+              await Router.push('/explanation')
+            } else {
+              await Router.push('/')
+            }
+          }, 2200)
+        }
       } 
     } catch (error) {
       toastRef.current.showToast("Unable to save updates to profile", "Error")
@@ -96,6 +94,7 @@ const Onboarding = ({profile, url, onboarding}) => {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(body)
         })
+        console.log("result")
         if (result.status == 200) {
           toastRef.current.showToast("Profile successfully updated :)", "Success")
         } else {
