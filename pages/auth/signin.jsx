@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react'
+import React, { useState, useRef } from 'react'
 import Router from 'next/router'
 import Layout from '../../components/Layout'
 import { signIn } from 'next-auth/react'

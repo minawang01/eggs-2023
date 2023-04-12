@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef} from 'react'
+import React, { useState, useRef} from 'react'
 import Router from 'next/router'
 import Layout from '../components/Layout'
 import styles from './styles/onboarding.module.css'
