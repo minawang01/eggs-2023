@@ -57,7 +57,7 @@ const Searchbar = props => {
                     {
                         dropdownOptions.map((item, index) => (
                             <div className='dropdown-item'
-                                onMouseDown={(e) => { e.stopPropagation(); setUni(item); searchStudent(item); setDropdown([])}}
+                                onClick={() => { setUni(item); handleSubmit();}}
                                 key={index}>
                                 {item}
                             </div>
@@ -70,7 +70,7 @@ const Searchbar = props => {
                         flex-wrap: nowrap;
                     }
 
-                    .dropdown-time:first-child {
+                    .dropdown-item:first-child {
                         border-top: 1px rgb(118, 118, 118, 0.5) solid;
                     }
 
