@@ -5,7 +5,7 @@ require('dotenv').config()
 export default async function handle(req, res) {
     const token = req.query.token
     try {
-        const {user} = jwt.verify(token,process.env.EMAIL_SECRET)
+        const {user} = jwt.verify(token, process.env.EMAIL_SECRET)
         let profile = await prisma.user.findUnique({
             where: {
                 uni: user
@@ -18,7 +18,6 @@ export default async function handle(req, res) {
                 },
                 data: {
                     status: 'onboarding',
-                    created_date: Date.now()
                 }
             })
         } 
