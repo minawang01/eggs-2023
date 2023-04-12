@@ -24,10 +24,6 @@ const Searchbar = props => {
     }
     
     const searchStudent = async () => {
-        console.log(item)
-        if (item) {
-            setUni(item)
-        }
         let url = "/api/students?search="+uni
         let result = await fetch(url)
         result = await result.json()
