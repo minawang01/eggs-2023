@@ -57,6 +57,7 @@ const RegenerateToken = (props) => {
                 />
                 <br></br>
                 <input
+                    style={{color:'rgb(118,118,118)'}}
                     className="submit"
                     type="submit"
                     value="Send Link"
