@@ -102,7 +102,7 @@ const SignUp = () => {
               value="sign up!"
             />
           </form>
-          <div className={"d-flex align-items-center flex-column"}>
+          <div style={{marginBottom: '100px'}} className={"d-flex align-items-center flex-column"}>
             <a className={["d-flex justify-content-center",styles.link].join(" ")} href="#" onClick={() => Router.push('/auth/signin')}>
               Login
             </a>

@@ -62,7 +62,7 @@ const RegenerateToken = (props) => {
                     value="Send Link"
                 />
                 </form>
-                <a className="link d-flex align-self-center justify-content-center" onClick={() => Router.push('/auth/signin')}>
+                <a style={{marginBottom:'100px'}} className="link d-flex align-self-center justify-content-center" onClick={() => Router.push('/auth/signin')}>
                     Login
                 </a>
             </div>

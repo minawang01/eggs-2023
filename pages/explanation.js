@@ -43,7 +43,7 @@ const Explanation = () => {
             .scramble-btn {
                 height: 50px;
                 padding: 5px 20px;
-                margin-bottom: 50px;
+                margin-bottom: 100px;
                 margin-top: 50px;
             }
         `}</style>
