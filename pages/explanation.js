@@ -8,7 +8,7 @@ const Explanation = () => {
 
     return (
         <Layout>
-            <div className="page px-5 d-flex justify-content-center align-items-center">
+            <div className="page d-flex justify-content-center align-items-center">
                 <h3 className="title">Welcome<span> {session?.user.uni}</span>!</h3>
                 <div className="subtitle">We're so happy you've joined the scramble :)</div>
                 {onboardingExplanation.map((element, index) => {
@@ -23,6 +23,11 @@ const Explanation = () => {
                 font-size: 24px;
                 color: var(--accent-color-pink)
             }
+            
+            .page {
+                width: 85vw;
+            }
+
             .title {
                 margin-bottom: 40px;
                 font-size: 2em;
