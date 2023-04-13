@@ -126,7 +126,7 @@ const Onboarding = ({profile, url, onboarding}) => {
           <input
             className={styles.textinput}
             onChange={e => setSexualOrientation(e.target.value)}
-            placeholder="sexual orientation"
+            placeholder="sexuality/sexual orientation"
             type="text"
             value={sexual_orientation}
           />
