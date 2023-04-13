@@ -11,13 +11,15 @@ export default async function handle(req, res) {
             { 
               status: 'active',
               uni: {
-                startsWith: search
+                startsWith: search,
+                mode: 'insensitive',
               }
              },
             { 
               status: 'onboarding',
               uni: {
-                startsWith: search
+                startsWith: search,
+                mode: 'insensitive',
               }
             },
           ]
