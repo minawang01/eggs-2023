@@ -14,7 +14,6 @@ import ToastComponent from '../components/ToastComponent'
 
 
 const Onboarding = ({profile, url, onboarding}) => {
-  console.log(profile)
   const [school, setSchool] = useState(profile.school ? profile.school : '')
   const [major, setMajor] = useState(profile.major ? profile.major : '')
   const [minor, setMinor] = useState(profile.minor ? profile.minor : '')
@@ -86,7 +85,6 @@ const Onboarding = ({profile, url, onboarding}) => {
           id: session.user.id,
           new_key: new_key,
         }
-        console.log(body)
         const result = await fetch('/api/upload_picture', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
