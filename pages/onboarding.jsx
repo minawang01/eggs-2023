@@ -14,6 +14,7 @@ import ToastComponent from '../components/ToastComponent'
 
 
 const Onboarding = ({profile, url, onboarding}) => {
+  console.log(profile)
   const [school, setSchool] = useState(profile.school ? profile.school : '')
   const [major, setMajor] = useState(profile.major ? profile.major : '')
   const [minor, setMinor] = useState(profile.minor ? profile.minor : '')
