@@ -25,6 +25,11 @@ const SignUp = () => {
         toastRef.current.showToast("Your uni can only contain letters and numbers", "FYI")
         return
       }
+      let trimmed_email = email.trim().toLowerCase().split('@')
+      if(trimmed_email[0] != uni.toLowerCase() || (trimmed_email[1] != 'columbia.edu' && trimmed_email[1] != 'barnard.edu')) {
+        toastRef.current.showToast("Please make sure that your email matches your uni and that it is a @columbia.edu or @barnard.edu email", "FYI")
+        return
+      }
 
       const body = { first_name: first_name.trim(), last_name: last_name.trim(), uni: uni, password: password, email: email.trim()}
       let response = await fetch(`/api/create_user`, {
