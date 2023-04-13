@@ -20,6 +20,7 @@ const Onboarding = ({profile, url, onboarding}) => {
   const [quote, setQuote] = useState(profile.quote ? profile.quote : '')
   const [instagram, setInstagram] = useState(profile.instagram ? profile.instagram : '')
   const [zodiac, setZodiac] = useState(profile.zodiac ? profile.zodiac : '')
+  const [sexual_orientation, setSexualOrientation] = useState(profile.sexual_orientation ? profile.sexual_orientation : '')
   const [file, setFile] = useState()
   const [uri, setURI] = useState(url ? url : defaultPhoto)
   const {data: session} = useSession()
@@ -32,10 +33,10 @@ const Onboarding = ({profile, url, onboarding}) => {
       if(file) {
         await uploadPicture()
       }
-      let updates = {school, major, minor, quote, instagram, zodiac}
+      let updates = {school, major, minor, quote, instagram, zodiac, sexual_orientation}
       let data = {}
       for (let key in updates) {
-        if (updates[key] && updates[key] != profile[key]) {
+        if (updates[key] != profile[key]) {
             data[key] = updates[key]
         }
       }
@@ -120,6 +121,14 @@ const Onboarding = ({profile, url, onboarding}) => {
                 setURI(URL.createObjectURL(e.target.files[0]))
                 }}/>
           </div>
+          <br></br>
+          <input
+            className={styles.textinput}
+            onChange={e => setSexualOrientation(e.target.value)}
+            placeholder="sexual orientation"
+            type="text"
+            value={sexual_orientation}
+          />
           <br></br>
           <DropdownComponent title={school ? school : schoolDropdown.title} options={schoolDropdown.options} handleClick={(selection) => setSchool(selection)}/>
           <br></br>
