@@ -61,6 +61,7 @@ const Home = ({profiles, scramble_list, notify_list}) => {
 
 export const getServerSideProps = async (context) => {
   let profiles = await prisma.user.findMany({
+    take: 50,
     where: {
       OR: [
         {

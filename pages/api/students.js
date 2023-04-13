@@ -5,6 +5,7 @@ export default async function handle(req, res) {
     const { search } = req.query
 
     let result = await prisma.user.findMany({
+        take: 50,
         where: {
           OR: [
             { 
