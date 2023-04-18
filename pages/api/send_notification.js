@@ -13,6 +13,8 @@ export default async function handler (req, res) {
                 followeeUni: invitee
             }
         } )
+
+        console.log(notif_count)
         if (notif_count == 0) {
             const notification = await prisma.notification.create( {
                 data: {

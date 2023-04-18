@@ -20,7 +20,9 @@ const Invite = () => {
     }
 
     try {
+      console.log("before")
         const trimmed_message = message.trim()
+        console.log(trimmed_message)
         
 
         const response = await fetch('/api/send_invite', {
@@ -33,8 +35,6 @@ const Invite = () => {
         if(response.error) {
             const error = JSON.parse(response.error)
             toastRef.current.showToast(error.message, "Error");
-        } else {
-            await Router.push(`/api/redirect/${uni.toLowerCase()}`)
         }
     } catch (error) {
       toastRef.current.showToast("There was an issue logging you in", "Error")
@@ -61,7 +61,7 @@ const Invite = () => {
             //className={styles.textinput}
             onChange={e => setEmail(e.target.value)}
             placeholder="email"
-            type="text"
+            type="email"
             value={email}
           />
           <br></br>
