@@ -24,7 +24,7 @@ export default async function handle(req, res) {
 
             let notify = await prisma.notifications.findMany( {
                 where: {
-                    followeeUni: uni
+                    followeeUni: user
                 },
                 select: {
                     follower: true
