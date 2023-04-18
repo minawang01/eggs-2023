@@ -28,8 +28,10 @@ export default async function handle(req, res) {
                 },
                 select: {
                     follower: {
-                        uni: true,
-                        email: true
+                        select: {
+                            uni: true,
+                            email: true
+                        } 
                     }
                 }
             } )
