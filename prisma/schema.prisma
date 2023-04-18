@@ -62,6 +62,7 @@ model Invites {
   inviterUni String
   invitee User @relation(fields: [inviteeUni], references: [uni], name: "invitee", onDelete: Cascade)
   inviteeUni String
+  message String?
 }
 
 model Notifications {
