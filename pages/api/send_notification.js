@@ -3,29 +3,27 @@ import prisma from '../../lib/prisma';
 
 export default async function handler (req, res) {
 
-    let { inviter, invitee } = req.body
+    let { follower, followee } = req.body
 
     try {
         // make sure this isn't being created more than once
-        const notif_count = prisma.notification.count( {
+        const notif_count = prisma.notifications.count( {
             where: {
-                followerUni: invitee,
-                followeeUni: invitee
+                followerUni: follower,
+                followeeUni: followee
             }
         } )
 
         console.log(notif_count)
         if (notif_count == 0) {
-            const notification = await prisma.notification.create( {
+            const notification = await prisma.notifications.create( {
                 data: {
-                    followerUni: inviter,
-                    followeeUni: invitee
+                    followerUni: follower,
+                    followeeUni: followee
                 }
             } )
-            return res.status(200).json(notification);
-        } else {
-            return res.status(200).json();
-        }        
+        }
+        return res.status(200).json({message: "Notification set! You will be notified when this senior creates an account :)"});       
     } catch(err) {
         console.log(err)
         return res.status(500).json({error: "Unable to set this notification. Please try again another time."})

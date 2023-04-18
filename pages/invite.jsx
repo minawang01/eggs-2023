@@ -36,13 +36,34 @@ const Invite = () => {
         }
     } catch (error) {
       toastRef.current.showToast("There was an issue sending your invite", "Error")
-      console.error(error)
+      //console.error(error)
     }
   }
 
   const setNotification = async e => {
       e.preventDefault()
       console.log(uni)
+      const parsed_uni = uni.toLowerCase().trim()
+      if (!parsed_uni || !parsed_uni.match(/^[A-Za-z0-9]*$/)) {
+        toastRef.current.showToast("You need to enter a valid uni", "FYI")
+        return
+      }
+      try {
+        const notif = await fetch('/api/send_notification', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({follower: session.user.uni, followee: parsed_uni })
+        })
+        const result = await notif.json()
+        if (notif.status == 200) {
+          toastRef.current.showToast(result.message, "Success")
+          setUNI('')
+        } else {
+          toastRef.current.showToast(result.error, "Error");
+        }
+      } catch(err) {
+        toastRef.current.showToast("There was an issue setting your notification", "Error")
+      }
 
   }
 
