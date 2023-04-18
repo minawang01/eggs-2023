@@ -8,8 +8,12 @@ import { searchExplanation,profilePillSelectConfig } from '../lib/constants'
 import Router from 'next/router'
 import { getServerSession } from 'next-auth'
 import { authOptions } from './api/auth/[...nextauth]'
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
+import { faChevronLeft, faChevronRight } from "@fortawesome/free-solid-svg-icons"
+
 
 const Home = ({profiles, scramble_list, notify_list}) => {
+  let page = 1
   const unis = profiles.map((elem) => elem['uni'])
   const {data: session} = useSession()
   const scramble_set = new Set(scramble_list)
@@ -18,6 +22,17 @@ const Home = ({profiles, scramble_list, notify_list}) => {
     query: '',
     data: profiles,
   })
+
+
+
+  const pageRight = async => {
+
+
+  }
+
+  const pageLeft = async => {
+
+  }
 
   return (
     <Layout>
@@ -31,7 +46,7 @@ const Home = ({profiles, scramble_list, notify_list}) => {
           className="header mt-3 align-self-center">
             {results.query ? `Search results for '${results.query}'` : "Recently Joined Users!"}
         </div>
-        <div style={{marginBottom: '100px'}} className="profile-container d-flex flex-wrap col-12 col-md-8 col-sm-10 justify-content-center align-self-center">
+        <div style={{marginBottom: '20px'}} className="profile-container d-flex flex-wrap col-12 col-md-8 col-sm-10 justify-content-center align-self-center">
           {
             results.data.length > 0 ? results.data.map((profile, index) => {
               if(profile.uni != session?.user.uni) {
@@ -46,6 +61,11 @@ const Home = ({profiles, scramble_list, notify_list}) => {
             }) : <div>{`No results for ${results.query}`}</div>
           }
         </div>
+        <div style={{marginBottom: '100px'}} className="pagination-container d-flex flex-row justify-content-center">
+          <FontAwesomeIcon style={{marginRight: '20px'}} icon={faChevronLeft} onClick={pageRight}/>
+          <FontAwesomeIcon style={{marginLeft: '20px'}} icon={faChevronRight} onClick={pageLeft}/>
+        </div>
+
       </div>
       <style jsx>{`
       .page {
@@ -61,7 +81,6 @@ const Home = ({profiles, scramble_list, notify_list}) => {
 
 export const getServerSideProps = async (context) => {
   let profiles = await prisma.user.findMany({
-    take: 50,
     where: {
       OR: [
         {
@@ -73,7 +92,7 @@ export const getServerSideProps = async (context) => {
       ],
     },
     orderBy: {
-      created_date: 'desc'
+      created_date: 'desc',
     },
     select: profilePillSelectConfig
   })
