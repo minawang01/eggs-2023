@@ -29,6 +29,10 @@ model User {
   profile_photo ProfilePhoto[] @relation("user")
   matcher Matches[] @relation("matcher")
   matchee Matches[] @relation("matchee")
+  inviter Invites[] @relation("inviter")
+  invitee Invites[] @relation("invitee")
+  follower Notifications[] @relation("follower")
+  followee Notifications[] @relation("followee")
 }
 
 model Matches {
@@ -49,4 +53,22 @@ model ProfilePhoto {
   key String
   created_dt DateTime @default(now())
   active Boolean @default(true)
+}
+
+model Invites {
+  id Int @id @unique @default(sequence())
+  created_date DateTime @default(now())
+  inviter User @relation(fields: [inviterUni], references: [uni], name: "inviter", onDelete: Cascade)
+  inviterUni String
+  invitee User @relation(fields: [inviteeUni], references: [uni], name: "invitee", onDelete: Cascade)
+  inviteeUni String
+}
+
+model Notifications {
+  id Int @id @unique @default(sequence())
+  created_date DateTime @default(now())
+  follower User @relation(fields: [followerUni], references: [uni], name: "follower", onDelete: Cascade)
+  followerUni String
+  followee User @relation(fields: [followeeUni], references: [uni], name: "followee", onDelete: Cascade)
+  followeeUni String
 }

@@ -1,5 +1,5 @@
 import Layout from '../components/Layout'
-import React, { useState } from 'react'
+import React, { useState, useRef } from 'react'
 import { useSession } from 'next-auth/react'
 import ProfileCardComponent from '../components/ProfileCardComponent'
 import Searchbar from '../components/Searchbar'
@@ -8,6 +8,7 @@ import { searchExplanation,profilePillSelectConfig } from '../lib/constants'
 import Router from 'next/router'
 import { getServerSession } from 'next-auth'
 import { authOptions } from './api/auth/[...nextauth]'
+import ToastComponent from '../components/ToastComponent'
 
 const Home = ({profiles, scramble_list, notify_list}) => {
   const unis = profiles.map((elem) => elem['uni'])
@@ -43,7 +44,15 @@ const Home = ({profiles, scramble_list, notify_list}) => {
                     handleClick={()=> Router.push('/profile/'+profile.uni)}/>
                 )
               }
-            }) : <div>{`No results for ${results.query}`}</div>
+            }) : (
+            <div>
+              <div>{`No results for ${results.query}`}</div>
+              <div>Don't see who you're looking for? Send them an invite and we'll notify you when they make an account :)</div>
+              <a className={["d-flex justify-content-center",styles.link].join(" ")} href="#" onClick={() => Router.push('/invite')}>
+                Send Invite!
+              </a>
+            </div>
+            )
           }
         </div>
       </div>

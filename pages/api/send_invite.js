@@ -1,0 +1,81 @@
+import { transporter } from '../../lib/nodemailer'
+import { deployedURL } from '../../lib/constants';
+import prisma from '../../lib/prisma';
+
+
+export default async function handler (req, res) {
+
+    let { uni, email, message } = req.body
+    let invitee = email.split('@')[0]
+
+    try {
+        const user_count = await prisma.user.count( {
+            where: {
+                uni: invitee
+            }
+        } )
+        if (user_count > 0) {
+            return res.status(200).json({message: "This user has already created an account"})
+        }
+
+        let invite_count = await prisma.invites.count( {
+            where: {
+                inviteeUni: invitee
+            }
+        } )
+        if ( invite_count > 0) {
+            return res.status(200).json({message: "Invite sent!"})
+        }
+
+        if (message) {
+            const text = `<p>${invitee},you've been invited to join Senior Scramble!</p><br>
+            <p>They've included a personal message for you as well!</p><br>
+            <p>Message: "${message}"</p><br>
+            <p>Create an account by clicking the link below! </p><br>
+            <p><strong>Link: </strong> ${link}</p><br>
+            `
+        } else {
+            const text =  `<p>${invitee},you've been invited to join Senior Scramble!</p><br>
+            <p>Create an account by clicking the link below! </p><br>
+            <p><strong>Link: </strong> ${link}</p><br>
+            `
+        }
+
+        const link = `${deployedURL}/auth/signup`
+        const mail = await transporter.sendMail({
+            from: process.env.SMTP_USER,
+            to: email,
+            subject: `Hey, ${invitee}, someone wants to scramble you ;)`,
+            html: text
+        });
+
+        const invite = await prisma.invites.create( {
+            data: {
+                inviterUni: uni,
+                inviteeUni: invitee,
+                message: message
+            }
+        } )
+
+        // make sure this isn't being created more than once
+        const notif_count = prisma.notification.count( {
+            where: {
+                followerUni: uni,
+                followeeUni: invitee
+            }
+        } )
+        if (notif_count == 0) {
+            await prisma.notification.create( {
+                data: {
+                    followerUni: uni,
+                    followeeUni: invitee
+                }
+            } )
+        }
+
+        return res.status(200).json(invite);
+    } catch(err) {
+        console.log(err)
+        return res.status(500).json({error: "Unable to invite this user. Please try again another time."})
+    }
+}

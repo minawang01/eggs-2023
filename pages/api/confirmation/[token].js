@@ -1,5 +1,7 @@
 import prisma from "../../../lib/prisma"
 import jwt from "jsonwebtoken"
+import { transporter } from '../../lib/nodemailer'
+import { deployedURL } from '../../lib/constants';
 
 export default async function handle(req, res) {
     const token = req.query.token
@@ -19,6 +21,33 @@ export default async function handle(req, res) {
                     status: 'onboarding',
                 }
             })
+
+            let notify = await prisma.notifications.findMany( {
+                where: {
+                    followeeUni: uni
+                },
+                select: {
+                    followerEmail: true,
+                    followerUni: true,
+                }
+            } )
+
+            const link = `${deployedURL}/profile/${followeeUni}`
+
+            if (notify.length > 0) {
+                for (let e in notify) {
+                    await transporter.sendMail({
+                        from: process.env.SMTP_USER,
+                        to: notify[e].email,
+                        subject: `Someone you like just joined the scramble`,
+                        html: `<p>${notify[e].followerUni}, a senior you may be interested in just made an account!</p><br>
+                            <p>Follow this link to view their profile! </p><br>
+                            <p><strong>Link: </strong> ${link}</p><br>
+                        `
+                        });
+                }
+
+            }
         } 
         return res.redirect('/auth/signin')
     } catch(err) {
