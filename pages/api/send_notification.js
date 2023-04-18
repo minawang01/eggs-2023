@@ -7,7 +7,7 @@ export default async function handler (req, res) {
 
     try {
         // make sure this isn't being created more than once
-        const notif_count = prisma.notifications.count( {
+        const notif_count = await prisma.notifications.count( {
             where: {
                 followerUni: follower,
                 followeeUni: followee
