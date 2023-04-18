@@ -29,9 +29,10 @@ const Invite = () => {
         const result = await response.json()
         if (response.status == 200) {
           toastRef.current.showToast(result.message, "Success")
+          setEmail('')
+          setMessage('')
         } else {
-            const error = JSON.parse(response.error)
-            toastRef.current.showToast(error.message, "Error");
+            toastRef.current.showToast(result.error, "Error");
         }
     } catch (error) {
       toastRef.current.showToast("There was an issue sending your invite", "Error")
