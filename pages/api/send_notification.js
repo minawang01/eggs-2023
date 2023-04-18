@@ -23,7 +23,7 @@ export default async function handler (req, res) {
                 }
             } )
         }
-        return res.status(200).json({message: "Notification set! You will be notified when this senior creates an account :)"});       
+        return res.status(200).json({message: `Notification set! You will be notified when ${followee} creates an account :)`});       
     } catch(err) {
         console.log(err)
         return res.status(500).json({error: "Unable to set this notification. Please try again another time."})
