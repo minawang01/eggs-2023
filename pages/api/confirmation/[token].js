@@ -1,7 +1,7 @@
 import prisma from "../../../lib/prisma"
 import jwt from "jsonwebtoken"
-import { transporter } from '../../lib/nodemailer'
-import { deployedURL } from '../../lib/constants';
+import { transporter } from "../../../lib/nodemailer";
+import { deployedURL } from "../../../lib/constants";
 
 export default async function handle(req, res) {
     const token = req.query.token

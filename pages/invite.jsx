@@ -1,9 +1,8 @@
 import React, { useState, useRef } from 'react'
 import Router from 'next/router'
-import Layout from '../../components/Layout'
-import styles from '../styles/signin.module.css'
-import ToastComponent from '../../components/ToastComponent'
+import Layout from '../components/Layout'
 import { useSession } from 'next-auth/react'
+import ToastComponent from '../components/ToastComponent'
 
 const Invite = () => {
   const [uni, setUNI] = useState('')
@@ -50,14 +49,14 @@ const Invite = () => {
       <div style={{position: 'fixed'}}>
       <ToastComponent ref={toastRef}/>
       </div>
-      <div className={styles.page}>
+      <div className="page">
         <form
           className={"d-flex justify-content-center flex-column"}
           onSubmit={sendInvite}>
           <h1 className={["d-flex justify-content-center", styles.login].join(' ')}>Send an Invitation</h1>
           <input
             autoFocus
-            className={styles.textinput}
+            //className={styles.textinput}
             onChange={e => setEmail(e.target.value)}
             placeholder="email"
             type="text"
@@ -66,7 +65,7 @@ const Invite = () => {
           <br></br>
           <input
             autoFocus
-            className={styles.textinput}
+            //className={styles.textinput}
             onChange={e => setMessage(e.target.value)}
             placeholder="personalized message (optional)"
             type="text"
@@ -84,7 +83,7 @@ const Invite = () => {
           <h1 className={["d-flex justify-content-center", styles.login].join(' ')}>Set a Notification</h1>
           <input
             autoFocus
-            className={styles.textinput}
+            //className={styles.textinput}
             onChange={e => setUNI(e.target.value)}
             placeholder="uni"
             type="text"
@@ -92,7 +91,7 @@ const Invite = () => {
           />
           <br></br>
           <input
-            className={styles.submit}
+            //className={styles.submit}
             type="submit"
             value="Notify Me!"
           />
