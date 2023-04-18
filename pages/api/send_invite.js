@@ -28,16 +28,17 @@ export default async function handler (req, res) {
         }
 
         const link = `${deployedURL}/auth/signup`
+        let text = ''
 
         if (message) {
-            const text = `<p>${invitee},you've been invited to join Senior Scramble!</p><br>
+            text = `<p>${invitee},you've been invited to join Senior Scramble!</p><br>
             <p>They've included a personal message for you as well!</p><br>
             <p>Message: "${message}"</p><br>
             <p>Create an account by clicking the link below! </p><br>
             <p><strong>Link: </strong> ${link}</p><br>
             `
         } else {
-            const text =  `<p>${invitee},you've been invited to join Senior Scramble!</p><br>
+            text =  `<p>${invitee},you've been invited to join Senior Scramble!</p><br>
             <p>Create an account by clicking the link below! </p><br>
             <p><strong>Link: </strong> ${link}</p><br>
             `
