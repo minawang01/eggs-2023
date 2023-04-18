@@ -30,12 +30,13 @@ export default async function handle(req, res) {
                     follower: true
                 }
             } )
+            console.log(notify)
 
             const link = `${deployedURL}/profile/${user}`
 
             if (notify.length > 0) {
                 for (let e in notify) {
-                    transporter.sendMail({
+                    await transporter.sendMail({
                         from: process.env.SMTP_USER,
                         to: notify[e].follower.email,
                         subject: `Someone you like just joined the scramble`,
