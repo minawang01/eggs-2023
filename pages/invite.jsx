@@ -53,7 +53,7 @@ const Invite = () => {
         <form
           className={"d-flex justify-content-center flex-column"}
           onSubmit={sendInvite}>
-          <h1 className={["d-flex justify-content-center", styles.login].join(' ')}>Send an Invitation</h1>
+          <h1 className="d-flex justify-content-center">Send an Invitation</h1>
           <input
             autoFocus
             //className={styles.textinput}
@@ -72,7 +72,7 @@ const Invite = () => {
             value={message}
           />
           <input
-            className={styles.submit}
+            //className={styles.submit}
             type="submit"
             value="Send Invite!"
           />
@@ -80,7 +80,7 @@ const Invite = () => {
         <form
           className={"d-flex justify-content-center flex-column"}
           onSubmit={setNotification}>
-          <h1 className={["d-flex justify-content-center", styles.login].join(' ')}>Set a Notification</h1>
+          <h1 className="d-flex justify-content-center">Set a Notification</h1>
           <input
             autoFocus
             //className={styles.textinput}
