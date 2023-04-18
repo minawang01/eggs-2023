@@ -27,7 +27,10 @@ export default async function handle(req, res) {
                     followeeUni: user
                 },
                 select: {
-                    follower: true
+                    follower: {
+                        uni: true,
+                        email: true
+                    }
                 }
             } )
             console.log(notify)
