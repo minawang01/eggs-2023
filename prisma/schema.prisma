@@ -30,9 +30,7 @@ model User {
   matcher Matches[] @relation("matcher")
   matchee Matches[] @relation("matchee")
   inviter Invites[] @relation("inviter")
-  invitee Invites[] @relation("invitee")
   follower Notifications[] @relation("follower")
-  followee Notifications[] @relation("followee")
 }
 
 model Matches {
@@ -60,7 +58,6 @@ model Invites {
   created_date DateTime @default(now())
   inviter User @relation(fields: [inviterUni], references: [uni], name: "inviter", onDelete: Cascade)
   inviterUni String
-  invitee User @relation(fields: [inviteeUni], references: [uni], name: "invitee", onDelete: Cascade)
   inviteeUni String
   message String?
 }
@@ -70,6 +67,5 @@ model Notifications {
   created_date DateTime @default(now())
   follower User @relation(fields: [followerUni], references: [uni], name: "follower", onDelete: Cascade)
   followerUni String
-  followee User @relation(fields: [followeeUni], references: [uni], name: "followee", onDelete: Cascade)
   followeeUni String
 }
