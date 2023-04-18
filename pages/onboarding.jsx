@@ -179,7 +179,7 @@ export const getServerSideProps = async (context) => {
   const session = await getServerSession(context.req, context.res, authOptions)
   const profile = await prisma.user.findUnique({
     where: {
-      id: session.user.id
+      id: session?.user.id
     },
     select: profileSelectConfig
   })
