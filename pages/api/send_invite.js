@@ -60,14 +60,14 @@ export default async function handler (req, res) {
         } )
 
         // make sure this isn't being created more than once
-        const notif_count = prisma.notification.count( {
+        const notif_count = await prisma.notifications.count( {
             where: {
                 followerUni: uni,
                 followeeUni: invitee
             }
         } )
         if (notif_count == 0) {
-            await prisma.notification.create( {
+            await prisma.notifications.create( {
                 data: {
                     followerUni: uni,
                     followeeUni: invitee
@@ -75,7 +75,7 @@ export default async function handler (req, res) {
             } )
         }
 
-        return res.status(200).json(invite);
+        return res.status(200).json({message: "Invite sent!"});
     } catch(err) {
         console.log(err)
         return res.status(500).json({error: "Unable to invite this user. Please try again another time."})
