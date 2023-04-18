@@ -31,7 +31,7 @@ export default async function handle(req, res) {
                 }
             } )
 
-            const link = `${deployedURL}/profile/${followeeUni}`
+            const link = `${deployedURL}/profile/${user}`
 
             if (notify.length > 0) {
                 for (let e in notify) {
@@ -39,7 +39,7 @@ export default async function handle(req, res) {
                         from: process.env.SMTP_USER,
                         to: notify[e].follower.email,
                         subject: `Someone you like just joined the scramble`,
-                        html: `<p>${notify[e].followerUni}, a senior you may be interested in just made an account!</p><br>
+                        html: `<p>${notify[e].follower.uni}, a senior you may be interested in just made an account!</p><br>
                             <p>Follow this link to view their profile! </p><br>
                             <p><strong>Link: </strong> ${link}</p><br>
                         `
