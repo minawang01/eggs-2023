@@ -1,5 +1,4 @@
 import React, { useState, useRef } from 'react'
-import Router from 'next/router'
 import Layout from '../components/Layout'
 import { useSession } from 'next-auth/react'
 import ToastComponent from '../components/ToastComponent'
@@ -14,14 +13,14 @@ const Invite = () => {
   const sendInvite = async e => {
     e.preventDefault()
     const trimmed_email = email.trim()
+    const trimmed_message = message.trim()
     if (!trimmed_email) {
       toastRef.current.showToast("You haven't entered an email to send an invitation to", "FYI")
       return
     }
 
     try {
-      console.log("before")
-        const trimmed_message = message.trim()
+        console.log("before")
         console.log(trimmed_message)
         
 
