@@ -28,6 +28,8 @@ const Invite = () => {
             headers: { 'Content-Type': 'application/json'},
             body: JSON.stringify( {uni: session.user.uni, email: trimmed_email, message: trimmed_message} )
         })
+        console.log(response)
+        const message = await response.json()
         if(response.error) {
             const error = JSON.parse(response.error)
             toastRef.current.showToast(error.message, "Error");
@@ -41,6 +43,8 @@ const Invite = () => {
   }
 
   const setNotification = async e => {
+      e.preventDefault()
+      console.log(uni)
 
   }
 
@@ -50,9 +54,7 @@ const Invite = () => {
       <ToastComponent ref={toastRef}/>
       </div>
       <div className="page">
-        <form
-          className={"d-flex justify-content-center flex-column"}
-          onSubmit={sendInvite}>
+        <div className={"d-flex justify-content-center flex-column"}>
           <h1 className="d-flex justify-content-center">Send an Invitation</h1>
           <input
             autoFocus
@@ -71,15 +73,12 @@ const Invite = () => {
             type="text"
             value={message}
           />
-          <input
+          <button
             //className={styles.submit}
-            type="submit"
-            value="Send Invite!"
-          />
-        </form>
-        <form
-          className={"d-flex justify-content-center flex-column"}
-          onSubmit={setNotification}>
+            onClick={sendInvite}
+          >Send Invite!</button>
+        </div>
+        <div className={"d-flex justify-content-center flex-column"}>
           <h1 className="d-flex justify-content-center">Set a Notification</h1>
           <input
             autoFocus
@@ -90,12 +89,12 @@ const Invite = () => {
             value={uni}
           />
           <br></br>
-          <input
+          <button
             //className={styles.submit}
+            onClick={setNotification}
             type="submit"
-            value="Notify Me!"
-          />
-        </form>
+          >Notify Me!</button>
+        </div>
       </div>
     </Layout>
   )
