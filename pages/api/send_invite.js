@@ -27,6 +27,8 @@ export default async function handler (req, res) {
             return res.status(200).json({message: "Invite sent!"})
         }
 
+        const link = `${deployedURL}/auth/signup`
+
         if (message) {
             const text = `<p>${invitee},you've been invited to join Senior Scramble!</p><br>
             <p>They've included a personal message for you as well!</p><br>
@@ -41,7 +43,6 @@ export default async function handler (req, res) {
             `
         }
 
-        const link = `${deployedURL}/auth/signup`
         const mail = await transporter.sendMail({
             from: process.env.SMTP_USER,
             to: email,
