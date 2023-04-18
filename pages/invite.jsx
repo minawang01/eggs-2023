@@ -77,7 +77,7 @@ const Invite = () => {
           <h1 className="d-flex justify-content-center">Send an Invitation</h1>
           <input
             autoFocus
-            //className={styles.textinput}
+            className="textinput"
             onChange={e => setEmail(e.target.value)}
             placeholder="email"
             type="email"
@@ -86,14 +86,14 @@ const Invite = () => {
           <br></br>
           <input
             autoFocus
-            //className={styles.textinput}
+            className="textinput"
             onChange={e => setMessage(e.target.value)}
             placeholder="personalized message (optional)"
             type="text"
             value={message}
           />
           <button
-            //className={styles.submit}
+            className="submit"
             onClick={sendInvite}
           >Send Invite!</button>
         </div>
@@ -101,7 +101,7 @@ const Invite = () => {
           <h1 className="d-flex justify-content-center">Set a Notification</h1>
           <input
             autoFocus
-            //className={styles.textinput}
+            className="textinput"
             onChange={e => setUNI(e.target.value)}
             placeholder="uni"
             type="text"
@@ -109,12 +109,47 @@ const Invite = () => {
           />
           <br></br>
           <button
-            //className={styles.submit}
+            className="submit"
             onClick={setNotification}
             type="submit"
           >Notify Me!</button>
         </div>
       </div>
+      <style jsx>{`
+        .page {
+          display: flex;
+          justify-content: center;
+          flex-direction: column;
+          width: 85vw;
+        }
+      
+        .login {
+          margin-bottom: 40px;
+          margin-top: 40px;
+          color: #e38eaf;
+        }
+
+        .textinput {
+          padding: 0.5rem;
+          border: 0rem;
+          background-color: #f6edee;
+          min-width: 250px;
+          align-self: center;
+          height: 50px;
+        }
+      
+        .submit {
+          width: 250px;
+          align-self: center;
+          margin-top: 20px;
+          margin-bottom: 10px;
+          border-radius: 0;
+          border: 5px solid #f6edee;
+          color: rgb(118, 118, 118);
+          background-color: white;
+          height: 50px;
+        }
+      `}</style>
     </Layout>
   )
 }
