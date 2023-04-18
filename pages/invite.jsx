@@ -20,18 +20,16 @@ const Invite = () => {
     }
 
     try {
-        console.log("before")
-        console.log(trimmed_message)
-        
-
         const response = await fetch('/api/send_invite', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json'},
             body: JSON.stringify( {uni: session.user.uni, email: trimmed_email, message: trimmed_message} )
         })
         console.log(response)
-        const message = await response.json()
-        if(response.error) {
+        const result = await response.json()
+        if (response.status == 200) {
+          toastRef.current.showToast(result.message, "Success")
+        } else {
             const error = JSON.parse(response.error)
             toastRef.current.showToast(error.message, "Error");
         }
