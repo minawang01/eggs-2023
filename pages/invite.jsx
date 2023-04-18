@@ -73,7 +73,7 @@ const Invite = () => {
       <ToastComponent ref={toastRef}/>
       </div>
       <div className="page">
-        <div className={"d-flex justify-content-center flex-column"}>
+        <div className="d-flex justify-content-center flex-column login">
           <h1 className="d-flex justify-content-center">Send an Invitation</h1>
           <input
             autoFocus
@@ -97,7 +97,7 @@ const Invite = () => {
             onClick={sendInvite}
           >Send Invite!</button>
         </div>
-        <div className={"d-flex justify-content-center flex-column"}>
+        <div className="d-flex justify-content-center flex-column login">
           <h1 className="d-flex justify-content-center">Set a Notification</h1>
           <input
             autoFocus
@@ -107,7 +107,6 @@ const Invite = () => {
             type="text"
             value={uni}
           />
-          <br></br>
           <button
             className="submit"
             onClick={setNotification}

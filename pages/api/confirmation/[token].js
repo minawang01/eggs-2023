@@ -35,7 +35,6 @@ export default async function handle(req, res) {
                     }
                 }
             } )
-            console.log(notify)
 
             const link = `${deployedURL}/profile/${user}`
 
