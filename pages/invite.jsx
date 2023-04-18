@@ -37,8 +37,8 @@ const Invite = () => {
             toastRef.current.showToast(error.message, "Error");
         }
     } catch (error) {
-      toastRef.current.showToast("There was an issue logging you in", "Error")
-      //console.error(error)
+      toastRef.current.showToast("There was an issue sending your invite", "Error")
+      console.error(error)
     }
   }
 
