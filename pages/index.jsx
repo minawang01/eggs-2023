@@ -86,8 +86,11 @@ const Home = ({profiles, scramble_list, notify_list}) => {
               }
             }) : (
             <div>
-              <div>{`No results for ${results.query}`}</div>
-              <div>Don't see who you're looking for? Send them an invite and we'll notify you when they make an account :)</div>
+              <br></br>
+              <div className="d-flex justify-content-center">{`No results for ${results.query}`}</div>
+              <br></br>
+              <div style={{textAlign: 'center'}} className="d-flex justify-content-center">Don't see who you're looking for? Send them an invite and we'll notify you when they make an account :)</div>
+              <br></br>
               <a className="d-flex justify-content-center link" href="#" onClick={() => Router.push('/invite')}>
                 Send Invite!
               </a>
@@ -112,6 +115,9 @@ const Home = ({profiles, scramble_list, notify_list}) => {
         color: #e38eaf;
         text-decoration: none;
         width: inherit;
+      }
+      a:hover {
+        text-decoration: underline;
       }
       `}</style>
     </Layout>

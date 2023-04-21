@@ -10,8 +10,12 @@ const Invite = () => {
   const { data: session } = useSession()
   const toastRef = useRef();
 
-  const sendInvite = async e => {
-    e.preventDefault()
+  const sendInvite = async () => {
+    if (!session?.user) {
+      toastRef.current.showToast("You need to be signed in to invite people", "FYI")
+      return
+    }
+
     const trimmed_email = email.toLowerCase().trim()
     const trimmed_message = message.trim()
     if (!trimmed_email) {
@@ -44,8 +48,12 @@ const Invite = () => {
     }
   }
 
-  const setNotification = async e => {
-      e.preventDefault()
+  const setNotification = async () => {
+      if (!session?.user) {
+        toastRef.current.showToast("You need to be signed in to invite people", "FYI")
+        return
+      }
+
       const parsed_uni = uni.toLowerCase().trim()
       if (!parsed_uni || !parsed_uni.match(/^[A-Za-z0-9]*$/)) {
         toastRef.current.showToast("You need to enter a valid uni", "FYI")
@@ -76,8 +84,9 @@ const Invite = () => {
       <ToastComponent ref={toastRef}/>
       </div>
       <div className="page">
-        <div className="d-flex justify-content-center flex-column login">
+        <div style={{marginBottom: '10px', marginTop: '10px'}} className="d-flex justify-content-center flex-column login">
           <h1 className="d-flex justify-content-center">Send an Invitation</h1>
+          <p style={{color: 'rgb(118, 118, 118)'}} className="d-flex justify-content-center">*We'll let this person know someone wants to scramble them, and when they make an account, we will notify you! :)</p>
           <input
             autoFocus
             className="textinput"
@@ -87,9 +96,10 @@ const Invite = () => {
             value={email}
           />
           <br></br>
-          <input
+          <textarea
             autoFocus
             className="textinput"
+            style={{height: '100px'}}
             onChange={e => setMessage(e.target.value)}
             placeholder="personalized message (optional)"
             type="text"
@@ -100,8 +110,9 @@ const Invite = () => {
             onClick={sendInvite}
           >Send Invite!</button>
         </div>
-        <div className="d-flex justify-content-center flex-column login">
+        <div style={{marginTop: '10px'}} className="d-flex justify-content-center flex-column login">
           <h1 className="d-flex justify-content-center">Set a Notification</h1>
+          <p style={{color: 'rgb(118, 118, 118)'}} className="d-flex justify-content-center">*We will just notify you if this person makes an account!</p>
           <input
             autoFocus
             className="textinput"
@@ -123,12 +134,6 @@ const Invite = () => {
           justify-content: center;
           flex-direction: column;
           width: 85vw;
-        }
-      
-        .login {
-          margin-bottom: 40px;
-          margin-top: 40px;
-          color: #e38eaf;
         }
 
         .textinput {
