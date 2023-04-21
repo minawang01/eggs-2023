@@ -23,7 +23,7 @@ const Invite = () => {
       return
     }
 
-    if(!trimmed_email.contains("@columbia.edu") && !trimmed_email.contains("@barnard.edu")) {
+    if(!trimmed_email.includes("@columbia.edu") && !trimmed_email.includes("@barnard.edu")) {
       toastRef.current.showToast("You need to enter an email ending in columbia.edu or barnard.edu", "FYI")
       return
     }
