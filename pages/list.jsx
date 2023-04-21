@@ -76,7 +76,6 @@ export const getServerSideProps = async (context) => {
             if(prof.photo) {
                 scrambles[s].url = `${process.env.S3_BUCKET_LINK}${prof.photo}`
             }
-            delete prof.profile_photo
             delete prof.photo
             delete scrambles[s].created_date
             scrambles[s].profile = prof

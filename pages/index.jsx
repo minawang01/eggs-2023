@@ -148,7 +148,6 @@ export const getServerSideProps = async (context) => {
       p.url = `${process.env.S3_BUCKET_LINK}${p.photo}`
     }
     delete p.photo
-    delete p.profile_photo
     return p
   })
 

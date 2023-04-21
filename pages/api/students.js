@@ -36,7 +36,6 @@ export default async function handle(req, res) {
         elem.url = `${process.env.S3_BUCKET_LINK}${elem.photo}`
       }
       delete elem.photo
-      delete elem.profile_photo
       return elem
     })
 
