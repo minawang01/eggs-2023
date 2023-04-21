@@ -73,15 +73,10 @@ export const getServerSideProps = async (context) => {
                 select: profilePillSelectConfig
             })
             scrambles[s].url = ''
-
-            if(prof.profile_photo.length > 0) {
-                let photo = prof.profile_photo.filter((photo) => photo.active)
-                if (photo.length > 0) {
-                    scrambles[s].url = `${process.env.S3_BUCKET_LINK}${photo[0].key}`
-                }
+            if(prof.photo) {
+                scrambles[s].url = `${process.env.S3_BUCKET_LINK}${prof.photo}`
             }
-
-            delete prof.profile_photo
+            delete prof.photo
             delete scrambles[s].created_date
             scrambles[s].profile = prof
         }

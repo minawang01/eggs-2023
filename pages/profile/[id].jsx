@@ -235,16 +235,10 @@ export const getServerSideProps = async (context) => {
     })
   }
 
-  let key = ''
-  const prof_photo = profile.profile_photo.filter((photo) => photo.active)
-  if (prof_photo.length > 0) {
-    key = prof_photo[0].key
-  }
-
   let signedURL =  null
 
-  if (key) {
-    signedURL = `${process.env.S3_BUCKET_LINK}${key}`  //s3.getSignedUrl('getObject', params)
+  if (profile.photo) {
+    signedURL = `${process.env.S3_BUCKET_LINK}${profile.photo}`
   }
   
 

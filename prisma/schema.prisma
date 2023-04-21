@@ -27,6 +27,7 @@ model User {
   status String @default("unconfirmed")
   created_date DateTime @default(now())
   profile_photo ProfilePhoto[] @relation("user")
+  photo String?
   matcher Matches[] @relation("matcher")
   matchee Matches[] @relation("matchee")
   inviter Invites[] @relation("inviter")
