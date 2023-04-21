@@ -72,7 +72,7 @@ const Searchbar = props => {
                 <button type="submit" className="input search-btn justify-content-center align-items-center"><FontAwesomeIcon icon={faSearch} /></button>
             </form>
             <div style={{width: 'inherit', position: 'relative'}}>
-                <div className="cont" style={{position: 'absolute', width: '100%', top: '0'}}>
+                <div className="cont" style={{position: 'absolute', width: '100%', top: '0', zIndex:'2'}}>
                     {
                         dropdownOptions.map((item, index) => (
                             <div className='dropdown-item'
