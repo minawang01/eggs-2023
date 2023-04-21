@@ -26,6 +26,7 @@ model User {
   sexual_orientation String?
   status String @default("unconfirmed")
   created_date DateTime @default(now())
+  last_active DateTime @default(now())
   profile_photo ProfilePhoto[] @relation("user")
   photo String?
   matcher Matches[] @relation("matcher")
