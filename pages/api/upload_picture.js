@@ -5,7 +5,7 @@ export default async function handle(req, res) {
     try {
         const newPhoto = await prisma.user.update({
             where: {
-                userId: id,
+                id: id,
             },
             data: {
                 photo: new_key
