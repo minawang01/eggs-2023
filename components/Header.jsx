@@ -61,6 +61,7 @@ const Header = () => {
                     marginLeft: '20px',
                     textAlign: 'end'
                   }} href="/">Search</Nav.Link>
+              <Nav.Link style={{textAlign: 'end', marginLeft: '20px'}} onClick={() => Router.push('/invite')}>Invite</Nav.Link>
               <Nav.Link style={{textAlign: 'end', marginLeft: '20px'}} onClick={() => Router.push('/list')}>Your List</Nav.Link>
               <Nav.Link style={{textAlign: 'end', marginLeft: '20px'}} onClick={() => Router.push('/match_list')}>Your Matches</Nav.Link>
               <NavDropdown style={{textAlign: 'end', marginLeft: '20px'}} title={

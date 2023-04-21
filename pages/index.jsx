@@ -84,7 +84,18 @@ const Home = ({profiles, scramble_list, notify_list}) => {
                     handleClick={()=> Router.push('/profile/'+profile.uni)}/>
                 )
               }
-            }) : <div>{`No results for ${results.query}`}</div>
+            }) : (
+            <div>
+              <br></br>
+              <div className="d-flex justify-content-center">{`No results for ${results.query}`}</div>
+              <br></br>
+              <div style={{textAlign: 'center'}} className="d-flex justify-content-center">Don't see who you're looking for? Send them an invite and we'll notify you when they make an account :)</div>
+              <br></br>
+              <a className="d-flex justify-content-center link" href="#" onClick={() => Router.push('/invite')}>
+                Send Invite!
+              </a>
+            </div>
+            )
           }
         </div>
         <div style={{marginBottom: '100px'}} className="pagination-container d-flex flex-row justify-content-center">
@@ -99,6 +110,14 @@ const Home = ({profiles, scramble_list, notify_list}) => {
       }
       .profile-container {
         margin-top: 40px;
+      }
+      .link {
+        color: #e38eaf;
+        text-decoration: none;
+        width: inherit;
+      }
+      a:hover {
+        text-decoration: underline;
       }
       `}</style>
     </Layout>
