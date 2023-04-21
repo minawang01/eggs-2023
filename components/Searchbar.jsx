@@ -1,19 +1,27 @@
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import { faSearch } from "@fortawesome/free-solid-svg-icons"
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 
 const Searchbar = props => {
-    const {setResult, options} = props
+    const {setResult, setPage, getPage} = props
     const [uni, setUni] = useState('')
     const [dropdownOptions, setDropdown] = useState([])
+    const searchbarRef = useRef()
 
     useEffect(() => {
-        const filter = options.filter((item) => {
-            const searchTerm = uni.toLowerCase()
-            return searchTerm && item.startsWith(searchTerm)
-        }).slice(0,10)
-        setDropdown(filter)
+        async function searchStudents() {
+            let url = "/api/unis?search="+uni
+            let result = await fetch(url)
+            result = await result.json()
+            result = result.slice(0,10)
+            setDropdown(result)
+        }
+
+        if(searchbarRef.current == document.activeElement) {
+            searchStudents()
+        }
+
     }, [uni])
 
 
@@ -23,8 +31,9 @@ const Searchbar = props => {
         setDropdown([])
     }
     
-    const searchStudent = async () => {
-        let url = "/api/students?search="+uni
+    const searchStudent = async () => { 
+        setPage(1)
+        let url = `/api/students?search=${uni}&page=${getPage()}`
         let result = await fetch(url)
         result = await result.json()
         let r = {
@@ -34,11 +43,24 @@ const Searchbar = props => {
         setResult(r)
     }
 
+    const searchFromClick = async (uni) => { 
+        setPage(1)
+        let url = `/api/students?search=${uni}&page=${getPage()}`
+        let result = await fetch(url)
+        result = await result.json()
+        let r = {
+            query: uni,
+            data: result
+        }
+        setResult(r)
+        setDropdown([])
+    }
+
     return (
         <div className="search-container">
             <form onSubmit={handleSubmit} style={{width: '100%'}}className="d-flex flex-row mt-md-5">
                 <input 
-                    autoFocus
+                    ref={searchbarRef}
                     onBlur={()=>setDropdown([])}
                     className="input searchbar"
                     type="text"
@@ -50,11 +72,11 @@ const Searchbar = props => {
                 <button type="submit" className="input search-btn justify-content-center align-items-center"><FontAwesomeIcon icon={faSearch} /></button>
             </form>
             <div style={{width: 'inherit', position: 'relative'}}>
-                <div className="cont" style={{position: 'absolute', width: '100%', top: '0'}}>
+                <div className="cont" style={{position: 'absolute', width: '100%', top: '0', zIndex:'2'}}>
                     {
                         dropdownOptions.map((item, index) => (
                             <div className='dropdown-item'
-                                onMouseDown={() => setUni(item)}
+                                onMouseDown={async () => searchFromClick(item)}
                                 key={index}>
                                 {item}
                             </div>
