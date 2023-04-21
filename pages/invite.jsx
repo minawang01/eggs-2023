@@ -12,10 +12,15 @@ const Invite = () => {
 
   const sendInvite = async e => {
     e.preventDefault()
-    const trimmed_email = email.trim()
+    const trimmed_email = email.toLowerCase().trim()
     const trimmed_message = message.trim()
     if (!trimmed_email) {
       toastRef.current.showToast("You haven't entered an email to send an invitation to", "FYI")
+      return
+    }
+
+    if(!trimmed_email.contains("@columbia.edu") && !trimmed_email.contains("@barnard.edu")) {
+      toastRef.current.showToast("You need to enter an email ending in columbia.edu or barnard.edu", "FYI")
       return
     }
 
@@ -25,7 +30,6 @@ const Invite = () => {
             headers: { 'Content-Type': 'application/json'},
             body: JSON.stringify( {uni: session.user.uni, email: trimmed_email, message: trimmed_message} )
         })
-        console.log(response)
         const result = await response.json()
         if (response.status == 200) {
           toastRef.current.showToast(result.message, "Success")
@@ -42,7 +46,6 @@ const Invite = () => {
 
   const setNotification = async e => {
       e.preventDefault()
-      console.log(uni)
       const parsed_uni = uni.toLowerCase().trim()
       if (!parsed_uni || !parsed_uni.match(/^[A-Za-z0-9]*$/)) {
         toastRef.current.showToast("You need to enter a valid uni", "FYI")

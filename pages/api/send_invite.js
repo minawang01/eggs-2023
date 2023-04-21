@@ -31,14 +31,13 @@ export default async function handler (req, res) {
         let text = ''
 
         if (message) {
-            text = `<p>${invitee},you've been invited to join Senior Scramble!</p>
-            <p>They've included a personal message for you as well!</p>
+            text = `<p>${invitee}, you've been invited to join Senior Scramble! And your mysterious admirer has included a personal message for you as well ;)</p>
             <p>Message: ${message}</p>
-            <p>Create an account by clicking the link below! </p>
+            <p>Create an account by clicking the link below!</p>
             <p><strong>Link: </strong> ${link}</p><br>
             `
         } else {
-            text =  `<p>${invitee},you've been invited to join Senior Scramble!</p>
+            text =  `<p>${invitee}, you've been invited to join Senior Scramble!</p>
             <p>Create an account by clicking the link below! </p>
             <p><strong>Link: </strong> ${link}</p><br>
             `
