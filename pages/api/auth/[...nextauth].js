@@ -27,6 +27,14 @@ export const authOptions = {
                         if(user.status == 'unconfirmed') {
                             throw new Error(JSON.stringify({type: "NotConfirmed", message: "You have not confirmed your account in your email"}))
                         } else {
+                            await prisma.user.update({
+                                where: {
+                                    uni: credentials.uni,
+                                },
+                                data: {
+                                    last_active: new Date()
+                                }
+                            })
                             return user
                         }
                     } else {
