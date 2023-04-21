@@ -85,7 +85,7 @@ const Invite = () => {
       </div>
       <div className="page">
         <div style={{marginBottom: '10px', marginTop: '10px'}} className="d-flex justify-content-center flex-column login">
-          <h1 className="d-flex justify-content-center">Send an Invitation</h1>
+          <h1 style={{fontSize: '27px'}} className="d-flex justify-content-center">Send an Invitation</h1>
           <p style={{color: 'rgb(118, 118, 118)'}} className="d-flex justify-content-center">*We'll let this person know someone wants to scramble them, and when they make an account, we will notify you! :)</p>
           <input
             autoFocus
@@ -111,7 +111,7 @@ const Invite = () => {
           >Send Invite!</button>
         </div>
         <div style={{marginTop: '10px'}} className="d-flex justify-content-center flex-column login">
-          <h1 className="d-flex justify-content-center">Set a Notification</h1>
+          <h1 style={{fontSize: '27px'}} className="d-flex justify-content-center">Set a Notification</h1>
           <p style={{color: 'rgb(118, 118, 118)'}} className="d-flex justify-content-center">*We will just notify you if this person makes an account!</p>
           <input
             autoFocus
