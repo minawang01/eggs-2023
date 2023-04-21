@@ -26,7 +26,7 @@ export default async function handle(req, res) {
           ]
         },
         orderBy: {
-          created_date: 'desc'
+          last_active: 'desc',
         },
         select: profilePillSelectConfig
     })

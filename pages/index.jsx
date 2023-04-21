@@ -138,7 +138,7 @@ export const getServerSideProps = async (context) => {
       ],
     },
     orderBy: {
-      created_date: 'desc',
+      last_active: 'desc',
     },
     select: profilePillSelectConfig
   })
