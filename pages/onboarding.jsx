@@ -200,11 +200,10 @@ export const getServerSideProps = async (context) => {
   
   let url = ''
 
-  const photos = profile.profile_photo.filter((photo) => photo.active)
-  if (photos.length > 0) {
-    const curr_photo = photos[0]
-    url = `${process.env.S3_BUCKET_LINK}${curr_photo.key}`
+  if(profile.photo) {
+    url = `${process.env.S3_BUCKET_LINK}${profile.photo}`
   }
+  
 
   return { 
     props: 

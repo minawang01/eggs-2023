@@ -144,11 +144,10 @@ export const getServerSideProps = async (context) => {
   })
 
   profiles = profiles.map((p) => {
-    const prof_photo = p.profile_photo.filter((photo) => photo.active)
-    const curr_photo = prof_photo[0]
-    if(curr_photo) {
-      p.url = `${process.env.S3_BUCKET_LINK}${curr_photo.key}`
+    if(p.photo) {
+      p.url = `${process.env.S3_BUCKET_LINK}${p.photo}`
     }
+    delete p.photo
     delete p.profile_photo
     return p
   })
