@@ -2,9 +2,10 @@ import prisma from '../../lib/prisma'
 import { profilePillSelectConfig } from '../../lib/constants'
 
 export default async function handle(req, res) {
-    const { search } = req.query
+    const { search, page } = req.query
 
     let result = await prisma.user.findMany({
+        skip: (page-1)*50,
         take: 50,
         where: {
           OR: [
