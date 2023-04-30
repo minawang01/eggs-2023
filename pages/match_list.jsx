@@ -5,6 +5,7 @@ import { getServerSession } from "next-auth"
 import { authOptions } from "./api/auth/[...nextauth]"
 import { useSession } from "next-auth/react"
 import ProfileCardComponent from "../components/ProfileCardComponent"
+import Router from "next/router"
 
 const List = ( {matches} ) => {
     const {data: session} = useSession()
@@ -101,13 +102,14 @@ export const getServerSideProps = async (context) => {
                 },
                 select: profilePillSelectConfig
             })
-            
+
             m.url = ''
             if(profile.photo) {
                 m.url = `${process.env.S3_BUCKET_LINK}${profile.photo}`
             }
             delete profile.photo
             m.profile = profile  
+            return m
         })
 
         console.log(matches)
