@@ -99,10 +99,9 @@ export const getServerSideProps = async (context) => {
                 where: {
                     uni: m,
                 },
-                select: {
-                    profilePillSelectConfig
-                }
+                select: profilePillSelectConfig
             })
+            
             m.url = ''
             if(profile.photo) {
                 m.url = `${process.env.S3_BUCKET_LINK}${profile.photo}`
