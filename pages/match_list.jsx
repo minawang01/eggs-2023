@@ -4,6 +4,7 @@ import prisma from "../lib/prisma"
 import { getServerSession } from "next-auth"
 import { authOptions } from "./api/auth/[...nextauth]"
 import { useSession } from "next-auth/react"
+import ProfileCardComponent from "../components/ProfileCardComponent"
 
 
 const List = ( {matches} ) => {
@@ -89,8 +90,8 @@ export const getServerSideProps = async (context) => {
 
         matches = scrambles.matchee.filter((match, i) => {
             return match.send_anyways || userMatched.has(match.matcherUni)
-        })
-        
+        }).map(m => m.matcherUni)
+
         console.log(matches)
 
         matches.map(async (m, i) => {
