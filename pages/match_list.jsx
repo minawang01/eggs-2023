@@ -1,22 +1,102 @@
-import { noMatchesExplanation } from "../lib/constants"
+import { profilePillSelectConfig } from "../lib/constants"
 import Layout from '../components/Layout'
 
-const List = props => {
+const List = ( {matches} ) => {
+
+    console.log(matches)
 
     return (
         <Layout>
-            <div className="page px-5 d-flex justify-content-center align-items-center">
-                {noMatchesExplanation}
-            </div>
-        <style jsx>{`
-            div {
-                font-size: 24px;
-                color: var(--accent-color-pink)
-            }
-        `}</style>
+            <div className="page">
+                <div style={{fontSize: '20px'}} className="header mt-3 align-self-center">
+                    Your Matches!
+                </div>
+                {
+                    scrambles.length > 0 ? (
+                        <div className="align-self-center">You are currently scrambling <span style={{color: '#e38eaf'}}>{scrambles.length}</span> {scrambles.length == 1 ? "person" : "people"}</div>
+                    ) : <></>
+                }
+                <div 
+                    style={{marginBottom:'100px'}} 
+                    className="profile-container d-flex flex-wrap col-12 col-md-8 col-sm-10  justify-content-center align-self-center">
+                    {
+                        scrambles.length > 0 ? scrambles.map((s, index) => {
+                            return (
+                                <ProfileCardComponent
+                                    url={s.url ? s.url : defaultPhoto}
+                                    scramble={true}
+                                    notify={s.send_anyways} key={index} student={s.profile}
+                                    handleClick={()=> Router.push('/profile/'+s.profile.uni)}/>
+                            )
+                            
+                          }) : <div>{session ? "You have no people you are scrambling yet" : "You are not logged in. Log in to start scrambling!"}</div>
+                    }
+                </div>
+            </div>     
+            <style jsx>{`
+                .page {
+                    width: 85vw;
+                }
+                .profile-container {
+                    margin-top: 40px;
+                }
+            `}</style>       
         </Layout>
     )
 
 }
+
+
+export const getServerSideProps = async (context) => {
+
+    const session = await getServerSession(context.req, context.res, authOptions)
+    let scrambles = []
+
+    if (session) {
+        scrambles = await prisma.user.findUnique({
+            where: {
+                uni: session.user.uni
+            },
+            select: {
+                matchee: {
+                    select: {
+                        matcherUni: true
+                    }
+                },
+                matcher: {
+                    select: {
+                        matcheeUni: true
+                    }
+                }
+            }
+        })
+
+        console.log(scrambles)
+
+        /*for (let s in scrambles) {
+            let uni = scrambles[s].matcheeUni
+            let prof = await prisma.user.findUnique( {
+                where: {
+                    uni: uni
+                },
+                select: profilePillSelectConfig
+            })
+            scrambles[s].url = ''
+            if(prof.photo) {
+                scrambles[s].url = `${process.env.S3_BUCKET_LINK}${prof.photo}`
+            }
+            delete prof.photo
+            delete scrambles[s].created_date
+            scrambles[s].profile = prof
+        }*/
+    }
+
+    let matches = []
+  
+    return { 
+      props: 
+        { matches: matches, } 
+    }
+  }
 
 export default List
