@@ -95,14 +95,14 @@ export const getServerSideProps = async (context) => {
 
         console.log(matches)
 
-        matches.map(async (m, i) => {
+        for(let i in matches) {
+            let m = matches[i]
             let profile = await prisma.user.findUnique({
                 where: {
                     uni: m,
                 },
                 select: profilePillSelectConfig
             })
-
             m.url = ''
             if(profile.photo) {
                 m.url = `${process.env.S3_BUCKET_LINK}${profile.photo}`
@@ -110,8 +110,8 @@ export const getServerSideProps = async (context) => {
             delete profile.photo
             m.profile = profile 
             console.log(m)
-            return m
-        })
+
+        }
 
         console.log(matches)
     }
