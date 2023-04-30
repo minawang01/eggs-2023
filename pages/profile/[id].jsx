@@ -9,7 +9,7 @@ import { authOptions } from '../api/auth/[...nextauth]';
 import { useState, useRef } from 'react';
 import { useSession } from 'next-auth/react';
 import ToastComponent from "../../components/ToastComponent"
-import { targetDate } from '../../lib/constants';
+//import { targetDate } from '../../lib/constants';
 
 
 const Profile = ({profile, hasScrambled, sendAnyway, matchId, uri:signedURL}) => {
@@ -20,6 +20,7 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, uri:signedURL}) =>
   const toastRef = useRef()
   const errorMessage = "Unable to save changes"
   const successMessage = "Matches updated successfully"
+  const targetDate = new Date("2023-04-30T00:00:00")
 
   const apiRequest = async (url, body) => {
     const result = await fetch('/api/'+url, {
