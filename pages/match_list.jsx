@@ -57,6 +57,7 @@ export const getServerSideProps = async (context) => {
 
     const session = await getServerSession(context.req, context.res, authOptions)
     let scrambles = []
+    let matches = []
 
     if (session) {
         scrambles = await prisma.user.findUnique({
@@ -65,11 +66,18 @@ export const getServerSideProps = async (context) => {
             },
             select: {
                 matchee: {
+                    where: {
+                        end_date: null,
+                    },
                     select: {
-                        matcherUni: true
+                        matcherUni: true,
+                        send_anyways: true,
                     }
                 },
                 matcher: {
+                    where: {
+                        end_date: null,
+                    },
                     select: {
                         matcheeUni: true
                     }
@@ -77,27 +85,35 @@ export const getServerSideProps = async (context) => {
             }
         })
 
-        console.log(scrambles)
+        let userMatched = new Set(scrambles.matcher.map((match,i) => {return match.matcheeUni}))
+        console.log(userMatched)
 
-        /*for (let s in scrambles) {
-            let uni = scrambles[s].matcheeUni
-            let prof = await prisma.user.findUnique( {
-                where: {
-                    uni: uni
-                },
-                select: profilePillSelectConfig
-            })
-            scrambles[s].url = ''
-            if(prof.photo) {
-                scrambles[s].url = `${process.env.S3_BUCKET_LINK}${prof.photo}`
+        matches = scrambles.matchee.map((match, i) => {
+            if(match.send_anyways || userMatched.has(match.matcherUni)) {
+                return match.matcherUni
             }
-            delete prof.photo
-            delete scrambles[s].created_date
-            scrambles[s].profile = prof
-        }*/
-    }
+        })
+        console.log(matches)
 
-    let matches = []
+        matches.map(async (m, i) => {
+            let profile = await prisma.user.findUnique({
+                where: {
+                    uni: m,
+                },
+                select: {
+                    profilePillSelectConfig
+                }
+            })
+            m.url = ''
+            if(profile.photo) {
+                m.url = `${process.env.S3_BUCKET_LINK}${profile.photo}`
+            }
+            delete profile.photo
+            m.profile = profile  
+        })
+
+        console.log(matches)
+    }
   
     return { 
       props: 
