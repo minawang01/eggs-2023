@@ -18,15 +18,15 @@ const List = ( {matches} ) => {
                     Your Matches!
                 </div>
                 {
-                    scrambles.length > 0 ? (
-                        <div className="align-self-center">You are currently scrambling <span style={{color: '#e38eaf'}}>{scrambles.length}</span> {scrambles.length == 1 ? "person" : "people"}</div>
+                    matches.length > 0 ? (
+                        <div className="align-self-center">You are currently scrambling <span style={{color: '#e38eaf'}}>{matches.length}</span> {matches.length == 1 ? "person" : "people"}</div>
                     ) : <></>
                 }
                 <div 
                     style={{marginBottom:'100px'}} 
                     className="profile-container d-flex flex-wrap col-12 col-md-8 col-sm-10  justify-content-center align-self-center">
                     {
-                        scrambles.length > 0 ? scrambles.map((s, index) => {
+                        matches.length > 0 ? matches.map((s, index) => {
                             return (
                                 <ProfileCardComponent
                                     url={s.url ? s.url : defaultPhoto}
