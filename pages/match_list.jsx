@@ -96,10 +96,10 @@ export const getServerSideProps = async (context) => {
         console.log(matches)
 
         for(let i in matches) {
-            let m = matches[i].uni
+            let m = matches[i]
             let profile = await prisma.user.findUnique({
                 where: {
-                    uni: m,
+                    uni: m.uni,
                 },
                 select: profilePillSelectConfig
             })
@@ -110,7 +110,6 @@ export const getServerSideProps = async (context) => {
             delete profile.photo
             m.profile = profile 
             console.log(m)
-
         }
 
         console.log(matches)
