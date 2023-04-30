@@ -91,12 +91,12 @@ export const getServerSideProps = async (context) => {
 
         matches = scrambles.matchee.filter((match, i) => {
             return match.send_anyways || userMatched.has(match.matcherUni)
-        }).map(m => m.matcherUni)
+        }).map(m => {return { uni: m.matcherUni}})
 
         console.log(matches)
 
         for(let i in matches) {
-            let m = matches[i]
+            let m = matches[i].uni
             let profile = await prisma.user.findUnique({
                 where: {
                     uni: m,
