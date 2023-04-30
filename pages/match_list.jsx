@@ -1,11 +1,10 @@
-import { profilePillSelectConfig } from "../lib/constants"
+import { profilePillSelectConfig, defaultPhoto } from "../lib/constants"
 import Layout from '../components/Layout'
 import prisma from "../lib/prisma"
 import { getServerSession } from "next-auth"
 import { authOptions } from "./api/auth/[...nextauth]"
 import { useSession } from "next-auth/react"
 import ProfileCardComponent from "../components/ProfileCardComponent"
-
 
 const List = ( {matches} ) => {
     const {data: session} = useSession()
@@ -20,7 +19,7 @@ const List = ( {matches} ) => {
                 </div>
                 {
                     matches.length > 0 ? (
-                        <div className="align-self-center">You are currently scrambling <span style={{color: '#e38eaf'}}>{matches.length}</span> {matches.length == 1 ? "person" : "people"}</div>
+                        <div className="align-self-center">You matched with <span style={{color: '#e38eaf'}}>{matches.length}</span> {matches.length == 1 ? "person" : "people"}</div>
                     ) : <></>
                 }
                 <div 
@@ -31,6 +30,7 @@ const List = ( {matches} ) => {
                             return (
                                 <ProfileCardComponent
                                     url={s.url ? s.url : defaultPhoto}
+                                    matched={true}
                                     scramble={true}
                                     notify={s.send_anyways} key={index} student={s.profile}
                                     handleClick={()=> Router.push('/profile/'+s.profile.uni)}/>

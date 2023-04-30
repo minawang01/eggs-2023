@@ -1,16 +1,19 @@
 import { defaultPhoto } from "../lib/constants"
 
-const ProfileCardComponent = ({student, scramble, notify, handleClick, url}) => {
+const ProfileCardComponent = ({student, scramble, notify, matched, handleClick, url}) => {
     return (
         <div onClick={handleClick} style={{minHeight: '270px', borderWidth: '1px solid', margin: '20px', backgroundColor: 'var(--base-color-pink)'}} className="card col-lg-3 col-md-5 col-7">
             <img src={url ? url : defaultPhoto} style={{aspectRatio:'2/1', height: '200px', objectFit: 'cover'}}></img>
             <div className="info d-flex flex-column justify-content-start p-3" style={{backgroundColor: 'var(--base-color-pink)'}}>
                 <div style={{fontSize: '16px', color: 'rgb(118, 118, 118)'}} className="d-flex flex-row flex-wrap">
                     {
-                        scramble ? <span>#scrambled</span> : <></>
+                        scramble && !matched ? <span>#scrambled</span> : <></>
                     }
                     {
-                        notify ? <span>#will notify</span> : <></>
+                        notify && !matched ? <span>#will notify</span> : <></>
+                    }
+                    {
+                        matched ? <span>#matched!</span> : <></>
                     }
                 </div>
                 <div>
