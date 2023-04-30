@@ -9,9 +9,7 @@ import Router from "next/router"
 
 const List = ( {matches} ) => {
     const {data: session} = useSession()
-
-    console.log(matches)
-
+    
     return (
         <Layout>
             <div className="page">
@@ -93,8 +91,6 @@ export const getServerSideProps = async (context) => {
             return match.send_anyways || userMatched.has(match.matcherUni)
         }).map(m => {return { uni: m.matcherUni}})
 
-        console.log(matches)
-
         for(let i in matches) {
             let m = matches[i]
             let profile = await prisma.user.findUnique({
@@ -111,8 +107,6 @@ export const getServerSideProps = async (context) => {
             m.profile = profile 
             console.log(m)
         }
-
-        console.log(matches)
     }
   
     return { 
