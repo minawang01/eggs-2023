@@ -1,7 +1,13 @@
 import { profilePillSelectConfig } from "../lib/constants"
 import Layout from '../components/Layout'
+import prisma from "../lib/prisma"
+import { getServerSession } from "next-auth"
+import { authOptions } from "./api/auth/[...nextauth]"
+import { useSession } from "next-auth/react"
+
 
 const List = ( {matches} ) => {
+    const {data: session} = useSession()
 
     console.log(matches)
 
@@ -29,7 +35,7 @@ const List = ( {matches} ) => {
                                     handleClick={()=> Router.push('/profile/'+s.profile.uni)}/>
                             )
                             
-                          }) : <div>{session ? "You have no people you are scrambling yet" : "You are not logged in. Log in to start scrambling!"}</div>
+                          }) : <div>{session ? "Unfortunately, you have no matches :(" : "You are not logged. Log in to view your matches!"}</div>
                     }
                 </div>
             </div>     
