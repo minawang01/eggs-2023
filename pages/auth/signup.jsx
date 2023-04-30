@@ -38,13 +38,13 @@ const SignUp = () => {
         body: JSON.stringify(body),
       })
       if(response.status==200) {
-          const email_info = { uni: uni.toLowerCase(), email: email.trim() }
+          /*const email_info = { uni: uni.toLowerCase(), email: email.trim() }
           const result = await fetch('/api/verify_email', {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
             body: JSON.stringify(email_info)
-          })
-          toastRef.current.showToast("An email verification link has been sent to your mailbox", "Success")
+          })*/
+          toastRef.current.showToast("Your account has been created!", "Success")
       } else {
         toastRef.current.showToast("This is already a user. Please log in instead.", "Error")
       }
