@@ -30,6 +30,7 @@ const List = ({scrambles}) => {
                             return (
                                 <ProfileCardComponent
                                     url={s.url ? s.url : defaultPhoto}
+                                    matched={false}
                                     scramble={true}
                                     notify={s.send_anyways} key={index} student={s.profile}
                                     handleClick={()=> Router.push('/profile/'+s.profile.uni)}/>

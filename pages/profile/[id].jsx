@@ -8,8 +8,8 @@ import { getServerSession } from 'next-auth/next';
 import { authOptions } from '../api/auth/[...nextauth]';
 import { useState, useRef } from 'react';
 import { useSession } from 'next-auth/react';
-import { makeGetFileParams, s3 } from '../api/s3';
 import ToastComponent from "../../components/ToastComponent"
+import { targetDate } from '../../lib/constants';
 
 
 const Profile = ({profile, hasScrambled, sendAnyway, matchId, uri:signedURL}) => {
@@ -30,8 +30,21 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, uri:signedURL}) =>
     return result
   }
 
+  const checkTimePassed = () => {
+    let date = new Date()
+    if (date >= targetDate) {
+      toastRef.current.showToast("Matches have already been released! You are unable to change your options at this time!", "FYI")
+      return false
+    }
+    return true
+  }
+
   const handleScramble = async e => {
     e.preventDefault()
+    if(!checkTimePassed()) {
+      return
+    }
+
     let body = {
       matcher: session.user.uni,
       matchee: profile.uni,
@@ -53,6 +66,9 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, uri:signedURL}) =>
 
   const handleUnscramble = async e => {
     e.preventDefault()
+    if(!checkTimePassed()) {
+      return
+    }
     const result = await apiRequest('unmatch', {id:id})
     if (result.ok) {
       toastRef.current.showToast(successMessage, "Success")
@@ -66,6 +82,9 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, uri:signedURL}) =>
 
   const handleDontNotify = async e => {
     e.preventDefault()
+    if(!checkTimePassed()) {
+      return
+    }
     const body = {
       id: id,
       send_anyways: false
@@ -81,6 +100,9 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, uri:signedURL}) =>
 
   const handleNotify = async (e) => {
     e.preventDefault()
+    if(!checkTimePassed()) {
+      return
+    }
     if(!scramble) {
       toastRef.current.showToast("You must be scrambling someone if you plan on notifying them!", "Error")
     } else {

@@ -79,6 +79,7 @@ const Home = ({profiles, scramble_list, notify_list}) => {
                 return (
                   <ProfileCardComponent 
                     url={profile.url}
+                    matched={false}
                     scramble={scramble_set.has(profile.uni)}
                     notify={notify_set.has(profile.uni)} key={index} student={profile}
                     handleClick={()=> Router.push('/profile/'+profile.uni)}/>
