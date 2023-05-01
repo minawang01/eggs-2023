@@ -7,7 +7,7 @@ const ProfileCardComponentMatches = ({student, notify, matched, handleClick, url
             <div className="info d-flex flex-column justify-content-start p-3" style={{backgroundColor: 'var(--base-color-pink)'}}>
                 <div style={{fontSize: '16px', color: 'rgb(118, 118, 118)'}} className="d-flex flex-row flex-wrap">
                     {
-                        notify ? <span>#notified</span> : <></>
+                        notify ? <span>#notifiedyou</span> : <></>
                     }
                     {
                         matched ? <span>#matched!</span> : <></>
