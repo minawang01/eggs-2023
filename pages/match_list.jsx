@@ -4,7 +4,7 @@ import prisma from "../lib/prisma"
 import { getServerSession } from "next-auth"
 import { authOptions } from "./api/auth/[...nextauth]"
 import { useSession } from "next-auth/react"
-import ProfileCardComponent from "../components/ProfileCardComponent"
+import ProfileCardComponentMatches from "../components/ProfileCardComponentMatches"
 import Router from "next/router"
 
 const List = ( {matches} ) => {
@@ -27,10 +27,9 @@ const List = ( {matches} ) => {
                     {
                         matches.length > 0 ? matches.map((s, index) => {
                             return (
-                                <ProfileCardComponent
+                                <ProfileCardComponentMatches
                                     url={s.url ? s.url : defaultPhoto}
-                                    matched={true}
-                                    scramble={true}
+                                    matched={s.matched}
                                     notify={s.send_anyways} key={index} student={s.profile}
                                     handleClick={()=> Router.push('/profile/'+s.profile.uni)}/>
                             )
@@ -89,7 +88,7 @@ export const getServerSideProps = async (context) => {
 
         matches = scrambles.matchee.filter((match, i) => {
             return match.send_anyways || userMatched.has(match.matcherUni)
-        }).map(m => {return { uni: m.matcherUni}})
+        }).map(m => {return { uni: m.matcherUni, send_anyways: m.send_anyways, matched: userMatched.has(m.matcherUni)}})
 
         for(let i in matches) {
             let m = matches[i]
@@ -105,7 +104,6 @@ export const getServerSideProps = async (context) => {
             }
             delete profile.photo
             m.profile = profile 
-            console.log(m)
         }
     }
   
