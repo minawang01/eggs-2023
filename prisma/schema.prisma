@@ -24,7 +24,7 @@ model User {
   quote String?
   zodiac String?
   sexual_orientation String?
-  status String @default("unconfirmed")
+  status String @default("active")
   created_date DateTime @default(now())
   last_active DateTime @default(now())
   profile_photo ProfilePhoto[] @relation("user")
