@@ -129,7 +129,7 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, created_date, uri:
       } else {
         toastRef.current.showToast(errorMessage, "Error")
       }
-    
+    }
   }
 
   return (
