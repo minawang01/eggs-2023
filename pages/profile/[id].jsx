@@ -37,6 +37,9 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, created_date, uri:
       toastRef.current.showToast("Matches have already been released! You are unable to change your options at this time!", "FYI")
       return false
     }*/
+    if(!created_date) {
+      return true
+    }
     let date = new Date(created_date)
     if(date <= targetDate) {
       toastRef.current.showToast("You cannot select to un-notify or un-match someone that you matched in the first round!", "FYI")

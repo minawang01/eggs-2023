@@ -89,7 +89,7 @@ export const getServerSideProps = async (context) => {
         let userMatched = new Set(scrambles.matcher.map((match,i) => {return match.matcheeUni}))
 
         matches = scrambles.matchee.filter((match, i) => {
-            return (match.send_anyways || userMatched.has(match.matcherUni)) && match.created_date <= targetDate
+            return (match.send_anyways || userMatched.has(match.matcherUni)) && new Date(match.created_date) <= targetDate
         }).map(m => {return { uni: m.matcherUni, send_anyways: m.send_anyways, matched: userMatched.has(m.matcherUni)}})
 
         for(let i in matches) {
