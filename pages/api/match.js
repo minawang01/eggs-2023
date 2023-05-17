@@ -2,7 +2,7 @@ import prisma from '../../lib/prisma'
 
 
 export default async function handle(req, res) {
-    const {matcher, matchee } = req.body
+    const {matcher, matchee, send_anyways } = req.body
 
     try {
         let activeMatches = await prisma.matches.findMany({
@@ -20,6 +20,7 @@ export default async function handle(req, res) {
             data: {
                 matcherUni: matcher,
                 matcheeUni: matchee,
+                send_anyways: send_anyways
             }
         })
 

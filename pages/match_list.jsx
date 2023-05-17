@@ -1,4 +1,4 @@
-import { profilePillSelectConfig, defaultPhoto } from "../lib/constants"
+import { profilePillSelectConfig, defaultPhoto, targetDate } from "../lib/constants"
 import Layout from '../components/Layout'
 import prisma from "../lib/prisma"
 import { getServerSession } from "next-auth"
@@ -71,6 +71,7 @@ export const getServerSideProps = async (context) => {
                     select: {
                         matcherUni: true,
                         send_anyways: true,
+                        created_date: true,
                     }
                 },
                 matcher: {
@@ -78,7 +79,8 @@ export const getServerSideProps = async (context) => {
                         end_date: null,
                     },
                     select: {
-                        matcheeUni: true
+                        matcheeUni: true,
+                        created_date: true,
                     }
                 }
             }
@@ -87,7 +89,7 @@ export const getServerSideProps = async (context) => {
         let userMatched = new Set(scrambles.matcher.map((match,i) => {return match.matcheeUni}))
 
         matches = scrambles.matchee.filter((match, i) => {
-            return match.send_anyways || userMatched.has(match.matcherUni)
+            return (match.send_anyways || userMatched.has(match.matcherUni)) && new Date(match.created_date) <= targetDate
         }).map(m => {return { uni: m.matcherUni, send_anyways: m.send_anyways, matched: userMatched.has(m.matcherUni)}})
 
         for(let i in matches) {

@@ -12,7 +12,8 @@ import ToastComponent from "../../components/ToastComponent"
 import { targetDate } from '../../lib/constants';
 
 
-const Profile = ({profile, hasScrambled, sendAnyway, matchId, uri:signedURL}) => {
+
+const Profile = ({profile, hasScrambled, sendAnyway, matchId, created_date, uri:signedURL}) => {
   const {data: session} = useSession()
   const [scramble, setScramble] = useState(hasScrambled)
   const [sendMatch, setNotify] = useState(sendAnyway)
@@ -31,9 +32,17 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, uri:signedURL}) =>
   }
 
   const checkTimePassed = () => {
-    let date = new Date()
+    /*let date = new Date()
     if (date >= targetDate) {
       toastRef.current.showToast("Matches have already been released! You are unable to change your options at this time!", "FYI")
+      return false
+    }*/
+    if(!created_date) {
+      return true
+    }
+    let date = new Date(created_date)
+    if(date <= targetDate) {
+      toastRef.current.showToast("You cannot select to un-notify or un-match someone that you matched in the first round!", "FYI")
       return false
     }
     return true
@@ -48,6 +57,7 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, uri:signedURL}) =>
     let body = {
       matcher: session.user.uni,
       matchee: profile.uni,
+      send_anyways: true,
     }
     const result = await apiRequest('match', body)
     if(result.ok) {
@@ -57,6 +67,7 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, uri:signedURL}) =>
       } else  {
         toastRef.current.showToast(successMessage, "Success")
         setScramble(true)
+        setNotify(true)
         setID(fullRes.id)
       }
     } else {
@@ -103,14 +114,17 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, uri:signedURL}) =>
     if(!checkTimePassed()) {
       return
     }
-    if(!scramble) {
+
+    let date = new Date()
+    if(date <= targetDate) {
       toastRef.current.showToast("You must be scrambling someone if you plan on notifying them!", "Error")
     } else {
       const body = {
-        id: id,
+        matcher: session.user.uni,
+        matchee: profile.uni,
         send_anyways: true
       }
-      const result = await apiRequest('update_match', body)
+      const result = await apiRequest('match', body)
       if (result.ok) {
         setNotify(true)
         toastRef.current.showToast(successMessage, "Success")
@@ -155,18 +169,11 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, uri:signedURL}) =>
             (
               <div className="d-flex flex-row justify-content-evenly mb-5">
                 {
-                  scramble ?  (
-                    <button className="button scramble-btn" onClick={handleUnscramble}>UnScramble!</button>  
+                  sendMatch ?  (
+                    <button className="button scramble-btn" onClick={handleUnscramble}>Don't Notify!</button>  
                   ) : 
                   (
-                    <button className="button scramble-btn" onClick={handleScramble}>Scramble!</button>
-                  )
-                }
-                {
-                  sendMatch ? (
-                    <button className="button scramble-btn" onClick={handleDontNotify}>Don't Notify!</button>
-                  ) : (
-                    <button className="button scramble-btn" onClick={handleNotify}>Notify!</button>
+                    <button className="button scramble-btn" onClick={handleScramble}>Notify!</button>
                   )
                 }
               </div>
@@ -267,6 +274,7 @@ export const getServerSideProps = async (context) => {
   let hasMatched = matched ? true : false
   let sendAnyway = matched && matched?.send_anyways ? true : false
   let matchId = matched ? matched.id : null
+  let created_date = matched ? matched.created_date : null
 
   return { 
     props: 
@@ -274,7 +282,8 @@ export const getServerSideProps = async (context) => {
         hasScrambled: hasMatched,
         sendAnyway: sendAnyway,
         matchId: matchId,
-        uri: signedURL
+        uri: signedURL,
+        created_date: created_date
       } 
   }
 }
