@@ -9,7 +9,8 @@ import { authOptions } from '../api/auth/[...nextauth]';
 import { useState, useRef } from 'react';
 import { useSession } from 'next-auth/react';
 import ToastComponent from "../../components/ToastComponent"
-import { targetDate, newOpenDate } from '../../lib/constants';
+import { targetDate } from '../../lib/constants';
+
 
 
 const Profile = ({profile, hasScrambled, sendAnyway, matchId, created_date, uri:signedURL}) => {
@@ -36,8 +37,8 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, created_date, uri:
       toastRef.current.showToast("Matches have already been released! You are unable to change your options at this time!", "FYI")
       return false
     }*/
-    console.log(created_date)
-    if(created_date <= targetDate) {
+    let date = new Date(created_date)
+    if(date <= targetDate) {
       toastRef.current.showToast("You cannot select to un-notify or un-match someone that you matched in the first round!", "FYI")
       return false
     }
