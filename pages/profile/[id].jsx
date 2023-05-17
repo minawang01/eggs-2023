@@ -112,21 +112,24 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, created_date, uri:
     if(!checkTimePassed()) {
       return
     }
-    if(!scramble) {
+
+    let date = new Date()
+    if(date <= targetDate) {
       toastRef.current.showToast("You must be scrambling someone if you plan on notifying them!", "Error")
     } else {
       const body = {
-        id: id,
+        matcher: session.user.uni,
+        matchee: profile.uni,
         send_anyways: true
       }
-      const result = await apiRequest('update_match', body)
+      const result = await apiRequest('match', body)
       if (result.ok) {
         setNotify(true)
         toastRef.current.showToast(successMessage, "Success")
       } else {
         toastRef.current.showToast(errorMessage, "Error")
       }
-    }
+    
   }
 
   return (
@@ -164,7 +167,7 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, created_date, uri:
             (
               <div className="d-flex flex-row justify-content-evenly mb-5">
                 {
-                  scramble ?  (
+                  scramble && created_date && new Date(created_date) <= targetDate ?  (
                     <button className="button scramble-btn" onClick={handleUnscramble}>UnScramble!</button>  
                   ) : 
                   (
