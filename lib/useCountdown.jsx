@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import {targetDate} from './constants.js'
+import {roundTwoTargetDate, targetDate} from './constants.js'
 
 const useCountdown = () => {
-  const countDownDate = targetDate;
+  const countDownDate = roundTwoTargetDate;
 
   const [countDown, setCountDown] = useState(
     countDownDate - new Date().getTime()
