@@ -57,6 +57,7 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, created_date, uri:
     let body = {
       matcher: session.user.uni,
       matchee: profile.uni,
+      send_anyways: true,
     }
     const result = await apiRequest('match', body)
     if(result.ok) {
@@ -66,6 +67,7 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, created_date, uri:
       } else  {
         toastRef.current.showToast(successMessage, "Success")
         setScramble(true)
+        setNotify(true)
         setID(fullRes.id)
       }
     } else {
@@ -167,18 +169,11 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, created_date, uri:
             (
               <div className="d-flex flex-row justify-content-evenly mb-5">
                 {
-                  scramble && created_date && new Date(created_date) <= targetDate ?  (
-                    <button className="button scramble-btn" onClick={handleUnscramble}>UnScramble!</button>  
+                  sendMatch ?  (
+                    <button className="button scramble-btn" onClick={handleUnscramble}>Don't Notify!</button>  
                   ) : 
                   (
-                    <button className="button scramble-btn" onClick={handleScramble}>Scramble!</button>
-                  )
-                }
-                {
-                  sendMatch ? (
-                    <button className="button scramble-btn" onClick={handleDontNotify}>Don't Notify!</button>
-                  ) : (
-                    <button className="button scramble-btn" onClick={handleNotify}>Notify!</button>
+                    <button className="button scramble-btn" onClick={handleScramble}>Notify!</button>
                   )
                 }
               </div>
