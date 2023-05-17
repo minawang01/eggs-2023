@@ -9,10 +9,10 @@ import { authOptions } from '../api/auth/[...nextauth]';
 import { useState, useRef } from 'react';
 import { useSession } from 'next-auth/react';
 import ToastComponent from "../../components/ToastComponent"
-import { targetDate } from '../../lib/constants';
+import { targetDate, newOpenDate } from '../../lib/constants';
 
 
-const Profile = ({profile, hasScrambled, sendAnyway, matchId, uri:signedURL}) => {
+const Profile = ({profile, hasScrambled, sendAnyway, matchId, created_date, uri:signedURL}) => {
   const {data: session} = useSession()
   const [scramble, setScramble] = useState(hasScrambled)
   const [sendMatch, setNotify] = useState(sendAnyway)
@@ -31,9 +31,13 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, uri:signedURL}) =>
   }
 
   const checkTimePassed = () => {
-    let date = new Date()
+    /*let date = new Date()
     if (date >= targetDate) {
       toastRef.current.showToast("Matches have already been released! You are unable to change your options at this time!", "FYI")
+      return false
+    }*/
+    if(created_date <= targetDate) {
+      toastRef.current.showToast("You cannot select to un-notify or un-match someone that you matched in the first round!", "FYI")
       return false
     }
     return true
@@ -267,6 +271,7 @@ export const getServerSideProps = async (context) => {
   let hasMatched = matched ? true : false
   let sendAnyway = matched && matched?.send_anyways ? true : false
   let matchId = matched ? matched.id : null
+  let created_date = matched ? matched.created_date : null
 
   return { 
     props: 
@@ -274,7 +279,8 @@ export const getServerSideProps = async (context) => {
         hasScrambled: hasMatched,
         sendAnyway: sendAnyway,
         matchId: matchId,
-        uri: signedURL
+        uri: signedURL,
+        created_date: created_date
       } 
   }
 }
