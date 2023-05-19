@@ -3,7 +3,7 @@ import Router from 'next/router'
 import { makeSerializable } from '../../lib/util'
 import prisma from '../../lib/prisma';
 import InfoComponent from '../../components/InfoComponent';
-import { profileSelectConfig, profileInfo, infoToValue, defaultPhoto } from '../../lib/constants';
+import { profileSelectConfig, profileInfo, infoToValue, defaultPhoto, roundTwoReleaseDate } from '../../lib/constants';
 import { getServerSession } from 'next-auth/next';
 import { authOptions } from '../api/auth/[...nextauth]';
 import { useState, useRef } from 'react';
@@ -32,17 +32,9 @@ const Profile = ({profile, hasScrambled, sendAnyway, matchId, created_date, uri:
   }
 
   const checkTimePassed = () => {
-    /*let date = new Date()
-    if (date >= targetDate) {
+    let date = new Date()
+    if (date >= roundTwoReleaseDate) {
       toastRef.current.showToast("Matches have already been released! You are unable to change your options at this time!", "FYI")
-      return false
-    }*/
-    if(!created_date) {
-      return true
-    }
-    let date = new Date(created_date)
-    if(date <= targetDate) {
-      toastRef.current.showToast("You cannot select to un-notify or un-match someone that you matched in the first round!", "FYI")
       return false
     }
     return true
