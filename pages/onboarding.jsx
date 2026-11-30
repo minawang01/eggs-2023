@@ -10,6 +10,7 @@ import prisma from '../lib/prisma'
 import { makeSerializable } from '../lib/util'
 import { authOptions } from './api/auth/[...nextauth]'
 import { makePutFileParams, s3 } from './api/s3'
+import { DEMO } from '../lib/demo'
 import ToastComponent from '../components/ToastComponent'
 
 
@@ -75,6 +76,10 @@ const Onboarding = ({profile, url, onboarding}) => {
   }
 
   const uploadPicture = async e => {
+    if (DEMO) {
+      toastRef.current.showToast("Photo uploads are turned off in the demo", "FYI")
+      return
+    }
     const new_key = [session.user.uni, file.name].join("_")
     const uploadParams = makePutFileParams(new_key, file)
     s3.upload(uploadParams, async (err, data) => {
