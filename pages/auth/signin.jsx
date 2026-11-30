@@ -4,14 +4,17 @@ import Layout from '../../components/Layout'
 import { signIn } from 'next-auth/react'
 import styles from '../styles/signin.module.css'
 import ToastComponent from '../../components/ToastComponent'
+import { DEMO, DEMO_UNI, DEMO_PASSWORD } from '../../lib/demo'
 
 const SignIn = () => {
-  const [uni, setUNI] = useState('')
-  const [password, setPassword] = useState('')
+  const [uniInput, setUNI] = useState('')
+  const [passwordInput, setPassword] = useState('')
   const toastRef = useRef();
 
-  const submitData = async e => {
+  const submitData = async (e, creds) => {
     e.preventDefault()
+    const uni = creds ? creds.uni : uniInput
+    const password = creds ? creds.password : passwordInput
     if (!uni || !password) {
       toastRef.current.showToast("You haven't entered any login information", "FYI")
       return
@@ -45,13 +48,24 @@ const SignIn = () => {
           className={"d-flex justify-content-center flex-column"}
           onSubmit={submitData}>
           <h1 className={["d-flex justify-content-center", styles.login].join(' ')}>LOGIN</h1>
+          {DEMO && (
+            <div className="d-flex flex-column align-items-center" style={{marginBottom: '30px', textAlign: 'center'}}>
+              <p>This is a demo of Senior Scramble, a matching site for Columbia's class of 2023. All profiles are fake.</p>
+              <input
+                className={styles.submit}
+                type="button"
+                value="Try the demo"
+                onClick={e => submitData(e, {uni: DEMO_UNI, password: DEMO_PASSWORD})}
+              />
+            </div>
+          )}
           <input
             autoFocus
             className={styles.textinput}
             onChange={e => setUNI(e.target.value)}
             placeholder="your uni"
             type="text"
-            value={uni}
+            value={uniInput}
           />
           <br></br>
           <input
@@ -59,7 +73,7 @@ const SignIn = () => {
             onChange={e => setPassword(e.target.value)}
             placeholder="your password"
             type="password"
-            value={password}
+            value={passwordInput}
           />
           <br></br>
           <input

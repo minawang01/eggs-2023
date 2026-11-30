@@ -1,10 +1,12 @@
 import {useCountdown} from '../lib/useCountdown';
+import { DEMO } from '../lib/demo';
 import styles from '../pages/styles/countdown.module.css'
 
 
 const Countdown = () => {
 
     const [days, hours, minutes, seconds] = useCountdown() 
+    if (DEMO) return null
 
     return (
         <div className={["d-flex flex-row", styles.countdown].join(' ')}>

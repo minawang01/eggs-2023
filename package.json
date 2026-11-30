@@ -1,5 +1,5 @@
 {
-  "name": "hello-next",
+  "name": "senior-scramble",
   "version": "1.0.0",
   "description": "",
   "keywords": [],
@@ -10,7 +10,8 @@
     "dev": "next",
     "build": "next build",
     "start": "next start",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "vercel-build": "prisma generate && prisma db push --skip-generate && node prisma/seed.js && next build"
   },
   "dependencies": {
     "@emotion/react": "^11.10.6",
@@ -48,5 +49,8 @@
   },
   "prisma": {
     "seed": "node prisma/seed.js"
+  },
+  "engines": {
+    "node": "22.x"
   }
 }

@@ -1,3 +1,4 @@
+import { DEMO } from '../../lib/demo'
 import { transporter } from '../../lib/nodemailer'
 import { createToken } from '../../lib/util'
 import { deployedURL } from '../../lib/constants';
@@ -5,6 +6,9 @@ import prisma from '../../lib/prisma';
 
 
 export default async function handler (req, res) {
+    if (DEMO) {
+        return res.status(200).json({message: "Confirmation emails are turned off in the demo."})
+    }
 
     let { uni, email } = req.body
     uni = uni.toLowerCase()
